@@ -28,6 +28,7 @@ source:
 crops:
   wheat:
     scientific_name: "Triticum aestivum"
+    season: "Rabi (Winter)"
     source_status: "PARTIALLY VERIFIED (FAO EcoCrop + FAO Annex 1)"
     parameters:
       ph: {optimal: [6.0, 7.0], tolerable: [5.5, 8.5], unit: "pH", status: "VERIFIED", source: "FAO EcoCrop"}
@@ -41,6 +42,7 @@ crops:
 
   rice:
     scientific_name: "Oryza sativa"
+    season: "Kharif (Monsoon)"
     source_status: "PARTIALLY VERIFIED (FAO EcoCrop + FAO Annex 1)"
     parameters:
       ph: {optimal: [5.5, 7.0], tolerable: [4.5, 9.0], unit: "pH", status: "VERIFIED", source: "FAO EcoCrop"}
@@ -54,6 +56,7 @@ crops:
 
   maize:
     scientific_name: "Zea mays"
+    season: "Kharif / Spring"
     source_status: "PARTIALLY VERIFIED (FAO EcoCrop + FAO Annex 1)"
     parameters:
       ph: {optimal: [5.0, 7.0], tolerable: [4.5, 8.5], unit: "pH", status: "VERIFIED", source: "FAO EcoCrop"}
@@ -67,6 +70,7 @@ crops:
 
   cotton:
     scientific_name: "Gossypium hirsutum"
+    season: "Kharif (Summer)"
     source_status: "PARTIALLY VERIFIED (FAO EcoCrop + FAO Annex 1)"
     parameters:
       ph: {optimal: [6.0, 7.5], tolerable: [5.0, 9.5], unit: "pH", status: "VERIFIED", source: "FAO EcoCrop"}
@@ -80,6 +84,7 @@ crops:
 
   sugarcane:
     scientific_name: "Saccharum officinarum"
+    season: "Annual (Long-duration)"
     source_status: "PARTIALLY VERIFIED (FAO EcoCrop + FAO Annex 1)"
     parameters:
       ph: {optimal: [5.0, 8.0], tolerable: [4.5, 9.0], unit: "pH", status: "VERIFIED", source: "FAO EcoCrop"}
@@ -93,6 +98,7 @@ crops:
 
   mustard:
     scientific_name: "Brassica juncea"
+    season: "Rabi (Winter)"
     source_status: "PARTIALLY VERIFIED (FAO EcoCrop)"
     parameters:
       ph: {optimal: [5.5, 6.5], tolerable: [5.0, 8.0], unit: "pH", status: "VERIFIED", source: "FAO EcoCrop"}
@@ -106,6 +112,7 @@ crops:
 
   potato:
     scientific_name: "Solanum tuberosum"
+    season: "Rabi (Cool Season)"
     source_status: "PARTIALLY VERIFIED (FAO EcoCrop + FAO Annex 1)"
     parameters:
       ph: {optimal: [5.0, 6.2], tolerable: [4.2, 8.5], unit: "pH", status: "VERIFIED", source: "FAO EcoCrop"}

@@ -9,7 +9,7 @@ Irrigation/water availability is NOT modelled. Rainfall is an annual average.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
@@ -54,6 +54,9 @@ class CropVerdict:
     limiting_parameters: list[str]
     unknown_parameters: list[str]
     n_assessed: int
+    season: str = ""
+    suitability_score: float | None = None
+    management_notes: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -156,8 +159,8 @@ def _assess_parameter(
 
 def _verdict_from_assessments(
     assessments: list[ParameterAssessment],
-) -> tuple[str, list[str], list[str]]:
-    """Determine overall crop verdict from parameter assessments."""
+) -> tuple[str, list[str], list[str], float | None, list[str]]:
+    """Determine overall crop verdict, verified score (0-100), and gap notes."""
     n_total = len(assessments)
     n_unknown = sum(1 for a in assessments if a.assessment.startswith("unknown"))
     n_assessed = n_total - n_unknown
@@ -167,6 +170,8 @@ def _verdict_from_assessments(
             "insufficient information",
             [],
             [a.parameter for a in assessments if a.assessment.startswith("unknown")],
+            None,
+            [],
         )
 
     outside = [a for a in assessments if a.assessment == "outside range"]
@@ -183,7 +188,25 @@ def _verdict_from_assessments(
     else:
         verdict = "suitable"
 
-    return (verdict, limiting, unknown)
+    score = round(100.0 * (len(optimal) + 0.5 * len(tolerable)) / n_assessed, 1)
+
+    notes: list[str] = []
+    for a in assessments:
+        if a.parameter == "annual_rainfall" and a.assessment == "outside range" and a.value is not None and a.tolerable_lo is not None:
+            if a.value < a.tolerable_lo:
+                notes.append(
+                    f"Rainfall ({a.value:.0f} mm/yr) below rainfed minimum ({a.tolerable_lo:.0f} mm); requires supplemental irrigation"
+                )
+        elif a.parameter == "EC" and a.assessment == "outside range" and a.value is not None and a.tolerable_hi is not None:
+            notes.append(f"Salinity EC ({a.value:.2f} dS/m) exceeds FAO yield-loss threshold ({a.tolerable_hi:.1f} dS/m)")
+        elif a.parameter == "pH" and a.assessment in {"outside range", "within tolerable"} and a.value is not None:
+            opt_lo, opt_hi = _parse_bounds(a.optimal)
+            if opt_hi is not None and a.value > opt_hi:
+                notes.append(f"Alkaline pH ({a.value:.2f}) above optimal upper limit ({opt_hi:.1f})")
+            elif opt_lo is not None and a.value < opt_lo:
+                notes.append(f"Acidic pH ({a.value:.2f}) below optimal lower limit ({opt_lo:.1f})")
+
+    return (verdict, limiting, unknown, score, notes)
 
 
 def assess_crops(
@@ -234,7 +257,7 @@ def assess_crops(
             value = soil_values.get(param_key)
             assessments.append(_assess_parameter(value, req, param_key))
 
-        verdict, limiting, unknown = _verdict_from_assessments(assessments)
+        verdict, limiting, unknown, score, notes = _verdict_from_assessments(assessments)
         crop_verdicts.append(
             CropVerdict(
                 crop=crop_name,
@@ -243,6 +266,9 @@ def assess_crops(
                 limiting_parameters=limiting,
                 unknown_parameters=unknown,
                 n_assessed=sum(1 for a in assessments if not a.assessment.startswith("unknown")),
+                season=crop_cfg.get("season", ""),
+                suitability_score=score,
+                management_notes=notes,
             )
         )
 

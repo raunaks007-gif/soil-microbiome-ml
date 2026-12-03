@@ -71,3 +71,26 @@ def test_shc_parser_text_and_csv():
     csv_parsed = parse_shc_text("pH,EC,OC,N,P,K\n7.1,0.35,0.55,290,15,180")
     assert csv_parsed["ph"] == 7.1
     assert csv_parsed["potassium"] == 180.0
+
+
+def test_crop_microbiome_summary_and_gap_notes():
+    from src_ext.crop_microbiome import compute_crop_microbiome_summary
+
+    summary_df, long_df = compute_crop_microbiome_summary(top_n=10)
+    assert summary_df["n_samples"].sum() == 266
+    assert "peanut" in set(long_df["crop"])
+    assert (long_df["mean_rel_abundance_pct"] >= 0).all()
+
+    # Low rainfall & moderate salinity should trigger gap notes cleanly
+    res = assess_crops(
+        ph=8.3,
+        ec=2.5,
+        annual_rainfall=750.0,
+        temperature=23.5,
+    )
+    by_crop = {c.crop: c for c in res.crop_verdicts}
+    assert by_crop["wheat"].season == "Rabi (Winter)"
+    assert by_crop["rice"].season == "Kharif (Monsoon)"
+    assert any("irrigation" in n.lower() for n in by_crop["rice"].management_notes)
+    assert any("salinity" in n.lower() or "ec" in n.lower() for n in by_crop["maize"].management_notes)
+    assert by_crop["wheat"].suitability_score is not None

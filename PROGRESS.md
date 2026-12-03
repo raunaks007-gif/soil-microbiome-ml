@@ -88,3 +88,8 @@
   1. Per-crop quantitative `organic_carbon`, `nitrogen`, `phosphorus`, `potassium` and mustard `EC` bounds in `config_ext/crop_requirements.yaml` (`TO VERIFY`).
   2. Soil micronutrients (`sulphur`, `zinc`, `iron`, `copper`) critical limits in `config_ext/soil_ratings.yaml` (`TO VERIFY`).
   3. Student literature references in frozen `results/tables/shap_top20_genera.csv` (`TO FILL BY STUDENT`; CrossRef-verified starter citations provided separately in `docs_ext/SHAP_LITERATURE_NOTES.md`).
+
+## Crop & Soil Profile Visual Upgrades (DONE)
+- Added `src_ext/crop_microbiome.py` and Tab 1 Crop Microbiome Comparison Explorer (`mean relative abundance` of top 12 genera across `wheat`, `rice-wheat-greengram`, `peanut`, and `chickpea` cohorts, noting PERMANOVA `crop R² = 0.2955` confounding with `study_id R² = 0.3493`).
+- Added seasonal crop tags (`Rabi`/`Kharif`/`Annual`), verified fit scores, actionable irrigation/salinity/pH gap notes, 7-Crop × Parameter Plotly Heatmap, and a live What-If Soil pH & EC Reclamation Simulator in Tab 3.
+- Added unit tests for crop microbiome summary, seasonal labels, and gap notes in `tests_ext/test_crops_climate.py`.

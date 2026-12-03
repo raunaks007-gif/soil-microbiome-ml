@@ -68,3 +68,8 @@ Every methodological, data-selection, and tool choice is recorded here with its 
 - **Date**: 2026-12-03
 - **Decision**: Added `src_ext/shc_parser.py` (deterministic regex/CSV Soil Health Card value parser), added 1-click Cohort Sanity and OOD Extreme demo buttons + SHAP biomarker breakdown to `app/app.py`, replaced deprecated `use_container_width` calls with `width="stretch"`, added `tests_ext/` unit and `AppTest` smoke tests, and added `docs_ext/` Model Card, App Guide, Extended Viva Notes, and PowerPoint presentation (`scripts_ext/build_presentation.py`).
 - **Reason**: Eliminates the live demo friction of needing a >=30%-overlap 288-genus CSV, streamlines lab SHC entry without fabricating missing numbers, and verifies app/module correctness alongside frozen artifact checks.
+
+## D012 - Crop Heatmap, Seasonal Rotation, What-If Simulator & Crop Microbiome Explorer
+- **Date**: 2026-12-03
+- **Decision**: Added `src_ext/crop_microbiome.py` (read-only summary across 266 post-QC cohort samples) and expanded `config_ext/crop_requirements.yaml` + `src_ext/crops.py` + `app/app.py` with seasonal labels (`Rabi`, `Kharif`, `Annual`), verified fit score, irrigation/salinity/pH management notes, an interactive 7-crop suitability heatmap, and a live What-If pH/EC simulator.
+- **Reason**: Makes the crop-and-soil profile analysis directly actionable without altering any frozen v1 research outputs or fabricating unsupported ML crop yield claims.

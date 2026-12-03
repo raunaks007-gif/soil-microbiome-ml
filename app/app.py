@@ -272,6 +272,33 @@ def tab1_results() -> None:
         st.plotly_chart(fig_shap, width="stretch")
 
     st.markdown("---")
+    st.subheader("Crop Microbiome Comparison Explorer")
+    crop_row = pp[pp["factor"] == "crop"].iloc[0]
+    from src_ext.crop_microbiome import compute_crop_microbiome_summary
+
+    crop_summary_df, crop_long_df = compute_crop_microbiome_summary(top_n=12)
+    st.caption(
+        f"PERMANOVA shows `crop` accounts for R² = {crop_row['R2']:.4f} (p = {crop_row['p_value']:.3f}) "
+        f"of Aitchison community variance — partially confounded with `study_id` (R² = {study_row['R2']:.4f}) "
+        "because different studies sampled different crops."
+    )
+    c_left, c_right = st.columns([2, 1])
+    with c_left:
+        fig_crop_mb = px.bar(
+            crop_long_df,
+            x="genus",
+            y="mean_rel_abundance_pct",
+            color="crop",
+            barmode="group",
+            title="Mean Relative Abundance (%) of Top 12 Genera by Crop Cohort (n >= 10 samples)",
+            labels={"mean_rel_abundance_pct": "Mean Relative Abundance (%)", "genus": "Genus"},
+        )
+        fig_crop_mb.update_layout(xaxis_tickangle=-35, height=420)
+        st.plotly_chart(fig_crop_mb, width="stretch")
+    with c_right:
+        st.dataframe(crop_summary_df.round(2), width="stretch")
+
+    st.markdown("---")
     st.subheader("Publication Figures Gallery (results/figures/)")
     figure_specs = [
         ("performance_comparison.png", "LOSO Classification & Regression Performance Comparison"),
@@ -498,6 +525,76 @@ def _init_soil_state() -> None:
             st.session_state[k] = v
 
 
+def _render_crop_suitability_matrix(crop_result, title_prefix: str = "") -> None:
+    """Render 7-crop x parameter suitability heatmap and seasonal summary table."""
+    score_map = {
+        "within optimal": 2,
+        "within tolerable": 1,
+        "outside range": -1,
+        "unknown (no range)": 0,
+        "unknown (no tolerable range)": 0,
+    }
+    label_map = {
+        "within optimal": "Optimal",
+        "within tolerable": "Tolerable",
+        "outside range": "Limiting",
+        "unknown (no range)": "Unknown",
+        "unknown (no tolerable range)": "Unknown",
+    }
+
+    crops_y = [f"{cv.crop.title()} ({cv.season})" if cv.season else cv.crop.title() for cv in crop_result.crop_verdicts]
+    params_x = [a.parameter for a in crop_result.crop_verdicts[0].assessments]
+    z_vals = []
+    text_vals = []
+    for cv in crop_result.crop_verdicts:
+        z_row = []
+        t_row = []
+        for a in cv.assessments:
+            z_row.append(score_map.get(a.assessment, 0))
+            val_str = f" ({a.value})" if a.value is not None and not a.assessment.startswith("unknown") else ""
+            t_row.append(label_map.get(a.assessment, "Unknown") + val_str)
+        z_vals.append(z_row)
+        text_vals.append(t_row)
+
+    fig_hm = go.Figure(
+        data=go.Heatmap(
+            z=z_vals,
+            x=params_x,
+            y=crops_y,
+            text=text_vals,
+            texttemplate="%{text}",
+            colorscale=[
+                [0.0, "#dc2626"],   # -1: Limiting
+                [0.33, "#cbd5e1"],  #  0: Unknown
+                [0.66, "#f59e0b"],  #  1: Tolerable
+                [1.0, "#2e7d32"],   #  2: Optimal
+            ],
+            zmin=-1,
+            zmax=2,
+            showscale=False,
+        )
+    )
+    fig_hm.update_layout(
+        title=f"{title_prefix}7-Crop × Soil & Climate Suitability Heatmap (Green=Optimal, Amber=Tolerable, Red=Limiting, Gray=Unknown)",
+        height=370,
+        margin=dict(t=50, b=30, l=20, r=20),
+    )
+    st.plotly_chart(fig_hm, width="stretch")
+
+    summary_rows = [
+        {
+            "Season": cv.season or "—",
+            "Crop": cv.crop.title(),
+            "Verdict": cv.verdict,
+            "Verified Fit Score": f"{cv.suitability_score:.1f}%" if cv.suitability_score is not None else "—",
+            "Limiting Parameters": ", ".join(cv.limiting_parameters) if cv.limiting_parameters else "—",
+            "Management / Gap Notes": "; ".join(cv.management_notes) if cv.management_notes else "All verified checks within optimal",
+        }
+        for cv in sorted(crop_result.crop_verdicts, key=lambda x: (x.suitability_score or -1), reverse=True)
+    ]
+    st.dataframe(pd.DataFrame(summary_rows), width="stretch")
+
+
 def tab3_soil_crops() -> None:
     st.header("Tab 3: Rule-Based Soil Profile & Crop Suitability")
     st.info(
@@ -634,25 +731,14 @@ def tab3_soil_crops() -> None:
                 f"{', '.join(soil_result.unverified_parameters.keys())}."
             )
 
-        st.subheader("Crop Suitability (FAO EcoCrop + FAO Annex 1 Lookup)")
+        st.subheader("Crop Suitability & Seasonal Rotation (FAO EcoCrop + FAO Annex 1)")
         if crop_result.ph_note:
             st.info(crop_result.ph_note)
         st.write(f"**Crop thresholds source status:** {crop_result.source_status}")
-
-        summary_rows = [
-            {
-                "Crop": cv.crop.title(),
-                "Verdict": cv.verdict,
-                "Verified Params Assessed": cv.n_assessed,
-                "Limiting Parameters": ", ".join(cv.limiting_parameters) if cv.limiting_parameters else "—",
-                "Unknown (TO VERIFY)": ", ".join(cv.unknown_parameters) if cv.unknown_parameters else "—",
-            }
-            for cv in crop_result.crop_verdicts
-        ]
-        st.dataframe(pd.DataFrame(summary_rows), width="stretch")
+        _render_crop_suitability_matrix(crop_result)
 
         for cv in crop_result.crop_verdicts:
-            with st.expander(f"{cv.crop.title()}: {cv.verdict} ({cv.n_assessed} verified params)"):
+            with st.expander(f"{cv.crop.title()} ({cv.season}): {cv.verdict} ({cv.n_assessed} verified params)"):
                 for a in cv.assessments:
                     if a.assessment.startswith("unknown"):
                         st.write(f"- `{a.parameter}` ({a.unit}): **{a.assessment}**")
@@ -663,6 +749,23 @@ def tab3_soil_crops() -> None:
                         )
 
         st.caption(crop_result.banner)
+
+    st.markdown("---")
+    with st.expander("What-If Soil Reclamation Simulator (Live pH & Salinity Sensitivity)", expanded=False):
+        from src_ext.crops import assess_crops
+
+        w1, w2 = st.columns(2)
+        with w1:
+            sim_ph = st.slider("Simulated Soil pH", min_value=4.0, max_value=10.0, value=float(ph_in), step=0.1, key="sim_ph")
+        with w2:
+            sim_ec = st.slider("Simulated EC Salinity (dS/m)", min_value=0.0, max_value=10.0, value=min(float(ec_in), 10.0), step=0.2, key="sim_ec")
+        sim_res = assess_crops(
+            ph=sim_ph,
+            ec=sim_ec,
+            annual_rainfall=manual_rain if manual_rain > 0 else None,
+            temperature=manual_temp if manual_temp > 0 else None,
+        )
+        _render_crop_suitability_matrix(sim_res, title_prefix="What-If Simulation: ")
 
 
 def main() -> None:
