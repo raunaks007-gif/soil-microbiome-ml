@@ -1,0 +1,21 @@
+genus,mean_abs_shap,direction,shap_feature_corr,top20_fold_stability,known_soil_role,supporting_reference
+Agromyces,0.04299,Higher abundance -> Lower predicted pH,-0.964,0.8,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Geodermatophilus,0.04028,Higher abundance -> Higher predicted pH,0.98,0.4,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Candidatus Entotheonella,0.03798,Higher abundance -> Higher predicted pH,0.681,0.4,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Nordella,0.03671,Higher abundance -> Higher predicted pH,0.904,0.2,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Virgisporangium,0.03643,Higher abundance -> Higher predicted pH,0.915,0.4,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+YC-ZSS-LKJ147,0.03597,Higher abundance -> Lower predicted pH,-0.868,0.6,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Phenylobacterium,0.03592,Higher abundance -> Higher predicted pH,0.861,0.2,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Mle1-7,0.03511,Higher abundance -> Lower predicted pH,-0.809,0.6,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Novosphingobium,0.03426,Higher abundance -> Lower predicted pH,-0.931,0.6,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Microvirga,0.03401,Higher abundance -> Lower predicted pH,-0.858,0.6,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Pseudarthrobacter,0.03391,Higher abundance -> Lower predicted pH,-0.952,0.6,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Dactylosporangium,0.03369,Higher abundance -> Lower predicted pH,-0.636,0.4,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Pseudoxanthomonas,0.03305,Higher abundance -> Lower predicted pH,-0.824,0.4,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Nitrospira,0.03287,Higher abundance -> Lower predicted pH,-0.932,0.4,Nitrite oxidation (nitrification),TO FILL BY STUDENT
+Luteitalea,0.03263,Higher abundance -> Higher predicted pH,0.847,0.6,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Unclassified,0.03207,Higher abundance -> Higher predicted pH,0.989,0.4,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Solirubrobacter,0.03075,Higher abundance -> Higher predicted pH,0.841,0.2,Soil organic matter decomposition,TO FILL BY STUDENT
+Sorangium,0.0303,Higher abundance -> Lower predicted pH,-0.967,0.4,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Ensifer,0.02954,Higher abundance -> Lower predicted pH,-0.998,0.2,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT
+Marmoricola,0.02894,Higher abundance -> Lower predicted pH,-0.7,0.4,Soil/rhizosphere taxon (role not pre-annotated),TO FILL BY STUDENT

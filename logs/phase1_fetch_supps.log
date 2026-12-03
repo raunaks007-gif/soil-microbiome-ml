@@ -1,0 +1,11 @@
+2026-12-01 23:17:54,091 | INFO | fetch_supps | Downloaded PMC10226189_Table_1.docx (1817 bytes)
+2026-12-01 23:17:54,454 | INFO | fetch_supps | Downloaded PMC10226189_Table_2.docx (1817 bytes)
+2026-12-01 23:17:54,820 | INFO | fetch_supps | Downloaded PMC10356824_Data_Sheet_1.doc (1817 bytes)
+2026-12-01 23:17:55,178 | INFO | fetch_supps | Downloaded PMC7283456_Data_Sheet_1.pdf (1817 bytes)
+2026-12-01 23:17:55,555 | INFO | fetch_supps | Downloaded PMC11079051_MOESM1.docx (1817 bytes)
+2026-12-01 23:17:55,928 | INFO | fetch_supps | Downloaded PMC9702084_Data_Sheet_1.xlsx (1814 bytes)
+2026-12-01 23:17:55,929 | WARNING | fetch_supps | XLSX parse error PMC9702084_Data_Sheet_1.xlsx: Excel file format cannot be determined, you must specify an engine manually.
+2026-12-01 23:17:56,373 | INFO | fetch_supps | Downloaded PMC9702084_Data_Sheet_2.xlsx (1816 bytes)
+2026-12-01 23:17:56,374 | WARNING | fetch_supps | XLSX parse error PMC9702084_Data_Sheet_2.xlsx: Excel file format cannot be determined, you must specify an engine manually.
+2026-12-01 23:17:56,770 | INFO | fetch_supps | Downloaded PMC9702084_Data_Sheet_3.docx (1817 bytes)
+2026-12-01 23:17:57,156 | INFO | fetch_supps | Downloaded PMC6764247_Data_Sheet_1.pdf (1817 bytes)

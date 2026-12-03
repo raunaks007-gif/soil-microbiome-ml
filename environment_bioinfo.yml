@@ -1,0 +1,14 @@
+name: bioinfo-16s-dada2
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.11
+  - cutadapt
+  - sra-tools
+  - r-base>=4.3
+  - bioconductor-dada2
+  - bioconductor-phyloseq
+  - fastqc
+  - multiqc

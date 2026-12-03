@@ -1,0 +1,4 @@
+factor,n_groups,pseudo_F,R2,p_value,permutations
+study_id,5,35.029,0.3493,0.001,999
+crop,7,18.1024,0.2955,0.001,999
+pH_class,3,12.4379,0.0864,0.001,999

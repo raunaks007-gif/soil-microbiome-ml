@@ -1,0 +1,7 @@
+{
+  "os": "macOS-27.2.1-arm64-arm-64bit",
+  "machine": "arm64",
+  "cpu_cores": 8,
+  "ram_gb": 16.0,
+  "free_disk_gb": 34.26
+}

@@ -1,0 +1,41 @@
+# Project configuration for Soil Microbiome -> Soil Health Prediction (IGP)
+seed: 42
+
+resources:
+  max_download_gb: 30.0
+  low_resource_ram_gb: 16.0
+  low_resource_cores: 4
+  low_res_max_samples_per_study: 40
+  low_res_max_reads_per_sample: 30000
+
+qc:
+  min_reads_per_sample: 5000
+
+features:
+  min_prevalence_frac: 0.10
+  min_prevalence_studies: 2
+  clr_pseudocount: 0.5
+  small_n_threshold: 100
+  small_n_max_genera: 200
+
+target:
+  preferred_variable: "SOC"
+  min_samples: 40
+  min_studies: 3
+  soc_thresholds:
+    low_max: 0.50
+    medium_max: 0.75
+
+cv:
+  inner_max_splits: 5
+  n_permutations: 200
+
+paths:
+  raw_dir: "data/raw"
+  interim_dir: "data/interim"
+  processed_dir: "data/processed"
+  synthetic_dir: "data/synthetic"
+  results_dir: "results"
+  figures_dir: "results/figures"
+  tables_dir: "results/tables"
+  logs_dir: "logs"

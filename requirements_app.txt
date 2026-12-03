@@ -1,0 +1,5 @@
+# App-specific packages (pip-installable on top of the existing .mamba/env)
+# Scientific stack (numpy, pandas, scikit-learn, scipy, xgboost, shap, joblib, requests)
+# comes from the existing .mamba/env conda environment — do NOT modify those versions.
+streamlit==1.68.0
+plotly==7.2.0

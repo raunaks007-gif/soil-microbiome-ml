@@ -1,0 +1,16 @@
+2026-12-01 23:14:52,980 | INFO | audit_sra_supps | Auditing PRJNA887236
+2026-12-01 23:14:54,182 | INFO | audit_sra_supps | Auditing PRJNA914075
+2026-12-01 23:14:55,587 | INFO | audit_sra_supps | Auditing PRJNA563825
+2026-12-01 23:15:00,055 | INFO | audit_sra_supps | Auditing PRJNA794312
+2026-12-01 23:15:04,414 | INFO | audit_sra_supps | Auditing PRJNA790010
+2026-12-01 23:15:09,733 | INFO | audit_sra_supps | Auditing PRJNA719998
+2026-12-01 23:15:14,087 | INFO | audit_sra_supps | Auditing PRJNA1171966
+2026-12-01 23:15:23,722 | INFO | audit_sra_supps | Auditing PRJNA1209648
+2026-12-01 23:15:26,644 | INFO | audit_sra_supps | Auditing PRJEB84354
+2026-12-01 23:15:28,119 | INFO | audit_sra_supps | Auditing PRJNA1012368
+2026-12-01 23:15:29,816 | INFO | audit_sra_supps | Auditing PRJNA544901
+2026-12-01 23:15:31,423 | INFO | audit_sra_supps | Auditing PRJNA851912
+2026-12-01 23:15:34,685 | INFO | audit_sra_supps | Auditing PRJNA1345035
+2026-12-01 23:15:38,830 | INFO | audit_sra_supps | Auditing PRJNA574892
+2026-12-01 23:15:40,348 | INFO | audit_sra_supps | Auditing PRJNA544498
+2026-12-01 23:15:41,737 | INFO | audit_sra_supps | Wrote detailed_bioproject_audit.json

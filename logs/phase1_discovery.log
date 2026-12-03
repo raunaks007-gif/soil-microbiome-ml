@@ -1,0 +1,36 @@
+2026-12-01 22:57:05,926 | WARNING | discover_data | Attempt 1 failed for https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=25)
+2026-12-01 22:57:33,282 | WARNING | discover_data | Attempt 1 failed for https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10226189/fullTextXML: HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=25)
+2026-12-01 22:57:59,838 | WARNING | discover_data | Attempt 2 failed for https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10226189/fullTextXML: HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=25)
+2026-12-01 22:58:19,252 | WARNING | discover_data | HTTP 500 for https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10226189/fullTextXML
+2026-12-01 22:59:06,049 | WARNING | discover_data | HTTP 500 for https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6764247/fullTextXML
+2026-12-01 22:59:32,656 | WARNING | discover_data | Attempt 2 failed for https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6764247/fullTextXML: HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=25)
+2026-12-01 22:59:58,020 | WARNING | discover_data | HTTP 500 for https://www.ebi.ac.uk/europepmc/webservices/rest/PMC6764247/fullTextXML
+2026-12-01 23:00:09,012 | INFO | discover_data | Inspecting paper 10.3389/fpls.2023.1186162
+2026-12-01 23:00:13,413 | INFO | discover_data | Inspecting paper PMC6764247
+2026-12-01 23:00:15,214 | INFO | discover_data | Inspecting paper 10.1016/j.dib.2022.108057
+2026-12-01 23:00:17,770 | WARNING | discover_data | HTTP 429 for https://pmc.ncbi.nlm.nih.gov/tools/idconv/api/v1/articles/?ids=10.1016%2Fj.dib.2022.108057&format=json
+2026-12-01 23:00:22,008 | INFO | discover_data | Inspecting BioProject PRJEB24037
+2026-12-01 23:00:27,682 | WARNING | discover_data | Attempt 1 failed for https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8956909/fullTextXML: HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=25)
+2026-12-01 23:00:29,507 | INFO | discover_data | Inspecting BioProject PRJNA544498
+2026-12-01 23:00:38,561 | INFO | discover_data | Inspecting BioProject PRJNA574892
+2026-12-01 23:00:53,061 | INFO | discover_data | Inspecting BioProject PRJNA887236
+2026-12-01 23:00:54,304 | WARNING | discover_data | Attempt 2 failed for https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8956909/fullTextXML: HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=25)
+2026-12-01 23:01:09,559 | INFO | discover_data | BioProject search '"wheat rhizosphere" AND 16S AND India' -> 0 hits
+2026-12-01 23:01:10,881 | INFO | discover_data | BioProject search '"rice rhizosphere" AND 16S AND Punjab' -> 0 hits
+2026-12-01 23:01:12,207 | INFO | discover_data | BioProject search '"Indo-Gangetic" AND soil AND 16S' -> 0 hits
+2026-12-01 23:01:13,848 | INFO | discover_data | BioProject search '"paddy soil" AND 16S AND India' -> 0 hits
+2026-12-01 23:01:15,185 | INFO | discover_data | BioProject search 'wheat AND rice AND soil AND microbiome AND India AND 16S' -> 0 hits
+2026-12-01 23:01:16,538 | INFO | discover_data | BioProject search 'Punjab AND soil AND 16S AND microbiome' -> 0 hits
+2026-12-01 23:01:17,949 | INFO | discover_data | BioProject search 'India AND soil AND 16S AND "organic carbon"' -> 0 hits
+2026-12-01 23:01:18,826 | INFO | discover_data | PMC search '"wheat rhizosphere" AND 16S AND India' -> 25 hits
+2026-12-01 23:01:21,222 | INFO | discover_data | PMC search '"rice rhizosphere" AND 16S AND Punjab' -> 25 hits
+2026-12-01 23:01:21,835 | WARNING | discover_data | Attempt 3 failed for https://www.ebi.ac.uk/europepmc/webservices/rest/PMC8956909/fullTextXML: HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=25)
+2026-12-01 23:01:23,677 | INFO | discover_data | PMC search '"Indo-Gangetic" AND soil AND 16S' -> 25 hits
+2026-12-01 23:01:24,702 | INFO | discover_data | PMC search '"paddy soil" AND 16S AND India' -> 25 hits
+2026-12-01 23:01:24,842 | INFO | discover_data | Inspecting BioProject PRJEB24037
+2026-12-01 23:01:25,630 | INFO | discover_data | PMC search 'wheat AND rice AND soil AND microbiome AND India AND 16S' -> 25 hits
+2026-12-01 23:01:28,948 | INFO | discover_data | Inspecting BioProject PRJNA574892
+2026-12-01 23:01:30,285 | INFO | discover_data | Discovery complete. Outputs saved to /Users/ankursharma/Desktop/freellmapi/ML Model/data/interim/discovery
+2026-12-01 23:01:35,146 | INFO | discover_data | BioProject search '"wheat rhizosphere" 16S India' -> 0 hits
+2026-12-01 23:01:36,512 | INFO | discover_data | BioProject search '"rice rhizosphere" 16S Punjab' -> 0 hits
+2026-12-01 23:01:37,847 | INFO | discover_data | BioProject search '"Indo-Gangetic" soil 16S' -> 0 hits

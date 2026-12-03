@@ -1,0 +1,8 @@
+2026-12-03 06:24:12,251 | INFO | train_final_model | Loaded 266 samples from 5 studies: ['PRJNA1126111', 'PRJNA665712', 'PRJNA851912', 'PRJNA887236', 'PRJNA914075']
+2026-12-03 06:24:12,262 | INFO | train_final_model | Selected 288 genera for feature Set B
+2026-12-03 06:24:12,264 | INFO | train_final_model | Pooled pH tertile cut-offs: low_max=7.6933, high_min=8.4800
+2026-12-03 06:24:12,264 | INFO | train_final_model | Most frequent RF params across folds: {'n_estimators': 600, 'max_depth': None, 'min_samples_leaf': 3}
+2026-12-03 06:24:13,176 | INFO | train_final_model | Training balanced accuracy (sanity check only, not a performance estimate): 1.0000
+2026-12-03 06:24:13,201 | INFO | train_final_model | OOD threshold (90th pct of cross-study NN distances): 34.3569
+2026-12-03 06:24:13,201 | INFO | train_final_model | OOD median distance: 31.1230
+2026-12-03 06:24:13,270 | INFO | train_final_model | Saved model artifacts to /Users/ankursharma/Desktop/freellmapi/ML Model/models

@@ -1,0 +1,6 @@
+2026-12-01 23:23:34,478 | INFO | search_more | EPMC query -> 28 hits
+2026-12-01 23:23:59,668 | INFO | search_more | EPMC query -> 0 hits
+2026-12-01 23:24:26,825 | INFO | search_more | EPMC query -> 0 hits
+2026-12-01 23:25:29,990 | INFO | search_more | Indian sampling-site papers with BioProjects: 0
+2026-12-01 23:25:31,506 | INFO | search_more | BioSample India+soil+chem search -> 381 IDs
+2026-12-01 23:25:40,257 | INFO | search_more | Saved 381 BioSample rows with cols: ['biosample', 'title', 'bioproject', 'isolation_source', 'collection_date', 'geo_loc_name', 'lat_lon', 'env_broad_scale', 'env_local_scale', 'env_medium', 'depth', 'elev', 'ph', 'agrochem_addition', 'annual_precpt', 'annual_temp', 'collection_method', 'cur_land_use', 'cur_vegetation', 'cur_vegetation_meth', 'heavy_metals_meth', 'misc_param', 'neg_cont_type', 'ph_meth', 'pool_dna_extracts', 'profile_position', 'samp_collect_device', 'samp_mat_process', 'samp_size', 'samp_vol_we_dna_ext']

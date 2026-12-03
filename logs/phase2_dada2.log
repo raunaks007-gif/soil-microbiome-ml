@@ -1,0 +1,25 @@
+2026-12-02 13:41:52,599 | INFO | process_sequences | Primer prefix fraction in SRR22824402_1.fastq.gz: 0.000 (0/500)
+2026-12-02 18:07:57,305 | INFO | process_sequences | Primer prefix fraction in SRR22824417_1.fastq.gz: 0.000 (0/500)
+2026-12-02 18:07:57,307 | INFO | process_sequences | [PRJNA914075] Primers not detected at 5' ends; skipping cutadapt.
+2026-12-02 18:07:57,307 | INFO | process_sequences | [PRJNA914075] Running DADA2 via Rscript...
+2026-12-02 19:49:50,433 | INFO | process_sequences | Primer prefix fraction in SRR29470972_1.fastq.gz: 0.808 (404/500)
+2026-12-02 19:49:50,440 | INFO | process_sequences | Primer prefix fraction in SRR12732146_1.fastq.gz: 0.960 (480/500)
+2026-12-02 19:49:50,446 | INFO | process_sequences | Primer prefix fraction in SRR19850559_1.fastq.gz: 0.876 (438/500)
+2026-12-02 19:49:50,451 | INFO | process_sequences | Primer prefix fraction in SRR21832912_1.fastq.gz: 0.726 (363/500)
+2026-12-02 19:49:50,456 | INFO | process_sequences | Primer prefix fraction in SRR22824402_1.fastq.gz: 0.000 (0/500)
+2026-12-02 19:54:06,255 | INFO | process_sequences | Primer prefix fraction in SRR29470965_1.fastq.gz: 0.872 (436/500)
+2026-12-02 19:54:57,898 | INFO | process_sequences | Primer prefix fraction in SRR29470965_1.fastq.gz: 0.872 (436/500)
+2026-12-02 19:55:47,234 | INFO | process_sequences | [PRJNA1126111] cutadapt trimming complete.
+2026-12-02 19:55:47,234 | INFO | process_sequences | [PRJNA1126111] Running DADA2 via Rscript...
+2026-12-02 20:04:23,802 | INFO | process_sequences | Primer prefix fraction in SRR12732159_1.fastq.gz: 0.974 (487/500)
+2026-12-02 20:06:29,870 | INFO | process_sequences | [PRJNA665712] cutadapt trimming complete.
+2026-12-02 20:06:29,870 | INFO | process_sequences | [PRJNA665712] Running DADA2 via Rscript...
+2026-12-02 22:51:05,237 | INFO | process_sequences | Primer prefix fraction in SRR19850602_1.fastq.gz: 0.902 (451/500)
+2026-12-02 23:16:36,860 | INFO | process_sequences | [PRJNA851912] cutadapt trimming complete.
+2026-12-02 23:16:36,860 | INFO | process_sequences | [PRJNA851912] Running DADA2 via Rscript...
+2026-12-02 23:34:22,415 | INFO | process_sequences | Primer prefix fraction in SRR21832909_1.fastq.gz: 0.716 (358/500)
+2026-12-02 23:34:59,885 | INFO | process_sequences | [PRJNA887236] cutadapt trimming complete.
+2026-12-02 23:34:59,885 | INFO | process_sequences | [PRJNA887236] Running DADA2 via Rscript...
+2026-12-02 23:43:54,980 | INFO | process_sequences | [PRJNA914075] DADA2 output already exists; skipping.
+2026-12-02 23:43:55,083 | WARNING | process_sequences | Flagged 2 samples with < 5000 reads (logged to logs/low_read_samples.csv)
+2026-12-02 23:43:56,033 | INFO | process_sequences | Saved data/processed/genus_counts.csv ((268, 1148)) and QC outputs.

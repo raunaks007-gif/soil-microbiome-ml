@@ -1,0 +1,567 @@
+"""Streamlit dashboard for Soil Microbiome -> Soil pH Class & Soil Profile Prototype.
+
+Research prototype trained on 5 Indian agricultural studies.
+All research metrics and figures are read dynamically from saved files (P9).
+NOT a validated farm decision tool.
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pandas as pd
+import plotly.express as px
+import plotly.graph_objects as go
+import streamlit as st
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
+MODELS_DIR = PROJECT_ROOT / "models"
+RESULTS_DIR = PROJECT_ROOT / "results"
+TABLES_DIR = RESULTS_DIR / "tables"
+FIGS_DIR = RESULTS_DIR / "figures"
+DATA_DIR = PROJECT_ROOT / "data" / "processed"
+
+st.set_page_config(
+    page_title="Soil Microbiome & Soil Health Research Dashboard",
+    layout="wide",
+)
+
+
+# ---------------------------------------------------------------------------
+# Cached file readers (P9 — read all figures/metrics dynamically from files)
+# ---------------------------------------------------------------------------
+@st.cache_data(ttl=600)
+def read_model_comparison() -> pd.DataFrame:
+    return pd.read_csv(TABLES_DIR / "model_comparison.csv")
+
+
+@st.cache_data(ttl=600)
+def read_per_study_performance() -> pd.DataFrame:
+    return pd.read_csv(TABLES_DIR / "per_study_performance.csv")
+
+
+@st.cache_data(ttl=600)
+def read_verdict() -> list[str]:
+    return (TABLES_DIR / "verdict.txt").read_text(encoding="utf-8").strip().splitlines()
+
+
+@st.cache_data(ttl=600)
+def read_permutation_test() -> pd.DataFrame:
+    return pd.read_csv(TABLES_DIR / "permutation_test.csv")
+
+
+@st.cache_data(ttl=600)
+def read_permanova() -> pd.DataFrame:
+    return pd.read_csv(TABLES_DIR / "permanova_results.csv")
+
+
+@st.cache_data(ttl=600)
+def read_shap_top20() -> pd.DataFrame:
+    return pd.read_csv(TABLES_DIR / "shap_top20_genera.csv")
+
+
+@st.cache_data(ttl=600)
+def read_pooled_regression() -> pd.DataFrame:
+    return pd.read_csv(TABLES_DIR / "pooled_regression_metrics.csv")
+
+
+@st.cache_data(ttl=600)
+def read_learning_curve() -> pd.DataFrame:
+    return pd.read_csv(TABLES_DIR / "learning_curve.csv")
+
+
+@st.cache_data(ttl=600)
+def read_sensitivity_clr() -> pd.DataFrame:
+    return pd.read_csv(TABLES_DIR / "sensitivity_centered_clr_setC.csv")
+
+
+@st.cache_data(ttl=600)
+def read_metadata_summary() -> dict:
+    meta = pd.read_csv(DATA_DIR / "metadata.csv")
+    study_locs = []
+    for sid, grp in meta.groupby("study_id"):
+        crops = ", ".join(sorted(grp["crop"].dropna().astype(str).unique()))
+        loc = ", ".join(sorted(grp["state"].dropna().astype(str).unique())) if "state" in grp.columns else "India"
+        study_locs.append(f"{sid} ({loc}; {crops}; n={len(grp)})")
+    return {
+        "n_samples": int(len(meta)),
+        "n_studies": int(meta["study_id"].nunique()),
+        "study_labels": study_locs,
+        "ph_min": float(meta["pH"].min()),
+        "ph_max": float(meta["pH"].max()),
+    }
+
+
+@st.cache_data(ttl=600)
+def read_model_meta() -> dict:
+    return json.loads((MODELS_DIR / "model_meta.json").read_text(encoding="utf-8"))
+
+
+@st.cache_data(ttl=600)
+def read_ph_cutoffs() -> dict:
+    return json.loads((MODELS_DIR / "ph_cutoffs.json").read_text(encoding="utf-8"))
+
+
+def render_banner() -> None:
+    meta_info = read_metadata_summary()
+    studies_str = "; ".join(meta_info["study_labels"])
+    st.markdown(
+        "<h1 style='text-align: center; color: #1b5e20; margin-bottom: 0.25rem;'>"
+        "Soil Microbiome & Soil Profile Research Dashboard</h1>",
+        unsafe_allow_html=True,
+    )
+    st.warning(
+        f"**Research Prototype Only — NOT a Validated Farm Decision Tool.** "
+        f"Microbiome model trained on {meta_info['n_studies']} studies (n={meta_info['n_samples']}, "
+        f"soil pH range {meta_info['ph_min']:.2f}–{meta_info['ph_max']:.2f}): {studies_str}. "
+        f"Not validated for Punjab field deployment. Confirm decisions with a soil-testing laboratory and local agricultural experts."
+    )
+
+
+# ---------------------------------------------------------------------------
+# Tab 1: Results & Visuals
+# ---------------------------------------------------------------------------
+def tab1_results() -> None:
+    st.header("Tab 1: Research Results & Visuals")
+
+    mc = read_model_comparison()
+    cls_df = mc[mc["task"] == "classification"].copy()
+    perm = read_permutation_test()
+    pp = read_permanova()
+    shap_df = read_shap_top20()
+    reg_df = read_pooled_regression()
+    lc_df = read_learning_curve()
+    sens_df = read_sensitivity_clr()
+    verdict_lines = read_verdict()
+    mmeta = read_model_meta()
+    ph_c = read_ph_cutoffs()
+
+    # Dynamic metrics lookup
+    rf_b = cls_df[(cls_df["feature_set"] == "B") & (cls_df["model"] == "RandomForest")].iloc[0]
+    best_a = cls_df[cls_df["feature_set"] == "A"].sort_values("balanced_accuracy_mean", ascending=False).iloc[0]
+    dummy_cls = cls_df[cls_df["feature_set"] == "Baseline"].iloc[0]
+    perm_p = float(perm["p_value"].iloc[0])
+    n_perm = int(len(perm))
+
+    study_row = pp[pp["factor"] == "study_id"].iloc[0]
+    ph_row = pp[pp["factor"] == "pH_class"].iloc[0]
+
+    # Top KPI Strip
+    c1, c2, c3, c4 = st.columns(4)
+    c1.metric(
+        "Best Microbiome (Set B + RF)",
+        f"{rf_b['balanced_accuracy_mean']:.3f} ± {rf_b['balanced_accuracy_std']:.3f}",
+        f"vs Dummy ({dummy_cls['balanced_accuracy_mean']:.3f})",
+    )
+    c2.metric(
+        f"Best Env/Location Baseline (Set A + {best_a['model']})",
+        f"{best_a['balanced_accuracy_mean']:.3f} ± {best_a['balanced_accuracy_std']:.3f}",
+        f"Diff (B - A): {rf_b['balanced_accuracy_mean'] - best_a['balanced_accuracy_mean']:+.3f}",
+    )
+    c3.metric(
+        f"Permutation Test ({n_perm} shuffles)",
+        f"p = {perm_p:.4f}",
+        "Significant (alpha=0.05)" if perm_p < 0.05 else "Not sig. at alpha=0.05",
+    )
+    c4.metric(
+        "Study Batch Effect (PERMANOVA)",
+        f"R² = {study_row['R2']:.4f}",
+        f"vs pH_class R² = {ph_row['R2']:.4f}",
+    )
+
+    st.subheader("Key Honest Findings")
+    st.markdown(
+        f"1. **Strong study batch effect:** PERMANOVA on Aitchison distances shows `study_id` explains "
+        f"**R² = {study_row['R2']:.4f}** (pseudo-F = {study_row['pseudo_F']:.2f}, p = {study_row['p_value']:.3f}), "
+        f"whereas `pH_class` explains **R² = {ph_row['R2']:.4f}** (p = {ph_row['p_value']:.3f}).\n"
+        f"2. **Microbiome vs baseline (5-study LOSO):** Set B + RandomForest reached balanced accuracy "
+        f"**{rf_b['balanced_accuracy_mean']:.3f} ± {rf_b['balanced_accuracy_std']:.3f}** "
+        f"(Macro-F1 = {rf_b['macro_f1_mean']:.3f}, ROC-AUC = {rf_b['roc_auc_ovr_mean']:.3f}), "
+        f"which outperformed Dummy ({dummy_cls['balanced_accuracy_mean']:.3f}) but did **not** beat "
+        f"Set A ({best_a['model']}: **{best_a['balanced_accuracy_mean']:.3f} ± {best_a['balanced_accuracy_std']:.3f}**).\n"
+        f"3. **Permutation check:** Across {n_perm} within-study label shuffles, p = **{perm_p:.4f}** "
+        f"({'below' if perm_p < 0.05 else 'above'} alpha = 0.05).\n"
+        f"4. **Target is soil pH class, NOT broad soil health:** SOC qualified in only 2 studies, so pooled "
+        f"regression failed (negative pooled R² across all models) and classification predicts relative pH tertiles."
+    )
+
+    with st.expander("Saved Verdict File (results/tables/verdict.txt)", expanded=False):
+        st.code("\n".join(verdict_lines), language="text")
+
+    # ---- Interactive Visuals Section ----
+    st.markdown("---")
+    st.subheader("Interactive Model Visuals")
+
+    vis1, vis2 = st.columns(2)
+    with vis1:
+        cls_df["Label"] = "Set " + cls_df["feature_set"] + " | " + cls_df["model"]
+        fig_comp = px.bar(
+            cls_df,
+            x="Label",
+            y="balanced_accuracy_mean",
+            error_y="balanced_accuracy_std",
+            color="feature_set",
+            title="LOSO Balanced Accuracy by Feature Set & Model",
+            labels={"balanced_accuracy_mean": "Mean Balanced Accuracy", "Label": "Model"},
+        )
+        fig_comp.update_layout(xaxis_tickangle=-35, height=420)
+        st.plotly_chart(fig_comp, use_container_width=True)
+
+    with vis2:
+        fig_perm = px.histogram(
+            perm,
+            x="perm_score",
+            nbins=25,
+            title=f"Permutation Null Distribution (Set B + RF, p = {perm_p:.4f})",
+            labels={"perm_score": "Null Balanced Accuracy"},
+        )
+        fig_perm.add_vline(
+            x=float(perm["observed_score"].iloc[0]),
+            line_dash="dash",
+            line_color="red",
+            annotation_text=f"Observed ({float(perm['observed_score'].iloc[0]):.3f})",
+        )
+        fig_perm.update_layout(height=420)
+        st.plotly_chart(fig_perm, use_container_width=True)
+
+    vis3, vis4 = st.columns(2)
+    with vis3:
+        fig_perm_r2 = px.bar(
+            pp,
+            x="factor",
+            y="R2",
+            color="factor",
+            text=pp["R2"].map(lambda x: f"{x:.4f}"),
+            title="PERMANOVA Variance Explained (Aitchison Distance)",
+            labels={"R2": "Variance Explained (R²)", "factor": "Factor"},
+        )
+        fig_perm_r2.update_layout(height=400, showlegend=False)
+        st.plotly_chart(fig_perm_r2, use_container_width=True)
+
+    with vis4:
+        shap_sorted = shap_df.sort_values("mean_abs_shap", ascending=True)
+        fig_shap = px.bar(
+            shap_sorted,
+            x="mean_abs_shap",
+            y="genus",
+            color="direction",
+            orientation="h",
+            title="Top 20 Genera by Mean |SHAP| (Interpretability Table)",
+            labels={"mean_abs_shap": "Mean |SHAP|", "genus": "Genus"},
+        )
+        fig_shap.update_layout(height=460)
+        st.plotly_chart(fig_shap, use_container_width=True)
+
+    # ---- Publication Figures Gallery ----
+    st.markdown("---")
+    st.subheader("Publication Figures Gallery (results/figures/)")
+    figure_specs = [
+        ("performance_comparison.png", "LOSO Classification & Regression Performance Comparison"),
+        ("pcoa_aitchison_batch_check.png", "PCoA on Aitchison Distance — Study Batch Effect vs Soil pH"),
+        ("performance_permutation_test.png", "Within-Study Label Permutation Test (Set B + RandomForest)"),
+        ("performance_learning_curve.png", "LOSO Learning Curve (1 to 4 Training Studies)"),
+        ("shap_summary_top20.png", "SHAP Top 20 Genera Feature Importance"),
+        ("alpha_diversity_by_study.png", "Alpha Diversity (Shannon & Observed Features) by Study"),
+        ("rarefaction_curves.png", "Sequencing Rarefaction Curves Across Studies"),
+    ]
+    gcols = st.columns(2)
+    for idx, (fname, caption) in enumerate(figure_specs):
+        fpath = FIGS_DIR / fname
+        if fpath.exists():
+            with gcols[idx % 2]:
+                st.image(str(fpath), caption=f"{fname} — {caption}", use_container_width=True)
+
+    # ---- Data Tables & Model Card ----
+    st.markdown("---")
+    st.subheader("Saved Result Tables & Model Card")
+    t1, t2, t3, t4 = st.tabs(["Classification & Regression", "Pooled Regression", "CLR Sensitivity", "Model Card"])
+    with t1:
+        st.dataframe(mc, use_container_width=True)
+    with t2:
+        st.dataframe(reg_df, use_container_width=True)
+    with t3:
+        st.dataframe(sens_df, use_container_width=True)
+    with t4:
+        st.write(f"- **Model:** {mmeta.get('model_type', '?')} — Feature Set {mmeta.get('feature_set', '?')}")
+        st.write(
+            f"- **Target:** {mmeta.get('target', '?')} (pooled pH tertiles: Low ≤ {ph_c.get('low_max', 0):.4f}, "
+            f"Medium {ph_c.get('low_max', 0):.4f} < pH ≤ {ph_c.get('high_min', 0):.4f}, High > {ph_c.get('high_min', 0):.4f})"
+        )
+        st.write(f"- **Training Studies ({mmeta.get('n_studies', '?')}):** {', '.join(mmeta.get('studies', []))}")
+        st.write(f"- **Samples / Filtered Genera:** {mmeta.get('n_samples', '?')} samples / {mmeta.get('n_genera', '?')} genera")
+        st.write(
+            f"- **LOSO Balanced Accuracy:** {mmeta.get('loso_balanced_accuracy_mean', 0):.4f} ± "
+            f"{mmeta.get('loso_balanced_accuracy_std', 0):.4f}"
+        )
+        st.write(f"- **Permutation p-value:** {mmeta.get('permutation_p_value', 0):.4f}")
+        st.write(f"- **OOD Threshold (90th pct cross-study NN Aitchison distance):** {mmeta.get('ood_threshold_90', 0):.2f}")
+        st.write(f"- **Disclosure:** {mmeta.get('target_definition', '')}")
+
+
+# ---------------------------------------------------------------------------
+# Tab 2: Microbiome -> pH class
+# ---------------------------------------------------------------------------
+def tab2_microbiome_predict() -> None:
+    st.header("Tab 2: Microbiome → Soil pH Class Prediction")
+    mmeta = read_model_meta()
+    ph_c = read_ph_cutoffs()
+    ood_thr = float(mmeta["ood_threshold_90"])
+    low_max = float(ph_c["low_max"])
+    high_min = float(ph_c["high_min"])
+
+    st.write(
+        "Upload a genus-count CSV file (rows = samples, columns = bacterial genera, "
+        "values = raw non-negative read counts, first column = sample ID). "
+        "Minimum 5,000 reads/sample and ≥30% overlap with the model's training genera."
+    )
+
+    sample_genera = mmeta["training_genera"][:5]
+    template_csv = (
+        "sample_id," + ",".join(sample_genera) + "\n"
+        "sample_1,1200,1100,1000,900,850\n"
+    )
+    st.download_button(
+        "Download minimal CSV schema snippet",
+        data=template_csv.encode("utf-8"),
+        file_name="genus_counts_template.csv",
+        mime="text/csv",
+        key="download_template",
+    )
+
+    uploaded_file = st.file_uploader("Upload genus-count CSV", type="csv")
+    if uploaded_file is not None:
+        try:
+            df_counts = pd.read_csv(uploaded_file, index_col=0)
+            from src_ext.microbiome_predict import predict_ph_class
+
+            result = predict_ph_class(df_counts)
+            st.success("Prediction complete (Set B + RandomForest).")
+
+            pred_rows = []
+            for pred in result.predictions:
+                pred_rows.append(
+                    {
+                        "sample_id": pred.sample_id,
+                        "predicted_pH_class": pred.predicted_class,
+                        "pH_range": pred.ph_class_range,
+                        "total_reads": int(pred.total_reads),
+                        "training_genera_present": f"{pred.training_genera_presence_frac:.1%}",
+                        "reads_not_used": f"{pred.reads_not_used_frac:.1%}",
+                        "ood_distance": round(pred.ood_distance, 2),
+                        "ood_flag": pred.ood_flag,
+                        **{f"prob_{k}": round(v, 4) for k, v in pred.class_probabilities.items()},
+                    }
+                )
+            pred_df = pd.DataFrame(pred_rows)
+            st.dataframe(pred_df, use_container_width=True)
+
+            # Interactive probability & OOD visual for uploaded samples
+            prob_records = []
+            for pred in result.predictions:
+                for cls_name, prob_val in pred.class_probabilities.items():
+                    prob_records.append(
+                        {"sample_id": str(pred.sample_id), "pH_class": cls_name, "probability": prob_val}
+                    )
+            fig_probs = px.bar(
+                pd.DataFrame(prob_records),
+                x="sample_id",
+                y="probability",
+                color="pH_class",
+                barmode="group",
+                title="Predicted Soil pH Class Probabilities per Sample",
+            )
+            st.plotly_chart(fig_probs, use_container_width=True)
+
+            for pred in result.predictions:
+                if pred.ood_flag:
+                    st.error(
+                        f"⚠ Sample `{pred.sample_id}` is OUT OF DISTRIBUTION: Aitchison distance "
+                        f"{pred.ood_distance:.2f} > 90th-pct threshold {pred.ood_threshold:.2f}."
+                    )
+
+            for w in result.warnings:
+                st.warning(w)
+
+            st.download_button(
+                "Download predictions as CSV",
+                data=pred_df.to_csv(index=False).encode("utf-8"),
+                file_name="ph_class_predictions.csv",
+                mime="text/csv",
+            )
+        except ValueError as e:
+            st.error(f"Input validation error: {e}")
+        except Exception as e:
+            st.error(f"Unexpected error: {e}")
+
+    st.markdown("---")
+    st.subheader("How to interpret predictions & limitations")
+    st.markdown(
+        f"- **Relative tertile classes:** `Low` (≤ {low_max:.4f}), `Medium` ({low_max:.4f} < pH ≤ {high_min:.4f}), "
+        f"`High` (> {high_min:.4f}) derived across pooled training samples.\n"
+        f"- **Out-of-Distribution (OOD) flag:** Nearest-training-sample Aitchison distance > **{ood_thr:.2f}** triggers a red warning.\n"
+        f"- **How to obtain a genus CSV:** Soil sample → DNA extraction → 16S rRNA amplicon sequencing → "
+        f"`cutadapt` primer removal + `DADA2` ASV denoising + `SILVA 138.1` taxonomy → genus table.\n"
+        f"- **Primer & region caution:** Trained exclusively on 16S V3 / V3–V4 data across {mmeta['n_studies']} studies; "
+        f"LOSO balanced accuracy = {mmeta['loso_balanced_accuracy_mean']:.3f} (permutation p = {mmeta['permutation_p_value']:.4f})."
+    )
+    st.error(
+        "⚠ Do NOT use this output to represent broad soil health or to make fertilizer, irrigation, or crop decisions. "
+        "Confirm soil pH directly in a laboratory."
+    )
+
+
+# ---------------------------------------------------------------------------
+# Tab 3: Soil profile & crop suitability
+# ---------------------------------------------------------------------------
+def tab3_soil_crops() -> None:
+    st.header("Tab 3: Rule-Based Soil Profile & Crop Suitability")
+    st.info("Rule-based lookup from verified official guidelines (Soil Health Card / ICAR) — NOT a machine-learning prediction.")
+
+    col1, col2 = st.columns(2)
+    with col1:
+        ph_in = st.number_input("Soil pH (1:2 extract)", value=7.2, min_value=3.0, max_value=11.0, step=0.1)
+        ec_in = st.number_input("Electrical Conductivity (dS/m)", value=0.5, min_value=0.0, max_value=50.0, step=0.1)
+        org_c = st.number_input("Organic Carbon (%)", value=0.6, min_value=0.0, max_value=10.0, step=0.05)
+    with col2:
+        n_in = st.number_input("Available Nitrogen (kg/ha)", value=320.0, min_value=0.0, max_value=2000.0, step=10.0)
+        p_in = st.number_input("Available Phosphorus (kg/ha)", value=18.0, min_value=0.0, max_value=500.0, step=1.0)
+        k_in = st.number_input("Available Potassium (kg/ha)", value=210.0, min_value=0.0, max_value=1500.0, step=5.0)
+
+    st.markdown("**Climate (NASA POWER 1981–2020 climatological average or manual fallback)**")
+    ccol1, ccol2, ccol3, ccol4 = st.columns(4)
+    with ccol1:
+        lat = st.number_input("Latitude", value=30.9, min_value=-90.0, max_value=90.0, step=0.1)
+    with ccol2:
+        lon = st.number_input("Longitude", value=75.8, min_value=-180.0, max_value=180.0, step=0.1)
+    with ccol3:
+        manual_rain = st.number_input("Manual Rainfall (mm/yr, 0 = use NASA if fetched)", value=0.0, min_value=0.0, max_value=5000.0, step=25.0)
+    with ccol4:
+        manual_temp = st.number_input("Manual Mean Temp (°C, 0 = use NASA if fetched)", value=0.0, min_value=0.0, max_value=50.0, step=0.5)
+
+    use_nasa = st.checkbox("Fetch NASA POWER climatology when assessing", value=False)
+    ph_class_input = st.selectbox(
+        "Optional microbiome-predicted pH class (measured pH takes priority if provided)",
+        options=["None", "Low", "Medium", "High"],
+    )
+
+    if st.button("Assess soil profile and crop suitability"):
+        from src_ext.climate import fetch_climate
+        from src_ext.crops import assess_crops
+        from src_ext.soil_profile import assess_soil_profile
+
+        rain_val = manual_rain if manual_rain > 0 else None
+        temp_val = manual_temp if manual_temp > 0 else None
+
+        if use_nasa:
+            clim = fetch_climate(lat, lon)
+            if "error" in clim:
+                st.warning(f"NASA POWER lookup unavailable ({clim['error']}). Using manual climate values if supplied.")
+            else:
+                if rain_val is None:
+                    rain_val = clim.get("annual_rainfall_mm")
+                if temp_val is None:
+                    temp_val = clim.get("mean_temperature_c")
+                st.info(
+                    f"Climate ({clim['period']}, {clim['source']}): "
+                    f"Rainfall ≈ {clim.get('annual_rainfall_mm')} mm/yr, "
+                    f"Mean Temp ≈ {clim.get('mean_temperature_c')} °C. {clim['disclaimer']}"
+                )
+
+        soil_result = assess_soil_profile(
+            ph=ph_in,
+            ec=ec_in,
+            organic_carbon=org_c,
+            nitrogen=n_in,
+            phosphorus=p_in,
+            potassium=k_in,
+        )
+        predicted_ph_class = ph_class_input if ph_class_input != "None" else None
+        crop_result = assess_crops(
+            ph=ph_in,
+            ec=ec_in,
+            organic_carbon=org_c,
+            nitrogen=n_in,
+            phosphorus=p_in,
+            potassium=k_in,
+            annual_rainfall=rain_val,
+            temperature=temp_val,
+            predicted_ph_class=predicted_ph_class,
+            ph_cutoffs=read_ph_cutoffs(),
+        )
+
+        st.subheader("Soil Quality Assessment")
+        rating_rows = []
+        for pname, rating in soil_result.ratings.items():
+            rating_rows.append(
+                {
+                    "Parameter": pname,
+                    "Value": rating.value,
+                    "Unit": rating.unit,
+                    "Rating": rating.rating_class or "no rating available",
+                    "Score (0-100)": rating.score,
+                    "Source Status": rating.status,
+                    "Guidance": rating.guidance or "—",
+                }
+            )
+        st.dataframe(pd.DataFrame(rating_rows), use_container_width=True)
+
+        if soil_result.sqi_score is not None:
+            fig_sqi = go.Figure(
+                go.Indicator(
+                    mode="gauge+number",
+                    value=soil_result.sqi_score,
+                    title={"text": f"Rule-Based SQI ({soil_result.sqi_category})"},
+                    gauge={"axis": {"range": [0, 100]}},
+                )
+            )
+            fig_sqi.update_layout(height=280)
+            st.plotly_chart(fig_sqi, use_container_width=True)
+        else:
+            st.warning(
+                f"SQI omitted: fewer than 3 verified parameters rated "
+                f"({len(soil_result.parameters_used)} rated)."
+            )
+        st.caption(soil_result.banner)
+
+        if soil_result.unverified_parameters:
+            st.warning(
+                "Parameters lacking verified thresholds ('TO VERIFY'): "
+                f"{', '.join(soil_result.unverified_parameters.keys())}."
+            )
+
+        st.subheader("Crop Suitability (Rule-Based Lookup)")
+        if crop_result.ph_note:
+            st.info(crop_result.ph_note)
+        st.write(f"**Crop thresholds source status:** {crop_result.source_status}")
+
+        for cv in crop_result.crop_verdicts:
+            verdict_str = cv.verdict if cv.n_assessed >= 3 else f"insufficient information ({cv.n_assessed} assessed)"
+            limiting_str = ", ".join(cv.limiting_parameters) if cv.limiting_parameters else "—"
+            unknown_str = ", ".join(cv.unknown_parameters) if cv.unknown_parameters else "—"
+            with st.expander(f"{cv.crop.title()}: {verdict_str}"):
+                st.write(f"- **Verdict:** {verdict_str}")
+                st.write(f"- **Limiting parameters:** {limiting_str}")
+                st.write(f"- **Unknown (no verified range):** {unknown_str}")
+                for a in cv.assessments:
+                    st.write(f"  * `{a.parameter}` ({a.unit}): **{a.assessment}**")
+
+        st.caption(crop_result.banner)
+
+
+def main() -> None:
+    render_banner()
+    tab1, tab2, tab3 = st.tabs(["Results & Visuals", "Microbiome → pH class", "Soil profile & crop suitability"])
+    with tab1:
+        tab1_results()
+    with tab2:
+        tab2_microbiome_predict()
+    with tab3:
+        tab3_soil_crops()
+
+
+if __name__ == "__main__":
+    main()

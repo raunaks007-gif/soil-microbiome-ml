@@ -1,0 +1,125 @@
+2026-12-03 01:35:53,979 | INFO | phase5_models | Precomputed nested fold matrices for 15 (feat_set, study) pairs
+2026-12-03 01:35:53,996 | INFO | phase5_models | Completed classification | Set A | Dummy
+2026-12-03 01:35:54,204 | INFO | phase5_models | Completed classification | Set A | LogisticRegression
+2026-12-03 01:36:52,437 | INFO | phase5_models | Completed classification | Set A | RandomForest
+2026-12-03 01:36:57,278 | INFO | phase5_models | Completed classification | Set A | XGBoost
+2026-12-03 01:36:57,920 | INFO | phase5_models | Completed classification | Set B | LogisticRegression
+2026-12-03 01:37:53,088 | INFO | phase5_models | Completed classification | Set B | RandomForest
+2026-12-03 01:40:10,579 | INFO | phase5_models | Completed classification | Set B | XGBoost
+2026-12-03 01:40:11,141 | INFO | phase5_models | Completed classification | Set C | LogisticRegression
+2026-12-03 01:41:03,716 | INFO | phase5_models | Completed classification | Set C | RandomForest
+2026-12-03 01:43:18,706 | INFO | phase5_models | Completed classification | Set C | XGBoost
+2026-12-03 01:43:18,710 | INFO | phase5_models | Completed regression | Set A | Dummy
+2026-12-03 01:43:18,777 | INFO | phase5_models | Completed regression | Set A | Ridge
+2026-12-03 01:43:45,657 | INFO | phase5_models | Completed regression | Set A | RandomForest
+2026-12-03 01:43:47,933 | INFO | phase5_models | Completed regression | Set A | XGBoost
+2026-12-03 01:43:48,333 | INFO | phase5_models | Completed regression | Set B | Ridge
+2026-12-03 01:46:07,094 | INFO | phase5_models | Precomputed nested fold matrices for 15 (feat_set, study) pairs
+2026-12-03 01:46:07,134 | INFO | phase5_models | Completed classification | Set A | Dummy
+2026-12-03 01:46:07,350 | INFO | phase5_models | Completed classification | Set A | LogisticRegression
+2026-12-03 01:46:43,457 | INFO | phase5_models | Completed classification | Set A | RandomForest
+2026-12-03 01:46:47,695 | INFO | phase5_models | Completed classification | Set A | XGBoost
+2026-12-03 01:46:48,243 | INFO | phase5_models | Completed classification | Set B | LogisticRegression
+2026-12-03 01:47:43,515 | INFO | phase5_models | Completed classification | Set B | RandomForest
+2026-12-03 01:48:10,244 | INFO | phase5_models | Completed regression | Set B | RandomForest
+2026-12-03 01:50:03,733 | INFO | phase5_models | Completed classification | Set B | XGBoost
+2026-12-03 01:50:04,334 | INFO | phase5_models | Completed classification | Set C | LogisticRegression
+2026-12-03 01:50:24,909 | INFO | phase5_models | Completed regression | Set B | XGBoost
+2026-12-03 01:50:25,231 | INFO | phase5_models | Completed regression | Set C | Ridge
+2026-12-03 01:50:59,897 | INFO | phase5_models | Completed classification | Set C | RandomForest
+2026-12-03 01:53:12,486 | INFO | phase5_models | Completed classification | Set C | XGBoost
+2026-12-03 01:53:12,489 | INFO | phase5_models | Completed regression | Set A | Dummy
+2026-12-03 01:53:12,558 | INFO | phase5_models | Completed regression | Set A | Ridge
+2026-12-03 01:53:39,224 | INFO | phase5_models | Completed regression | Set A | RandomForest
+2026-12-03 01:53:41,272 | INFO | phase5_models | Completed regression | Set A | XGBoost
+2026-12-03 01:53:41,631 | INFO | phase5_models | Completed regression | Set B | Ridge
+2026-12-03 01:54:46,558 | INFO | phase5_models | Completed regression | Set C | RandomForest
+2026-12-03 01:56:58,979 | INFO | phase5_models | Completed regression | Set C | XGBoost
+2026-12-03 01:56:58,993 | INFO | phase5_models | Model Comparison:
+          task feature_set              model  n_folds  balanced_accuracy_mean  balanced_accuracy_std  macro_f1_mean  macro_f1_std  roc_auc_ovr_mean  roc_auc_ovr_std  r2_mean  r2_std  rmse_mean  rmse_std  mae_mean  mae_std
+classification    Baseline              Dummy        5                  0.1667                 0.2357         0.0612        0.1161            0.5000           0.0000      NaN     NaN        NaN       NaN       NaN      NaN
+classification           A LogisticRegression        5                  0.6735                 0.2600         0.4592        0.4439            0.6371           0.1195      NaN     NaN        NaN       NaN       NaN      NaN
+classification           A       RandomForest        5                  0.4235                 0.2869         0.1900        0.2315            0.6335           0.1548      NaN     NaN        NaN       NaN       NaN      NaN
+classification           A            XGBoost        5                  0.4235                 0.2869         0.1900        0.2315            0.6335           0.1548      NaN     NaN        NaN       NaN       NaN      NaN
+classification           B LogisticRegression        5                  0.4131                 0.2083         0.2264        0.1678            0.5581           0.2682      NaN     NaN        NaN       NaN       NaN      NaN
+classification           B       RandomForest        5                  0.5919                 0.3538         0.3871        0.4171            0.6551           0.2003      NaN     NaN        NaN       NaN       NaN      NaN
+classification           B            XGBoost        5                  0.5408                 0.3525         0.2655        0.2011            0.5101           0.1620      NaN     NaN        NaN       NaN       NaN      NaN
+classification           C LogisticRegression        5                  0.4182                 0.1924         0.2277        0.1777            0.5628           0.2547      NaN     NaN        NaN       NaN       NaN      NaN
+classification           C       RandomForest        5                  0.5720                 0.3271         0.3915        0.4065            0.6548           0.1849      NaN     NaN        NaN       NaN       NaN      NaN
+classification           C            XGBoost        5                  0.5673                 0.2706         0.3127        0.2272            0.5474           0.1462      NaN     NaN        NaN       NaN       NaN      NaN
+    regression    Baseline              Dummy        5                     NaN                    NaN            NaN           NaN               NaN              NaN -18.2301 25.3762     0.8182    0.1579    0.7507   0.1535
+    regression           A              Ridge        5                     NaN                    NaN            NaN           NaN               NaN              NaN -19.2703 28.2311     0.6962    0.2355    0.6284   0.2364
+    regression           A       RandomForest        5                     NaN                    NaN            NaN           NaN               NaN              NaN -33.3247 57.5301     0.8892    0.3963    0.8226   0.3971
+    regression           A            XGBoost        5                     NaN                    NaN            NaN           NaN               NaN              NaN -33.9135 60.4217     0.8072    0.4110    0.7448   0.4126
+    regression           B              Ridge        5                     NaN                    NaN            NaN           NaN               NaN              NaN -11.2238 11.4776     0.7179    0.2204    0.6192   0.1662
+    regression           B       RandomForest        5                     NaN                    NaN            NaN           NaN               NaN              NaN  -9.1256  9.0736     0.7497    0.2817    0.6652   0.2515
+    regression           B            XGBoost        5                     NaN                    NaN            NaN           NaN               NaN              NaN  -8.2741  7.4962     0.7258    0.2916    0.6361   0.2600
+    regression           C              Ridge        5                     NaN                    NaN            NaN           NaN               NaN              NaN -11.1856 11.6891     0.7078    0.2446    0.6100   0.1941
+    regression           C       RandomForest        5                     NaN                    NaN            NaN           NaN               NaN              NaN -24.6399 31.0449     0.9393    0.2153    0.8774   0.1867
+    regression           C            XGBoost        5                     NaN                    NaN            NaN           NaN               NaN              NaN -17.8630 18.8835     0.8755    0.2650    0.8089   0.2325
+2026-12-03 01:58:04,489 | INFO | phase5_models | Completed regression | Set B | RandomForest
+2026-12-03 02:00:16,964 | INFO | phase5_models | Completed regression | Set B | XGBoost
+2026-12-03 02:00:17,555 | INFO | phase5_models | Completed regression | Set C | Ridge
+2026-12-03 02:04:42,334 | INFO | phase5_models | Completed regression | Set C | RandomForest
+2026-12-03 02:06:52,872 | INFO | phase5_models | Completed regression | Set C | XGBoost
+2026-12-03 02:06:52,885 | INFO | phase5_models | Model Comparison:
+          task feature_set              model  n_folds  balanced_accuracy_mean  balanced_accuracy_std  macro_f1_mean  macro_f1_std  roc_auc_ovr_mean  roc_auc_ovr_std  r2_mean  r2_std  rmse_mean  rmse_std  mae_mean  mae_std
+classification    Baseline              Dummy        5                  0.1667                 0.2357         0.0612        0.1161            0.5000           0.0000      NaN     NaN        NaN       NaN       NaN      NaN
+classification           A LogisticRegression        5                  0.6735                 0.2600         0.4592        0.4439            0.6371           0.1195      NaN     NaN        NaN       NaN       NaN      NaN
+classification           A       RandomForest        5                  0.4235                 0.2869         0.1900        0.2315            0.6335           0.1548      NaN     NaN        NaN       NaN       NaN      NaN
+classification           A            XGBoost        5                  0.4235                 0.2869         0.1900        0.2315            0.6335           0.1548      NaN     NaN        NaN       NaN       NaN      NaN
+classification           B LogisticRegression        5                  0.4131                 0.2083         0.2264        0.1678            0.5581           0.2682      NaN     NaN        NaN       NaN       NaN      NaN
+classification           B       RandomForest        5                  0.5919                 0.3538         0.3871        0.4171            0.6551           0.2003      NaN     NaN        NaN       NaN       NaN      NaN
+classification           B            XGBoost        5                  0.5408                 0.3525         0.2655        0.2011            0.5101           0.1620      NaN     NaN        NaN       NaN       NaN      NaN
+classification           C LogisticRegression        5                  0.4182                 0.1924         0.2277        0.1777            0.5628           0.2547      NaN     NaN        NaN       NaN       NaN      NaN
+classification           C       RandomForest        5                  0.5720                 0.3271         0.3915        0.4065            0.6548           0.1849      NaN     NaN        NaN       NaN       NaN      NaN
+classification           C            XGBoost        5                  0.5673                 0.2706         0.3127        0.2272            0.5474           0.1462      NaN     NaN        NaN       NaN       NaN      NaN
+    regression    Baseline              Dummy        5                     NaN                    NaN            NaN           NaN               NaN              NaN -18.2301 25.3762     0.8182    0.1579    0.7507   0.1535
+    regression           A              Ridge        5                     NaN                    NaN            NaN           NaN               NaN              NaN -19.2703 28.2311     0.6962    0.2355    0.6284   0.2364
+    regression           A       RandomForest        5                     NaN                    NaN            NaN           NaN               NaN              NaN -33.3247 57.5301     0.8892    0.3963    0.8226   0.3971
+    regression           A            XGBoost        5                     NaN                    NaN            NaN           NaN               NaN              NaN -33.9135 60.4217     0.8072    0.4110    0.7448   0.4126
+    regression           B              Ridge        5                     NaN                    NaN            NaN           NaN               NaN              NaN -11.2238 11.4776     0.7179    0.2204    0.6192   0.1662
+    regression           B       RandomForest        5                     NaN                    NaN            NaN           NaN               NaN              NaN  -9.1256  9.0736     0.7497    0.2817    0.6652   0.2515
+    regression           B            XGBoost        5                     NaN                    NaN            NaN           NaN               NaN              NaN  -8.2741  7.4962     0.7258    0.2916    0.6361   0.2600
+    regression           C              Ridge        5                     NaN                    NaN            NaN           NaN               NaN              NaN -11.1856 11.6891     0.7078    0.2446    0.6100   0.1941
+    regression           C       RandomForest        5                     NaN                    NaN            NaN           NaN               NaN              NaN -24.6399 31.0449     0.9393    0.2153    0.8774   0.1867
+    regression           C            XGBoost        5                     NaN                    NaN            NaN           NaN               NaN              NaN -17.8630 18.8835     0.8755    0.2650    0.8089   0.2325
+2026-12-03 02:16:44,127 | INFO | phase5_models | Nested LOSO outputs already exist; skipping rerun.
+2026-12-03 02:17:20,990 | INFO | phase5_models | Saved pooled_regression_metrics.csv:
+feature_set        model  n_samples  pooled_r2  pooled_rmse  pooled_mae
+   Baseline        Dummy        266    -0.4949       0.7916      0.7125
+          A        Ridge        266    -0.2774       0.7318      0.6459
+          A RandomForest        266    -0.9467       0.9034      0.7757
+          A      XGBoost        266    -0.7063       0.8458      0.7249
+          B        Ridge        266    -0.4650       0.7837      0.6616
+          B RandomForest        266    -0.6493       0.8315      0.7228
+          B      XGBoost        266    -0.5490       0.8058      0.6854
+          C        Ridge        266    -0.4459       0.7786      0.6546
+          C RandomForest        266    -1.1368       0.9465      0.8710
+          C      XGBoost        266    -1.0316       0.9229      0.8342
+2026-12-03 02:17:20,993 | INFO | phase5_models | permutation_test.csv already exists; skipping.
+2026-12-03 02:17:34,106 | INFO | phase5_models | Saved learning_curve.csv (65 rows)
+2026-12-03 02:17:47,747 | INFO | phase5_models | Completed classification | Set A | Dummy
+2026-12-03 02:17:47,962 | INFO | phase5_models | Completed classification | Set A | LogisticRegression
+2026-12-03 02:18:24,208 | INFO | phase5_models | Completed classification | Set A | RandomForest
+2026-12-03 02:18:28,389 | INFO | phase5_models | Completed classification | Set A | XGBoost
+2026-12-03 02:18:29,022 | INFO | phase5_models | Completed classification | Set B | LogisticRegression
+2026-12-03 02:19:25,076 | INFO | phase5_models | Completed classification | Set B | RandomForest
+2026-12-03 02:21:48,327 | INFO | phase5_models | Completed classification | Set B | XGBoost
+2026-12-03 02:21:48,829 | INFO | phase5_models | Completed classification | Set C | LogisticRegression
+2026-12-03 02:22:43,418 | INFO | phase5_models | Completed classification | Set C | RandomForest
+2026-12-03 02:25:01,112 | INFO | phase5_models | Completed classification | Set C | XGBoost
+2026-12-03 02:25:01,116 | INFO | phase5_models | Completed regression | Set A | Dummy
+2026-12-03 02:25:01,186 | INFO | phase5_models | Completed regression | Set A | Ridge
+2026-12-03 02:25:27,928 | INFO | phase5_models | Completed regression | Set A | RandomForest
+2026-12-03 02:25:30,034 | INFO | phase5_models | Completed regression | Set A | XGBoost
+2026-12-03 02:25:30,267 | INFO | phase5_models | Completed regression | Set B | Ridge
+2026-12-03 02:30:04,448 | INFO | phase5_models | Completed regression | Set B | RandomForest
+2026-12-03 02:32:16,122 | INFO | phase5_models | Completed regression | Set B | XGBoost
+2026-12-03 02:32:16,358 | INFO | phase5_models | Completed regression | Set C | Ridge
+2026-12-03 02:36:31,304 | INFO | phase5_models | Completed regression | Set C | RandomForest
+2026-12-03 02:38:40,098 | INFO | phase5_models | Completed regression | Set C | XGBoost
+2026-12-03 02:40:01,448 | INFO | phase5_models | Nested LOSO outputs already exist; skipping rerun.
+2026-12-03 02:40:01,451 | INFO | phase5_models | pooled_regression_metrics.csv already exists; skipping.
+2026-12-03 02:40:01,454 | INFO | phase5_models | permutation_test.csv already exists; skipping.
+2026-12-03 02:40:01,454 | INFO | phase5_models | learning_curve.csv already exists; skipping.

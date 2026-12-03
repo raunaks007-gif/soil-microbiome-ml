@@ -1,0 +1,19 @@
+study_id,bioproject,publication,country,state,crop,platform,n_runs_total,n_included,chemistry_fields,included,reason
+PRJNA887236,PRJNA887236,PMC10226189 (Kumar et al. 2023),India,Uttar Pradesh (Upper IGP),Wheat rhizosphere,ILLUMINA PAIRED,20,20,"SOC, pH, EC, N, P, K, S, Fe",True,Included: IGP wheat rhizosphere with full per-sample chemistry
+PRJNA914075,PRJNA914075,PMC10356824 (Kumar et al. 2023),India,Bihar (Eastern IGP),Rice-Wheat-Greengram,ILLUMINA PAIRED,35,35,"SOC, pH, EC, N, P, K, Fe, Mn, Zn, Cu (scenario means)",True,Included: IGP rice-wheat system with scenario-level chemistry mapped via Data_Sheet_1 Fig S1
+PRJNA665712,PRJNA665712,PMC8408145 (Hinsu et al. 2021),India,Gujarat,Peanut rhizosphere/bulk,ILLUMINA PAIRED,117,90,pH (per-sample BioSample),True,Included: 90 16S AMPLICON runs with per-sample pH (11 WGS and 16 unlabelled excluded)
+PRJNA851912,PRJNA851912,PMC11079051 (2024),India,Gujarat,Peanut rhizosphere,ILLUMINA PAIRED,88,75,pH (per-sample BioSample),True,Included: 75 culture-independent rhizosphere runs with per-sample pH (13 cultured excluded)
+PRJNA1126111,PRJNA1126111,NCBI BioProject (ICAR-IISS),India,Madhya Pradesh (Bhopal),Chickpea/agricultural bulk soil,ILLUMINA PAIRED,48,48,pH (per-sample BioSample),True,Included: 48 agricultural soil 16S runs with per-sample pH
+PRJEB24037,PRJEB24037,Seed BioProject,India,Punjab,Rice,None,0,0,None,False,Excluded: 0 sequencing runs and 0 BioSamples deposited
+PRJNA574892,PRJNA574892,PMC11671494 (2024),Pakistan,Punjab (Faisalabad/Sheikhupura),Rice (leaf/soil),ILLUMINA PAIRED,15,0,None,False,Excluded: Pakistan; mixed leaf/soil; no per-sample soil chemistry
+PRJNA544498,PRJNA544498,PMC8956909 (DiB 2022),Pakistan,Punjab (Kallar Syedan),Maize/Wheat rhizosphere,ION_TORRENT SINGLE,4,0,Bulk depth summary only,False,Excluded: n=4 (<10 minimum) and Pakistan
+PRJEB88143,PRJEB88143,PMC12777282 (2025),India,Gujarat,Turmeric,ILLUMINA PAIRED,108,0,Figures only (no numeric table),False,Excluded: No numeric per-sample chemistry table in paper or MOESM2.xlsx
+PRJNA563825,PRJNA563825,PMC7399647 (2020),India,Haryana (Karnal IGP),Rice-Wheat CA,ILLUMINA PAIRED,6,0,"SOC, pH, EC, N, P, K",False,Excluded: Only 6 pooled runs (<10 minimum)
+PRJNA719998,PRJNA719998,PMC10307972 (2023),India,Telangana (Hyderabad),Pigeonpea-Castor CA,ILLUMINA PAIRED,9,0,"SOC, N, P, K",False,Excluded: Only 9 runs (<10 minimum)
+PRJNA544901,PRJNA544901,PMC7283456 (2020),India,Meghalaya (Shillong),Pea in rice rotation,ILLUMINA PAIRED,36,0,"SOC, pH, N, P, K",False,Excluded: No published mapping from B01..R18 to Table 1 treatments
+PRJNA730654,PRJNA730654,NCBI BioProject,India,Jammu & Kashmir,Wild Leucanthemum vulgare,ILLUMINA PAIRED,32,0,"pH, SOC, N",False,Excluded: Fungal ITS amplicon, not 16S
+PRJNA1209648,PRJNA1209648,NCBI BioProject,India,Gujarat,Wheat (CFS vs NFS),ILLUMINA PAIRED,108,0,None,False,Excluded: No linked paper or soil chemistry values
+PRJNA1012368,PRJNA1012368,NCBI BioProject (IIWBR),India,Haryana (Karnal),Rice-Barley CA,ILLUMINA SINGLE,28,0,None,False,Excluded: No linked paper or soil chemistry values
+PRJNA790010,PRJNA790010,PMC9702084 (2022),India,Uttar Pradesh (Mau IGP),Indica rice,ILLUMINA PAIRED,30,0,None,False,Excluded: No soil chemistry values
+PRJNA1171966,PRJNA1171966,PMC12016423 (2025),India,Multiple states,Pigeonpea nodules,ILLUMINA PAIRED,156,0,Soil characterization,False,Excluded: Root nodule samples, not soil/rhizosphere
+PRJEB103795,PRJEB103795,PMC13525719 (2026),Kenya,Central/Western Kenya,Maize,ILLUMINA PAIRED,>40,0,Soil properties,False,Excluded: Outside India/IGP

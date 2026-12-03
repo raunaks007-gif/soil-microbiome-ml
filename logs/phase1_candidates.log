@@ -1,0 +1,17 @@
+2026-12-01 23:06:00,914 | INFO | inspect_candidates | Inspecting PRJNA914075
+2026-12-01 23:06:15,807 | INFO | inspect_candidates | Inspecting PRJNA544901
+2026-12-01 23:06:30,051 | INFO | inspect_candidates | Inspecting PRJNA851912
+2026-12-01 23:07:02,726 | INFO | inspect_candidates | Inspecting PRJNA1358411
+2026-12-01 23:07:10,639 | INFO | inspect_candidates | Inspecting PRJNA1209648
+2026-12-01 23:08:14,402 | INFO | inspect_candidates | Inspecting PRJEB84354
+2026-12-01 23:08:28,147 | INFO | inspect_candidates | Inspecting PRJNA1012368
+2026-12-01 23:08:42,333 | INFO | inspect_candidates | Inspecting PRJNA1560993
+2026-12-01 23:08:54,339 | INFO | inspect_candidates | Inspecting PRJNA1027613
+2026-12-01 23:09:14,182 | INFO | inspect_candidates | Inspecting PRJNA574892
+2026-12-01 23:09:48,164 | INFO | inspect_candidates | Inspecting PRJNA887236
+2026-12-01 23:10:52,298 | INFO | inspect_candidates | Broad EPMC query -> 50 hits
+2026-12-01 23:11:10,546 | INFO | inspect_candidates | Broad EPMC query -> 50 hits
+2026-12-01 23:11:29,222 | INFO | inspect_candidates | Broad EPMC query -> 50 hits
+2026-12-01 23:11:56,654 | INFO | inspect_candidates | Broad EPMC query -> 50 hits
+2026-12-01 23:11:56,660 | INFO | inspect_candidates | Saved 164 broad EPMC hits
+2026-12-01 23:13:39,309 | INFO | inspect_candidates | Broad extraction complete (60 OA papers checked)

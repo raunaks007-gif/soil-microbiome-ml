@@ -1,0 +1,156 @@
+# Soil Health Card rating tables — verified from official sources
+# All thresholds and sources recorded per P8 (no fabricated data).
+# Source: Gujarat Bio Organics (citing ICAR-IISS critical limits for SHC parameters)
+#   URL: https://www.gujaratbio.com/guides/soil-health-card-how-to-read
+#   Accessed: 30 November 2026
+# Note: States and labs may shift boundaries slightly; values close to a limit
+# should be verified with the local agriculture office.
+
+source:
+  title: "Soil Health Card: what the 12 numbers mean and what to do with them"
+  organization: "Gujarat Bio Organics (citing ICAR-IISS)"
+  url: "https://www.gujaratbio.com/guides/soil-health-card-how-to-read"
+  access_date: "2026-11-30"
+  critical_limits_source: "ICAR-IISS (Indian Council of Agricultural Research - Indian Institute of Soil Science)"
+  status: "VERIFIED"
+
+# Default weights for Soil Quality Index (equal weights, user-editable)
+weights:
+  ph: 1.0
+  ec: 1.0
+  organic_carbon: 1.0
+  nitrogen: 1.0
+  phosphorus: 1.0
+  potassium: 1.0
+
+parameters:
+  ph:
+    unit: "pH (1:2 soil:water)"
+    rating_scheme: "acidic/neutral/alkaline"
+    description: "Soil reaction; determines nutrient availability"
+    classes:
+      - name: "Acidic"
+        condition: "ph < 6.5"
+        score: 50
+        guidance: "Below 6.5 is acidic; may limit nutrient availability"
+      - name: "Neutral"
+        condition: "6.5 <= ph <= 7.0"
+        score: 100
+        guidance: "6.5 to 7.0 is neutral — ideal for most crops"
+      - name: "Alkaline"
+        condition: "ph > 7.0"
+        score: 50
+        guidance: "Above 7.0 is alkaline; may limit micronutrient availability"
+    plausible_range: [3.0, 11.0]
+
+  ec:
+    unit: "dS/m (1:2 extract)"
+    rating_scheme: "normal/saline"
+    description: "Electrical conductivity; measures soil salinity"
+    classes:
+      - name: "Normal"
+        condition: "ec < 4.0"
+        score: 100
+        guidance: "Below 4.0 dS/m is normal salt level"
+      - name: "Saline"
+        condition: "ec >= 4.0"
+        score: 0
+        guidance: "Above 4.0 dS/m is saline; salt stress risk"
+    plausible_range: [0.0, 50.0]
+
+  organic_carbon:
+    unit: "%"
+    rating_scheme: "low/medium/high"
+    description: "Organic carbon; indicator of soil life and fertility"
+    classes:
+      - name: "Low"
+        condition: "oc < 0.50"
+        score: 30
+        guidance: "Below 0.50% is low organic carbon"
+      - name: "Medium"
+        condition: "0.50 <= oc <= 0.75"
+        score: 60
+        guidance: "0.50 to 0.75% is medium organic carbon"
+      - name: "High"
+        condition: "oc > 0.75"
+        score: 100
+        guidance: "Above 0.75% is high organic carbon"
+    plausible_range: [0.0, 10.0]
+
+  nitrogen:
+    unit: "kg/ha"
+    rating_scheme: "low/medium/high"
+    description: "Available nitrogen; needed in large amounts by crops"
+    classes:
+      - name: "Low"
+        condition: "n < 280"
+        score: 30
+        guidance: "Below 280 kg/ha is low available nitrogen"
+      - name: "Medium"
+        condition: "280 <= n <= 560"
+        score: 60
+        guidance: "280 to 560 kg/ha is medium available nitrogen"
+      - name: "High"
+        condition: "n > 560"
+        score: 100
+        guidance: "Above 560 kg/ha is high available nitrogen"
+    plausible_range: [0.0, 2000.0]
+
+  phosphorus:
+    unit: "kg/ha"
+    rating_scheme: "low/medium/high"
+    description: "Available phosphorus (P)"
+    classes:
+      - name: "Low"
+        condition: "p < 10"
+        score: 30
+        guidance: "Below 10 kg/ha is low available phosphorus"
+      - name: "Medium"
+        condition: "10 <= p <= 25"
+        score: 60
+        guidance: "10 to 25 kg/ha is medium available phosphorus"
+      - name: "High"
+        condition: "p > 25"
+        score: 100
+        guidance: "Above 25 kg/ha is high available phosphorus"
+    plausible_range: [0.0, 500.0]
+
+  potassium:
+    unit: "kg/ha"
+    rating_scheme: "low/medium/high"
+    description: "Available potassium (K) / potash"
+    classes:
+      - name: "Low"
+        condition: "k < 120"
+        score: 30
+        guidance: "Below 120 kg/ha is low available potassium"
+      - name: "Medium"
+        condition: "120 <= k <= 280"
+        score: 60
+        guidance: "120 to 280 kg/ha is medium available potassium"
+      - name: "High"
+        condition: "k > 280"
+        score: 100
+        guidance: "Above 280 kg/ha is high available potassium"
+    plausible_range: [0.0, 1000.0]
+
+# Parameters NOT in verified sources — excluded from SQI until a source is opened
+unverified_parameters:
+  sulphur:
+    unit: "mg/kg"
+    status: "TO VERIFY (no source opened)"
+  zinc:
+    unit: "mg/kg"
+    status: "TO VERIFY (no source opened)"
+  iron:
+    unit: "mg/kg"
+    status: "TO VERIFY (no source opened)"
+  copper:
+    unit: "mg/kg"
+    status: "TO VERIFY (no source opened)"
+  manganese:
+    unit: "mg/kg"
+    status: "TO VERIFY (no source opened)"
+  boron:
+    unit: "mg/kg"
+    status: "TO VERIFY (no source opened)"

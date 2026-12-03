@@ -1,0 +1,26 @@
+name: soil-microbiome-igp
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - xgboost
+  - shap
+  - matplotlib
+  - seaborn
+  - biopython
+  - scikit-bio
+  - statsmodels
+  - pyyaml
+  - pytest
+  - tqdm
+  - requests
+  - openpyxl
+  - pip
+  - pip:
+      - pysradb

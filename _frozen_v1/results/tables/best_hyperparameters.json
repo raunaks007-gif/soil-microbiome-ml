@@ -1,0 +1,432 @@
+{
+  "classification|A|Dummy|PRJNA1126111": {},
+  "classification|A|Dummy|PRJNA665712": {},
+  "classification|A|Dummy|PRJNA851912": {},
+  "classification|A|Dummy|PRJNA887236": {},
+  "classification|A|Dummy|PRJNA914075": {},
+  "classification|A|LogisticRegression|PRJNA1126111": {
+    "C": 0.01
+  },
+  "classification|A|LogisticRegression|PRJNA665712": {
+    "C": 0.1
+  },
+  "classification|A|LogisticRegression|PRJNA851912": {
+    "C": 0.01
+  },
+  "classification|A|LogisticRegression|PRJNA887236": {
+    "C": 10.0
+  },
+  "classification|A|LogisticRegression|PRJNA914075": {
+    "C": 10.0
+  },
+  "classification|A|RandomForest|PRJNA1126111": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "classification|A|RandomForest|PRJNA665712": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "classification|A|RandomForest|PRJNA851912": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "classification|A|RandomForest|PRJNA887236": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "classification|A|RandomForest|PRJNA914075": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "classification|A|XGBoost|PRJNA1126111": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "classification|A|XGBoost|PRJNA665712": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "classification|A|XGBoost|PRJNA851912": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "classification|A|XGBoost|PRJNA887236": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "classification|A|XGBoost|PRJNA914075": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 400,
+    "subsample": 0.8
+  },
+  "classification|B|LogisticRegression|PRJNA1126111": {
+    "C": 0.01
+  },
+  "classification|B|LogisticRegression|PRJNA665712": {
+    "C": 0.01
+  },
+  "classification|B|LogisticRegression|PRJNA851912": {
+    "C": 0.01
+  },
+  "classification|B|LogisticRegression|PRJNA887236": {
+    "C": 1.0
+  },
+  "classification|B|LogisticRegression|PRJNA914075": {
+    "C": 0.01
+  },
+  "classification|B|RandomForest|PRJNA1126111": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "classification|B|RandomForest|PRJNA665712": {
+    "n_estimators": 600,
+    "max_depth": null,
+    "min_samples_leaf": 3
+  },
+  "classification|B|RandomForest|PRJNA851912": {
+    "n_estimators": 600,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "classification|B|RandomForest|PRJNA887236": {
+    "n_estimators": 600,
+    "max_depth": null,
+    "min_samples_leaf": 3
+  },
+  "classification|B|RandomForest|PRJNA914075": {
+    "n_estimators": 600,
+    "max_depth": null,
+    "min_samples_leaf": 3
+  },
+  "classification|B|XGBoost|PRJNA1126111": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "classification|B|XGBoost|PRJNA665712": {
+    "max_depth": 5,
+    "learning_rate": 0.05,
+    "n_estimators": 400,
+    "subsample": 0.8
+  },
+  "classification|B|XGBoost|PRJNA851912": {
+    "max_depth": 3,
+    "learning_rate": 0.1,
+    "n_estimators": 400,
+    "subsample": 0.8
+  },
+  "classification|B|XGBoost|PRJNA887236": {
+    "max_depth": 5,
+    "learning_rate": 0.1,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "classification|B|XGBoost|PRJNA914075": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 400,
+    "subsample": 0.8
+  },
+  "classification|C|LogisticRegression|PRJNA1126111": {
+    "C": 0.01
+  },
+  "classification|C|LogisticRegression|PRJNA665712": {
+    "C": 1.0
+  },
+  "classification|C|LogisticRegression|PRJNA851912": {
+    "C": 0.01
+  },
+  "classification|C|LogisticRegression|PRJNA887236": {
+    "C": 1.0
+  },
+  "classification|C|LogisticRegression|PRJNA914075": {
+    "C": 0.1
+  },
+  "classification|C|RandomForest|PRJNA1126111": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 3
+  },
+  "classification|C|RandomForest|PRJNA665712": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "classification|C|RandomForest|PRJNA851912": {
+    "n_estimators": 600,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "classification|C|RandomForest|PRJNA887236": {
+    "n_estimators": 600,
+    "max_depth": null,
+    "min_samples_leaf": 3
+  },
+  "classification|C|RandomForest|PRJNA914075": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "classification|C|XGBoost|PRJNA1126111": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "classification|C|XGBoost|PRJNA665712": {
+    "max_depth": 5,
+    "learning_rate": 0.1,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "classification|C|XGBoost|PRJNA851912": {
+    "max_depth": 5,
+    "learning_rate": 0.1,
+    "n_estimators": 400,
+    "subsample": 0.8
+  },
+  "classification|C|XGBoost|PRJNA887236": {
+    "max_depth": 5,
+    "learning_rate": 0.1,
+    "n_estimators": 400,
+    "subsample": 0.8
+  },
+  "classification|C|XGBoost|PRJNA914075": {
+    "max_depth": 5,
+    "learning_rate": 0.1,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "regression|A|Dummy|PRJNA1126111": {},
+  "regression|A|Dummy|PRJNA665712": {},
+  "regression|A|Dummy|PRJNA851912": {},
+  "regression|A|Dummy|PRJNA887236": {},
+  "regression|A|Dummy|PRJNA914075": {},
+  "regression|A|Ridge|PRJNA1126111": {
+    "alpha": 10.0
+  },
+  "regression|A|Ridge|PRJNA665712": {
+    "alpha": 100.0
+  },
+  "regression|A|Ridge|PRJNA851912": {
+    "alpha": 100.0
+  },
+  "regression|A|Ridge|PRJNA887236": {
+    "alpha": 100.0
+  },
+  "regression|A|Ridge|PRJNA914075": {
+    "alpha": 100.0
+  },
+  "regression|A|RandomForest|PRJNA1126111": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 3
+  },
+  "regression|A|RandomForest|PRJNA665712": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 3
+  },
+  "regression|A|RandomForest|PRJNA851912": {
+    "n_estimators": 600,
+    "max_depth": null,
+    "min_samples_leaf": 3
+  },
+  "regression|A|RandomForest|PRJNA887236": {
+    "n_estimators": 600,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "regression|A|RandomForest|PRJNA914075": {
+    "n_estimators": 600,
+    "max_depth": null,
+    "min_samples_leaf": 3
+  },
+  "regression|A|XGBoost|PRJNA1126111": {
+    "max_depth": 3,
+    "learning_rate": 0.1,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "regression|A|XGBoost|PRJNA665712": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "regression|A|XGBoost|PRJNA851912": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "regression|A|XGBoost|PRJNA887236": {
+    "max_depth": 5,
+    "learning_rate": 0.1,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "regression|A|XGBoost|PRJNA914075": {
+    "max_depth": 5,
+    "learning_rate": 0.05,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "regression|B|Ridge|PRJNA1126111": {
+    "alpha": 100.0
+  },
+  "regression|B|Ridge|PRJNA665712": {
+    "alpha": 100.0
+  },
+  "regression|B|Ridge|PRJNA851912": {
+    "alpha": 10.0
+  },
+  "regression|B|Ridge|PRJNA887236": {
+    "alpha": 10.0
+  },
+  "regression|B|Ridge|PRJNA914075": {
+    "alpha": 100.0
+  },
+  "regression|B|RandomForest|PRJNA1126111": {
+    "n_estimators": 300,
+    "max_depth": 10,
+    "min_samples_leaf": 1
+  },
+  "regression|B|RandomForest|PRJNA665712": {
+    "n_estimators": 600,
+    "max_depth": null,
+    "min_samples_leaf": 3
+  },
+  "regression|B|RandomForest|PRJNA851912": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "regression|B|RandomForest|PRJNA887236": {
+    "n_estimators": 300,
+    "max_depth": 10,
+    "min_samples_leaf": 3
+  },
+  "regression|B|RandomForest|PRJNA914075": {
+    "n_estimators": 300,
+    "max_depth": 10,
+    "min_samples_leaf": 1
+  },
+  "regression|B|XGBoost|PRJNA1126111": {
+    "max_depth": 3,
+    "learning_rate": 0.1,
+    "n_estimators": 400,
+    "subsample": 0.8
+  },
+  "regression|B|XGBoost|PRJNA665712": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "regression|B|XGBoost|PRJNA851912": {
+    "max_depth": 5,
+    "learning_rate": 0.1,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "regression|B|XGBoost|PRJNA887236": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 400,
+    "subsample": 0.8
+  },
+  "regression|B|XGBoost|PRJNA914075": {
+    "max_depth": 5,
+    "learning_rate": 0.1,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "regression|C|Ridge|PRJNA1126111": {
+    "alpha": 10.0
+  },
+  "regression|C|Ridge|PRJNA665712": {
+    "alpha": 100.0
+  },
+  "regression|C|Ridge|PRJNA851912": {
+    "alpha": 10.0
+  },
+  "regression|C|Ridge|PRJNA887236": {
+    "alpha": 10.0
+  },
+  "regression|C|Ridge|PRJNA914075": {
+    "alpha": 100.0
+  },
+  "regression|C|RandomForest|PRJNA1126111": {
+    "n_estimators": 600,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "regression|C|RandomForest|PRJNA665712": {
+    "n_estimators": 600,
+    "max_depth": 10,
+    "min_samples_leaf": 1
+  },
+  "regression|C|RandomForest|PRJNA851912": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "regression|C|RandomForest|PRJNA887236": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "regression|C|RandomForest|PRJNA914075": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "regression|C|XGBoost|PRJNA1126111": {
+    "max_depth": 3,
+    "learning_rate": 0.1,
+    "n_estimators": 200,
+    "subsample": 0.8
+  },
+  "regression|C|XGBoost|PRJNA665712": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 400,
+    "subsample": 0.8
+  },
+  "regression|C|XGBoost|PRJNA851912": {
+    "max_depth": 5,
+    "learning_rate": 0.1,
+    "n_estimators": 400,
+    "subsample": 0.8
+  },
+  "regression|C|XGBoost|PRJNA887236": {
+    "max_depth": 3,
+    "learning_rate": 0.05,
+    "n_estimators": 400,
+    "subsample": 0.8
+  },
+  "regression|C|XGBoost|PRJNA914075": {
+    "max_depth": 3,
+    "learning_rate": 0.1,
+    "n_estimators": 400,
+    "subsample": 0.8
+  }
+}

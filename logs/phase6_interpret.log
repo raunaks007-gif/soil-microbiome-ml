@@ -1,0 +1,4 @@
+2026-12-03 02:17:47,027 | INFO | phase6_interpret | Computing held-out SHAP for Set C + Ridge (regression on pH)
+2026-12-03 02:38:40,109 | INFO | phase6_interpret | Phase 6 interpretation & sensitivity analysis complete.
+2026-12-03 02:40:03,717 | INFO | phase6_interpret | Computing held-out SHAP for Set C + Ridge (regression on pH)
+2026-12-03 02:40:04,066 | INFO | phase6_interpret | Phase 6 interpretation & sensitivity analysis complete.

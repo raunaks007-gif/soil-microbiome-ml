@@ -1,0 +1,9 @@
+2026-12-01 23:04:55,310 | WARNING | discover_india_16s | Attempt 1 failed https://www.ebi.ac.uk/europepmc/webservices/rest/search: HTTPSConnectionPool(host='www.ebi.ac.uk', port=443): Read timed out. (read timeout=25)
+2026-12-01 23:04:57,102 | INFO | discover_india_16s | EuropePMC query returned 0 hits
+2026-12-01 23:04:58,083 | INFO | discover_india_16s | EuropePMC query returned 8 hits
+2026-12-01 23:04:59,132 | INFO | discover_india_16s | EuropePMC query returned 0 hits
+2026-12-01 23:05:00,158 | INFO | discover_india_16s | EuropePMC query returned 3 hits
+2026-12-01 23:05:00,165 | INFO | discover_india_16s | Saved 11 unique EuropePMC candidate papers
+2026-12-01 23:05:17,457 | INFO | discover_india_16s | SRA query '("India"[All Fields] OR "Punjab"[All Fields] OR "Indo-Ganget...' -> 500 UIDs
+2026-12-01 23:05:18,847 | INFO | discover_india_16s | SRA query '("Punjab"[All Fields] OR "Haryana"[All Fields] OR "Uttar Pra...' -> 287 UIDs
+2026-12-01 23:05:25,676 | INFO | discover_india_16s | Found 35 BioProjects across 400 SRA runs

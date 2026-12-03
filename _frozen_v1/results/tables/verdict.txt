@@ -1,0 +1,7 @@
+VERDICT (Primary target: Soil pH, 5-study LOSO CV, n=266):
+- Best classification model with microbiome: Feature Set B + RandomForest (Balanced Accuracy = 0.592 +/- 0.354, Macro-F1 = 0.387).
+- Baselines: Dummy = 0.167; Best Feature Set A (Env/Location only) = 0.673.
+- Microbiome vs Baselines (Classification): -0.082 vs Set A; +0.425 vs Dummy.
+- Permutation test (200 within-study shuffles): p = 0.0647 (NOT statistically distinguishable from chance at alpha=0.05).
+- Regression (per-study mean): Best microbiome model = Set C + Ridge (RMSE = 0.708, per-study R2 = -11.186) vs Set A best RMSE = 0.696 and Dummy RMSE = 0.818.
+- Regression (pooled held-out predictions): Best microbiome pooled R2 = -0.446 (Set C + Ridge) vs Set A best pooled R2 = -0.277 and Dummy pooled R2 = -0.495.

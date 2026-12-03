@@ -1,0 +1,15 @@
+2026-12-02 23:44:59,960 | INFO | phase3_eda | Excluded 2 samples with < 5000 reads from EDA
+2026-12-02 23:48:36,846 | INFO | phase3_eda | Excluded 2 samples with < 5000 reads from EDA
+2026-12-02 23:48:37,646 | INFO | phase3_eda | PERMANOVA results:
+  factor  n_groups  pseudo_F     R2  p_value  permutations
+study_id         5   35.0290 0.3493    0.001           999
+    crop         7   18.1024 0.2955    0.001           999
+pH_class         3   12.4379 0.0864    0.001           999
+2026-12-02 23:48:37,646 | WARNING | phase3_eda | BATCH EFFECT WARNING: study_id R2 (0.3493) > pH_class R2 (0.0864). Only LOSO results are meaningful.
+2026-12-03 02:39:58,582 | INFO | phase3_eda | Excluded 2 samples with < 5000 reads from EDA
+2026-12-03 02:39:59,386 | INFO | phase3_eda | PERMANOVA results:
+  factor  n_groups  pseudo_F     R2  p_value  permutations
+study_id         5   35.0290 0.3493    0.001           999
+    crop         7   18.1024 0.2955    0.001           999
+pH_class         3   12.4379 0.0864    0.001           999
+2026-12-03 02:39:59,386 | WARNING | phase3_eda | BATCH EFFECT WARNING: study_id R2 (0.3493) > pH_class R2 (0.0864). Only LOSO results are meaningful.

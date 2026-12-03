@@ -1,0 +1,100 @@
+# Crop requirements — status: TO VERIFY (no official source opened yet)
+# Per P8: no fabricated data. Values marked TO VERIFY will show as
+# "unknown (no range)" in the app. Sources must be ICAR, PAU Package of
+# Practices, FAO EcoCrop, or a cited textbook.
+#
+# Attempted sources (PDFs unreadable as text):
+#   - PAU Package of Practices (rabi/kharif): https://pau.edu/content/ccil/pf/pp_rabi.pdf
+#   - PAU Package of Practices (kharif): https://pau.edu/content/ccil/pf/pp_kharif.pdf
+#   - FAO crop info pages: returned homepage, not crop data
+#
+# source_status: "TO VERIFY" for all entries until a source is opened.
+
+source:
+  status: "TO VERIFY"
+  note: "No official crop requirement source has been opened. All ranges below are placeholders and will show as unknown in the app."
+
+crops:
+  wheat:
+    source_status: "TO VERIFY"
+    parameters:
+      pH: {optimal: null, tolerable: null, unit: "pH", status: "TO VERIFY"}
+      EC: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
+      organic_carbon: {optimal: null, tolerable: null, unit: "%", status: "TO VERIFY"}
+      nitrogen: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      phosphorus: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      potassium: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      annual_rainfall: {optimal: null, tolerable: null, unit: "mm", status: "TO VERIFY"}
+      temperature: {optimal: null, tolerable: null, unit: "°C", status: "TO VERIFY"}
+
+  rice:
+    source_status: "TO VERIFY"
+    parameters:
+      pH: {optimal: null, tolerable: null, unit: "pH", status: "TO VERIFY"}
+      EC: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
+      organic_carbon: {optimal: null, tolerable: null, unit: "%", status: "TO VERIFY"}
+      nitrogen: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      phosphorus: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      potassium: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      annual_rainfall: {optimal: null, tolerable: null, unit: "mm", status: "TO VERIFY"}
+      temperature: {optimal: null, tolerable: null, unit: "°C", status: "TO VERIFY"}
+
+  maize:
+    source_status: "TO VERIFY"
+    parameters:
+      pH: {optimal: null, tolerable: null, unit: "pH", status: "TO VERIFY"}
+      EC: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
+      organic_carbon: {optimal: null, tolerable: null, unit: "%", status: "TO VERIFY"}
+      nitrogen: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      phosphorus: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      potassium: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      annual_rainfall: {optimal: null, tolerable: null, unit: "mm", status: "TO VERIFY"}
+      temperature: {optimal: null, tolerable: null, unit: "°C", status: "TO VERIFY"}
+
+  cotton:
+    source_status: "TO VERIFY"
+    parameters:
+      pH: {optimal: null, tolerable: null, unit: "pH", status: "TO VERIFY"}
+      EC: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
+      organic_carbon: {optimal: null, tolerable: null, unit: "%", status: "TO VERIFY"}
+      nitrogen: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      phosphorus: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      potassium: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      annual_rainfall: {optimal: null, tolerable: null, unit: "mm", status: "TO VERIFY"}
+      temperature: {optimal: null, tolerable: null, unit: "°C", status: "TO VERIFY"}
+
+  sugarcane:
+    source_status: "TO VERIFY"
+    parameters:
+      pH: {optimal: null, tolerable: null, unit: "pH", status: "TO VERIFY"}
+      EC: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
+      organic_carbon: {optimal: null, tolerable: null, unit: "%", status: "TO VERIFY"}
+      nitrogen: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      phosphorus: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      potassium: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      annual_rainfall: {optimal: null, tolerable: null, unit: "mm", status: "TO VERIFY"}
+      temperature: {optimal: null, tolerable: null, unit: "°C", status: "TO VERIFY"}
+
+  mustard:
+    source_status: "TO VERIFY"
+    parameters:
+      pH: {optimal: null, tolerable: null, unit: "pH", status: "TO VERIFY"}
+      EC: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
+      organic_carbon: {optimal: null, tolerable: null, unit: "%", status: "TO VERIFY"}
+      nitrogen: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      phosphorus: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      potassium: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      annual_rainfall: {optimal: null, tolerable: null, unit: "mm", status: "TO VERIFY"}
+      temperature: {optimal: null, tolerable: null, unit: "°C", status: "TO VERIFY"}
+
+  potato:
+    source_status: "TO VERIFY"
+    parameters:
+      pH: {optimal: null, tolerable: null, unit: "pH", status: "TO VERIFY"}
+      EC: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
+      organic_carbon: {optimal: null, tolerable: null, unit: "%", status: "TO VERIFY"}
+      nitrogen: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      phosphorus: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      potassium: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
+      annual_rainfall: {optimal: null, tolerable: null, unit: "mm", status: "TO VERIFY"}
+      temperature: {optimal: null, tolerable: null, unit: "°C", status: "TO VERIFY"}

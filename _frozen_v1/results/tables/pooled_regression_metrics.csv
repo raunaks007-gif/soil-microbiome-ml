@@ -1,0 +1,11 @@
+feature_set,model,n_samples,pooled_r2,pooled_rmse,pooled_mae
+Baseline,Dummy,266,-0.4949,0.7916,0.7125
+A,Ridge,266,-0.2774,0.7318,0.6459
+A,RandomForest,266,-0.9467,0.9034,0.7757
+A,XGBoost,266,-0.7063,0.8458,0.7249
+B,Ridge,266,-0.465,0.7837,0.6616
+B,RandomForest,266,-0.6493,0.8315,0.7228
+B,XGBoost,266,-0.549,0.8058,0.6854
+C,Ridge,266,-0.4459,0.7786,0.6546
+C,RandomForest,266,-1.1368,0.9465,0.871
+C,XGBoost,266,-1.0316,0.9229,0.8342
