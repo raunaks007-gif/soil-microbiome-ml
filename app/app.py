@@ -10,6 +10,7 @@ import json
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -106,6 +107,23 @@ def read_ph_cutoffs() -> dict:
     return json.loads((MODELS_DIR / "ph_cutoffs.json").read_text(encoding="utf-8"))
 
 
+@st.cache_data(ttl=600)
+def build_demo_dataframes() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return (in_distribution_cohort_df, ood_synthetic_df) for 1-click Tab 2 demos."""
+    mmeta = read_model_meta()
+    train_genera = list(mmeta["training_genera"])
+    counts = pd.read_csv(DATA_DIR / "genus_counts.csv", index_col=0)
+    # Pick 2 real cohort samples for sanity demo (disclosed clearly as training-cohort samples)
+    in_dist = counts.loc[counts.sum(axis=1) >= 5000, train_genera].iloc[:2].copy()
+    in_dist.index = [f"cohort_sanity_{idx}" for idx in in_dist.index]
+
+    # Synthetic extreme-skew OOD sample to demonstrate red OOD distance warning
+    ood_vals = np.zeros((1, len(train_genera)), dtype=int)
+    ood_vals[0, ::3] = 25000
+    ood_df = pd.DataFrame(ood_vals, index=["synthetic_ood_extreme"], columns=train_genera)
+    return in_dist, ood_df
+
+
 def render_banner() -> None:
     meta_info = read_metadata_summary()
     studies_str = "; ".join(meta_info["study_labels"])
@@ -130,17 +148,16 @@ def tab1_results() -> None:
 
     mc = read_model_comparison()
     cls_df = mc[mc["task"] == "classification"].copy()
+    per_study_df = read_per_study_performance()
     perm = read_permutation_test()
     pp = read_permanova()
     shap_df = read_shap_top20()
     reg_df = read_pooled_regression()
-    lc_df = read_learning_curve()
     sens_df = read_sensitivity_clr()
     verdict_lines = read_verdict()
     mmeta = read_model_meta()
     ph_c = read_ph_cutoffs()
 
-    # Dynamic metrics lookup
     rf_b = cls_df[(cls_df["feature_set"] == "B") & (cls_df["model"] == "RandomForest")].iloc[0]
     best_a = cls_df[cls_df["feature_set"] == "A"].sort_values("balanced_accuracy_mean", ascending=False).iloc[0]
     dummy_cls = cls_df[cls_df["feature_set"] == "Baseline"].iloc[0]
@@ -150,7 +167,6 @@ def tab1_results() -> None:
     study_row = pp[pp["factor"] == "study_id"].iloc[0]
     ph_row = pp[pp["factor"] == "pH_class"].iloc[0]
 
-    # Top KPI Strip
     c1, c2, c3, c4 = st.columns(4)
     c1.metric(
         "Best Microbiome (Set B + RF)",
@@ -192,7 +208,6 @@ def tab1_results() -> None:
     with st.expander("Saved Verdict File (results/tables/verdict.txt)", expanded=False):
         st.code("\n".join(verdict_lines), language="text")
 
-    # ---- Interactive Visuals Section ----
     st.markdown("---")
     st.subheader("Interactive Model Visuals")
 
@@ -209,7 +224,7 @@ def tab1_results() -> None:
             labels={"balanced_accuracy_mean": "Mean Balanced Accuracy", "Label": "Model"},
         )
         fig_comp.update_layout(xaxis_tickangle=-35, height=420)
-        st.plotly_chart(fig_comp, use_container_width=True)
+        st.plotly_chart(fig_comp, width="stretch")
 
     with vis2:
         fig_perm = px.histogram(
@@ -226,7 +241,7 @@ def tab1_results() -> None:
             annotation_text=f"Observed ({float(perm['observed_score'].iloc[0]):.3f})",
         )
         fig_perm.update_layout(height=420)
-        st.plotly_chart(fig_perm, use_container_width=True)
+        st.plotly_chart(fig_perm, width="stretch")
 
     vis3, vis4 = st.columns(2)
     with vis3:
@@ -240,7 +255,7 @@ def tab1_results() -> None:
             labels={"R2": "Variance Explained (R²)", "factor": "Factor"},
         )
         fig_perm_r2.update_layout(height=400, showlegend=False)
-        st.plotly_chart(fig_perm_r2, use_container_width=True)
+        st.plotly_chart(fig_perm_r2, width="stretch")
 
     with vis4:
         shap_sorted = shap_df.sort_values("mean_abs_shap", ascending=True)
@@ -254,9 +269,8 @@ def tab1_results() -> None:
             labels={"mean_abs_shap": "Mean |SHAP|", "genus": "Genus"},
         )
         fig_shap.update_layout(height=460)
-        st.plotly_chart(fig_shap, use_container_width=True)
+        st.plotly_chart(fig_shap, width="stretch")
 
-    # ---- Publication Figures Gallery ----
     st.markdown("---")
     st.subheader("Publication Figures Gallery (results/figures/)")
     figure_specs = [
@@ -273,19 +287,22 @@ def tab1_results() -> None:
         fpath = FIGS_DIR / fname
         if fpath.exists():
             with gcols[idx % 2]:
-                st.image(str(fpath), caption=f"{fname} — {caption}", use_container_width=True)
+                st.image(str(fpath), caption=f"{fname} — {caption}", width="stretch")
 
-    # ---- Data Tables & Model Card ----
     st.markdown("---")
     st.subheader("Saved Result Tables & Model Card")
-    t1, t2, t3, t4 = st.tabs(["Classification & Regression", "Pooled Regression", "CLR Sensitivity", "Model Card"])
+    t1, t2, t3, t4, t5 = st.tabs(
+        ["Model Comparison", "Per-Study LOSO", "Pooled Regression", "CLR Sensitivity", "Model Card"]
+    )
     with t1:
-        st.dataframe(mc, use_container_width=True)
+        st.dataframe(mc, width="stretch")
     with t2:
-        st.dataframe(reg_df, use_container_width=True)
+        st.dataframe(per_study_df, width="stretch")
     with t3:
-        st.dataframe(sens_df, use_container_width=True)
+        st.dataframe(reg_df, width="stretch")
     with t4:
+        st.dataframe(sens_df, width="stretch")
+    with t5:
         st.write(f"- **Model:** {mmeta.get('model_type', '?')} — Feature Set {mmeta.get('feature_set', '?')}")
         st.write(
             f"- **Target:** {mmeta.get('target', '?')} (pooled pH tertiles: Low ≤ {ph_c.get('low_max', 0):.4f}, "
@@ -305,6 +322,97 @@ def tab1_results() -> None:
 # ---------------------------------------------------------------------------
 # Tab 2: Microbiome -> pH class
 # ---------------------------------------------------------------------------
+def _render_prediction_output(df_counts: pd.DataFrame, source_label: str) -> None:
+    from src_ext.microbiome_predict import predict_ph_class
+
+    result = predict_ph_class(df_counts)
+    st.success(f"Prediction complete ({source_label}; Set B + RandomForest).")
+
+    pred_rows = []
+    for pred in result.predictions:
+        pred_rows.append(
+            {
+                "sample_id": pred.sample_id,
+                "predicted_pH_class": pred.predicted_class,
+                "pH_range": pred.ph_class_range,
+                "total_reads": int(pred.total_reads),
+                "training_genera_present": f"{pred.training_genera_presence_frac:.1%}",
+                "reads_not_used": f"{pred.reads_not_used_frac:.1%}",
+                "ood_distance": round(pred.ood_distance, 2),
+                "ood_flag": pred.ood_flag,
+                **{f"prob_{k}": round(v, 4) for k, v in pred.class_probabilities.items()},
+            }
+        )
+    pred_df = pd.DataFrame(pred_rows)
+    st.dataframe(pred_df, width="stretch")
+
+    v1, v2 = st.columns(2)
+    with v1:
+        prob_records = [
+            {"sample_id": str(pred.sample_id), "pH_class": cls_name, "probability": prob_val}
+            for pred in result.predictions
+            for cls_name, prob_val in pred.class_probabilities.items()
+        ]
+        fig_probs = px.bar(
+            pd.DataFrame(prob_records),
+            x="sample_id",
+            y="probability",
+            color="pH_class",
+            barmode="group",
+            title="Predicted Soil pH Class Probabilities",
+        )
+        fig_probs.update_layout(height=360)
+        st.plotly_chart(fig_probs, width="stretch")
+
+    with v2:
+        ood_records = [
+            {"sample_id": str(pred.sample_id), "aitchison_distance": pred.ood_distance, "ood": pred.ood_flag}
+            for pred in result.predictions
+        ]
+        fig_ood = px.bar(
+            pd.DataFrame(ood_records),
+            x="sample_id",
+            y="aitchison_distance",
+            color="ood",
+            title="Nearest-Neighbor Aitchison Distance vs OOD Threshold",
+        )
+        fig_ood.add_hline(
+            y=float(result.model_info["ood_threshold_90"]),
+            line_dash="dash",
+            line_color="red",
+            annotation_text=f"90th-pct OOD Threshold ({result.model_info['ood_threshold_90']:.2f})",
+        )
+        fig_ood.update_layout(height=360)
+        st.plotly_chart(fig_ood, width="stretch")
+
+    for pred in result.predictions:
+        if pred.ood_flag:
+            st.error(
+                f"⚠ Sample `{pred.sample_id}` is OUT OF DISTRIBUTION: Aitchison distance "
+                f"{pred.ood_distance:.2f} > 90th-pct threshold {pred.ood_threshold:.2f}."
+            )
+
+    for w in result.warnings:
+        st.warning(w)
+
+    # Highlight Top-20 SHAP biomarker genera present in the uploaded sample(s)
+    shap_top = read_shap_top20()
+    top_genera = [g for g in shap_top["genus"].tolist() if g in df_counts.columns]
+    if top_genera:
+        with st.expander("Top SHAP Biomarker Genera Observed in Sample(s)", expanded=False):
+            rel = df_counts[top_genera].div(df_counts.sum(axis=1), axis=0) * 100.0
+            rel_long = rel.T.reset_index().rename(columns={"index": "genus"})
+            merged = shap_top[["genus", "direction", "top20_fold_stability"]].merge(rel_long, on="genus", how="inner")
+            st.dataframe(merged, width="stretch")
+
+    st.download_button(
+        "Download predictions as CSV",
+        data=pred_df.to_csv(index=False).encode("utf-8"),
+        file_name="ph_class_predictions.csv",
+        mime="text/csv",
+    )
+
+
 def tab2_microbiome_predict() -> None:
     st.header("Tab 2: Microbiome → Soil pH Class Prediction")
     mmeta = read_model_meta()
@@ -319,83 +427,42 @@ def tab2_microbiome_predict() -> None:
         "Minimum 5,000 reads/sample and ≥30% overlap with the model's training genera."
     )
 
-    sample_genera = mmeta["training_genera"][:5]
-    template_csv = (
-        "sample_id," + ",".join(sample_genera) + "\n"
-        "sample_1,1200,1100,1000,900,850\n"
-    )
-    st.download_button(
-        "Download minimal CSV schema snippet",
-        data=template_csv.encode("utf-8"),
-        file_name="genus_counts_template.csv",
-        mime="text/csv",
-        key="download_template",
-    )
+    in_dist_df, ood_demo_df = build_demo_dataframes()
+
+    d1, d2, d3 = st.columns(3)
+    with d1:
+        st.download_button(
+            "Download valid 288-genera CSV template",
+            data=in_dist_df.iloc[:1].to_csv().encode("utf-8"),
+            file_name="valid_genus_counts_template.csv",
+            mime="text/csv",
+            key="download_template",
+        )
+    with d2:
+        run_sanity_demo = st.button("Load Cohort Sanity Demo (2 samples)", key="btn_sanity_demo")
+    with d3:
+        run_ood_demo = st.button("Load OOD Extreme Demo (tests red alert)", key="btn_ood_demo")
+
+    if run_sanity_demo:
+        st.session_state["tab2_demo_mode"] = "sanity"
+    elif run_ood_demo:
+        st.session_state["tab2_demo_mode"] = "ood"
 
     uploaded_file = st.file_uploader("Upload genus-count CSV", type="csv")
     if uploaded_file is not None:
         try:
             df_counts = pd.read_csv(uploaded_file, index_col=0)
-            from src_ext.microbiome_predict import predict_ph_class
-
-            result = predict_ph_class(df_counts)
-            st.success("Prediction complete (Set B + RandomForest).")
-
-            pred_rows = []
-            for pred in result.predictions:
-                pred_rows.append(
-                    {
-                        "sample_id": pred.sample_id,
-                        "predicted_pH_class": pred.predicted_class,
-                        "pH_range": pred.ph_class_range,
-                        "total_reads": int(pred.total_reads),
-                        "training_genera_present": f"{pred.training_genera_presence_frac:.1%}",
-                        "reads_not_used": f"{pred.reads_not_used_frac:.1%}",
-                        "ood_distance": round(pred.ood_distance, 2),
-                        "ood_flag": pred.ood_flag,
-                        **{f"prob_{k}": round(v, 4) for k, v in pred.class_probabilities.items()},
-                    }
-                )
-            pred_df = pd.DataFrame(pred_rows)
-            st.dataframe(pred_df, use_container_width=True)
-
-            # Interactive probability & OOD visual for uploaded samples
-            prob_records = []
-            for pred in result.predictions:
-                for cls_name, prob_val in pred.class_probabilities.items():
-                    prob_records.append(
-                        {"sample_id": str(pred.sample_id), "pH_class": cls_name, "probability": prob_val}
-                    )
-            fig_probs = px.bar(
-                pd.DataFrame(prob_records),
-                x="sample_id",
-                y="probability",
-                color="pH_class",
-                barmode="group",
-                title="Predicted Soil pH Class Probabilities per Sample",
-            )
-            st.plotly_chart(fig_probs, use_container_width=True)
-
-            for pred in result.predictions:
-                if pred.ood_flag:
-                    st.error(
-                        f"⚠ Sample `{pred.sample_id}` is OUT OF DISTRIBUTION: Aitchison distance "
-                        f"{pred.ood_distance:.2f} > 90th-pct threshold {pred.ood_threshold:.2f}."
-                    )
-
-            for w in result.warnings:
-                st.warning(w)
-
-            st.download_button(
-                "Download predictions as CSV",
-                data=pred_df.to_csv(index=False).encode("utf-8"),
-                file_name="ph_class_predictions.csv",
-                mime="text/csv",
-            )
+            _render_prediction_output(df_counts, f"Uploaded file: {uploaded_file.name}")
         except ValueError as e:
             st.error(f"Input validation error: {e}")
         except Exception as e:
             st.error(f"Unexpected error: {e}")
+    elif st.session_state.get("tab2_demo_mode") == "sanity":
+        st.info("Showing training-cohort sanity demo samples (NOT held-out validation performance).")
+        _render_prediction_output(in_dist_df, "Cohort Sanity Demo")
+    elif st.session_state.get("tab2_demo_mode") == "ood":
+        st.info("Showing synthetic extreme-dominance sample to demonstrate Out-of-Distribution detection.")
+        _render_prediction_output(ood_demo_df, "Synthetic OOD Demo")
 
     st.markdown("---")
     st.subheader("How to interpret predictions & limitations")
@@ -417,19 +484,59 @@ def tab2_microbiome_predict() -> None:
 # ---------------------------------------------------------------------------
 # Tab 3: Soil profile & crop suitability
 # ---------------------------------------------------------------------------
+def _init_soil_state() -> None:
+    defaults = {
+        "soil_ph": 7.2,
+        "soil_ec": 0.5,
+        "soil_oc": 0.6,
+        "soil_n": 320.0,
+        "soil_p": 18.0,
+        "soil_k": 210.0,
+    }
+    for k, v in defaults.items():
+        if k not in st.session_state:
+            st.session_state[k] = v
+
+
 def tab3_soil_crops() -> None:
     st.header("Tab 3: Rule-Based Soil Profile & Crop Suitability")
-    st.info("Rule-based lookup from verified official guidelines (Soil Health Card / ICAR) — NOT a machine-learning prediction.")
+    st.info(
+        "Rule-based lookup from verified official guidelines (Soil Health Card / ICAR-IISS & FAO EcoCrop / FAO Annex 1) "
+        "— NOT a machine-learning prediction."
+    )
+    _init_soil_state()
+
+    with st.expander("Quick Import: Paste Soil Health Card Text or CSV Snippet", expanded=False):
+        shc_sample = "pH: 7.4\nEC: 0.48\nOC: 0.64%\nN: 315\nP: 19\nK: 225"
+        pasted = st.text_area("Paste soil-test text or 2-line CSV", value=shc_sample, height=100)
+        if st.button("Parse & Fill Form Fields", key="btn_parse_shc"):
+            from src_ext.shc_parser import parse_shc_text
+
+            parsed = parse_shc_text(pasted)
+            if not parsed:
+                st.warning("No recognizable soil parameters found in pasted text.")
+            else:
+                key_map = {
+                    "ph": "soil_ph",
+                    "ec": "soil_ec",
+                    "organic_carbon": "soil_oc",
+                    "nitrogen": "soil_n",
+                    "phosphorus": "soil_p",
+                    "potassium": "soil_k",
+                }
+                for src_k, val in parsed.items():
+                    st.session_state[key_map[src_k]] = float(val)
+                st.success(f"Imported fields: {', '.join(f'{k}={v}' for k, v in parsed.items())}")
 
     col1, col2 = st.columns(2)
     with col1:
-        ph_in = st.number_input("Soil pH (1:2 extract)", value=7.2, min_value=3.0, max_value=11.0, step=0.1)
-        ec_in = st.number_input("Electrical Conductivity (dS/m)", value=0.5, min_value=0.0, max_value=50.0, step=0.1)
-        org_c = st.number_input("Organic Carbon (%)", value=0.6, min_value=0.0, max_value=10.0, step=0.05)
+        ph_in = st.number_input("Soil pH (1:2 extract)", min_value=3.0, max_value=11.0, step=0.1, key="soil_ph")
+        ec_in = st.number_input("Electrical Conductivity (dS/m)", min_value=0.0, max_value=50.0, step=0.1, key="soil_ec")
+        org_c = st.number_input("Organic Carbon (%)", min_value=0.0, max_value=10.0, step=0.05, key="soil_oc")
     with col2:
-        n_in = st.number_input("Available Nitrogen (kg/ha)", value=320.0, min_value=0.0, max_value=2000.0, step=10.0)
-        p_in = st.number_input("Available Phosphorus (kg/ha)", value=18.0, min_value=0.0, max_value=500.0, step=1.0)
-        k_in = st.number_input("Available Potassium (kg/ha)", value=210.0, min_value=0.0, max_value=1500.0, step=5.0)
+        n_in = st.number_input("Available Nitrogen (kg/ha)", min_value=0.0, max_value=2000.0, step=10.0, key="soil_n")
+        p_in = st.number_input("Available Phosphorus (kg/ha)", min_value=0.0, max_value=500.0, step=1.0, key="soil_p")
+        k_in = st.number_input("Available Potassium (kg/ha)", min_value=0.0, max_value=1500.0, step=5.0, key="soil_k")
 
     st.markdown("**Climate (NASA POWER 1981–2020 climatological average or manual fallback)**")
     ccol1, ccol2, ccol3, ccol4 = st.columns(4)
@@ -438,9 +545,9 @@ def tab3_soil_crops() -> None:
     with ccol2:
         lon = st.number_input("Longitude", value=75.8, min_value=-180.0, max_value=180.0, step=0.1)
     with ccol3:
-        manual_rain = st.number_input("Manual Rainfall (mm/yr, 0 = use NASA if fetched)", value=0.0, min_value=0.0, max_value=5000.0, step=25.0)
+        manual_rain = st.number_input("Manual Rainfall (mm/yr, 0 = use NASA if fetched)", value=750.0, min_value=0.0, max_value=5000.0, step=25.0)
     with ccol4:
-        manual_temp = st.number_input("Manual Mean Temp (°C, 0 = use NASA if fetched)", value=0.0, min_value=0.0, max_value=50.0, step=0.5)
+        manual_temp = st.number_input("Manual Mean Temp (°C, 0 = use NASA if fetched)", value=23.5, min_value=0.0, max_value=50.0, step=0.5)
 
     use_nasa = st.checkbox("Fetch NASA POWER climatology when assessing", value=False)
     ph_class_input = st.selectbox(
@@ -448,7 +555,7 @@ def tab3_soil_crops() -> None:
         options=["None", "Low", "Medium", "High"],
     )
 
-    if st.button("Assess soil profile and crop suitability"):
+    if st.button("Assess soil profile and crop suitability", key="btn_assess_soil"):
         from src_ext.climate import fetch_climate
         from src_ext.crops import assess_crops
         from src_ext.soil_profile import assess_soil_profile
@@ -461,10 +568,8 @@ def tab3_soil_crops() -> None:
             if "error" in clim:
                 st.warning(f"NASA POWER lookup unavailable ({clim['error']}). Using manual climate values if supplied.")
             else:
-                if rain_val is None:
-                    rain_val = clim.get("annual_rainfall_mm")
-                if temp_val is None:
-                    temp_val = clim.get("mean_temperature_c")
+                rain_val = clim.get("annual_rainfall_mm") or rain_val
+                temp_val = clim.get("mean_temperature_c") or temp_val
                 st.info(
                     f"Climate ({clim['period']}, {clim['source']}): "
                     f"Rainfall ≈ {clim.get('annual_rainfall_mm')} mm/yr, "
@@ -494,20 +599,19 @@ def tab3_soil_crops() -> None:
         )
 
         st.subheader("Soil Quality Assessment")
-        rating_rows = []
-        for pname, rating in soil_result.ratings.items():
-            rating_rows.append(
-                {
-                    "Parameter": pname,
-                    "Value": rating.value,
-                    "Unit": rating.unit,
-                    "Rating": rating.rating_class or "no rating available",
-                    "Score (0-100)": rating.score,
-                    "Source Status": rating.status,
-                    "Guidance": rating.guidance or "—",
-                }
-            )
-        st.dataframe(pd.DataFrame(rating_rows), use_container_width=True)
+        rating_rows = [
+            {
+                "Parameter": pname,
+                "Value": rating.value,
+                "Unit": rating.unit,
+                "Rating": rating.rating_class or "no rating available",
+                "Score (0-100)": rating.score,
+                "Source Status": rating.status,
+                "Guidance": rating.guidance or "—",
+            }
+            for pname, rating in soil_result.ratings.items()
+        ]
+        st.dataframe(pd.DataFrame(rating_rows), width="stretch")
 
         if soil_result.sqi_score is not None:
             fig_sqi = go.Figure(
@@ -519,12 +623,9 @@ def tab3_soil_crops() -> None:
                 )
             )
             fig_sqi.update_layout(height=280)
-            st.plotly_chart(fig_sqi, use_container_width=True)
+            st.plotly_chart(fig_sqi, width="stretch")
         else:
-            st.warning(
-                f"SQI omitted: fewer than 3 verified parameters rated "
-                f"({len(soil_result.parameters_used)} rated)."
-            )
+            st.warning(f"SQI omitted: fewer than 3 verified parameters rated ({len(soil_result.parameters_used)} rated).")
         st.caption(soil_result.banner)
 
         if soil_result.unverified_parameters:
@@ -533,21 +634,33 @@ def tab3_soil_crops() -> None:
                 f"{', '.join(soil_result.unverified_parameters.keys())}."
             )
 
-        st.subheader("Crop Suitability (Rule-Based Lookup)")
+        st.subheader("Crop Suitability (FAO EcoCrop + FAO Annex 1 Lookup)")
         if crop_result.ph_note:
             st.info(crop_result.ph_note)
         st.write(f"**Crop thresholds source status:** {crop_result.source_status}")
 
+        summary_rows = [
+            {
+                "Crop": cv.crop.title(),
+                "Verdict": cv.verdict,
+                "Verified Params Assessed": cv.n_assessed,
+                "Limiting Parameters": ", ".join(cv.limiting_parameters) if cv.limiting_parameters else "—",
+                "Unknown (TO VERIFY)": ", ".join(cv.unknown_parameters) if cv.unknown_parameters else "—",
+            }
+            for cv in crop_result.crop_verdicts
+        ]
+        st.dataframe(pd.DataFrame(summary_rows), width="stretch")
+
         for cv in crop_result.crop_verdicts:
-            verdict_str = cv.verdict if cv.n_assessed >= 3 else f"insufficient information ({cv.n_assessed} assessed)"
-            limiting_str = ", ".join(cv.limiting_parameters) if cv.limiting_parameters else "—"
-            unknown_str = ", ".join(cv.unknown_parameters) if cv.unknown_parameters else "—"
-            with st.expander(f"{cv.crop.title()}: {verdict_str}"):
-                st.write(f"- **Verdict:** {verdict_str}")
-                st.write(f"- **Limiting parameters:** {limiting_str}")
-                st.write(f"- **Unknown (no verified range):** {unknown_str}")
+            with st.expander(f"{cv.crop.title()}: {cv.verdict} ({cv.n_assessed} verified params)"):
                 for a in cv.assessments:
-                    st.write(f"  * `{a.parameter}` ({a.unit}): **{a.assessment}**")
+                    if a.assessment.startswith("unknown"):
+                        st.write(f"- `{a.parameter}` ({a.unit}): **{a.assessment}**")
+                    else:
+                        st.write(
+                            f"- `{a.parameter}` ({a.unit}): **{a.assessment}** "
+                            f"(value={a.value}, optimal={a.optimal}, tolerable=[{a.tolerable_lo}, {a.tolerable_hi}])"
+                        )
 
         st.caption(crop_result.banner)
 

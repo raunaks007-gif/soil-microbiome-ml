@@ -1,8 +1,8 @@
 """Phase 5: Crop suitability module — rule-based crop assessment.
 
-Compares measured soil parameters and climate data against crop requirement
-ranges from config_ext/crop_requirements.yaml. All ranges are TO VERIFY
-until an official source is opened — the app will show "unknown (no range)".
+Compares measured soil parameters and climate data against verified crop
+requirement ranges from config_ext/crop_requirements.yaml (FAO EcoCrop +
+FAO Annex 1 ECe thresholds). Unverified parameters show "unknown (no range)".
 
 Never outputs a single "best crop" without showing reasons and unknowns.
 Irrigation/water availability is NOT modelled. Rainfall is an annual average.
@@ -40,7 +40,7 @@ class ParameterAssessment:
     value: float | None
     unit: str
     assessment: str
-    optimal: float | None
+    optimal: Any
     tolerable_lo: float | None
     tolerable_hi: float | None
     source_status: str
@@ -64,28 +64,23 @@ class CropSuitabilityResult:
     ph_note: str | None = None
 
 
+def _parse_bounds(val: Any) -> tuple[float | None, float | None]:
+    """Parse either [lo, hi] list/tuple or None into (lo, hi)."""
+    if isinstance(val, (list, tuple)) and len(val) == 2:
+        return float(val[0]), float(val[1])
+    return None, None
+
+
 def _assess_parameter(
     value: float | None,
     req: dict[str, Any],
     param_key: str,
 ) -> ParameterAssessment:
-    """Assess a single parameter against crop requirements."""
+    """Assess a single parameter against verified optimal and tolerable ranges."""
     unit = req.get("unit", "")
     source_status = req.get("status", "TO VERIFY")
 
-    if value is None:
-        return ParameterAssessment(
-            parameter=param_key,
-            value=None,
-            unit=unit,
-            assessment="unknown (no range)",
-            optimal=None,
-            tolerable_lo=None,
-            tolerable_hi=None,
-            source_status=source_status,
-        )
-
-    if source_status == "TO VERIFY" or req.get("optimal") is None:
+    if value is None or source_status == "TO VERIFY" or req.get("optimal") is None:
         return ParameterAssessment(
             parameter=param_key,
             value=value,
@@ -98,31 +93,42 @@ def _assess_parameter(
         )
 
     optimal = req["optimal"]
-    tolerable_lo = req.get("tolerable_lo")
-    tolerable_hi = req.get("tolerable_hi")
+    opt_lo, opt_hi = _parse_bounds(optimal)
+    tol_lo, tol_hi = _parse_bounds(req.get("tolerable"))
+    if tol_lo is None:
+        tol_lo = req.get("tolerable_lo")
+    if tol_hi is None:
+        tol_hi = req.get("tolerable_hi")
 
-    if isinstance(optimal, (int, float)) and value == optimal:
+    if opt_lo is not None and opt_hi is not None:
+        in_optimal = opt_lo <= value <= opt_hi
+    elif isinstance(optimal, (int, float)):
+        in_optimal = value == float(optimal)
+    else:
+        in_optimal = False
+
+    if in_optimal:
         return ParameterAssessment(
             parameter=param_key,
             value=value,
             unit=unit,
             assessment="within optimal",
             optimal=optimal,
-            tolerable_lo=tolerable_lo,
-            tolerable_hi=tolerable_hi,
+            tolerable_lo=tol_lo,
+            tolerable_hi=tol_hi,
             source_status=source_status,
         )
 
-    if tolerable_lo is not None and tolerable_hi is not None:
-        if tolerable_lo <= value <= tolerable_hi:
+    if tol_lo is not None and tol_hi is not None:
+        if tol_lo <= value <= tol_hi:
             return ParameterAssessment(
                 parameter=param_key,
                 value=value,
                 unit=unit,
                 assessment="within tolerable",
                 optimal=optimal,
-                tolerable_lo=tolerable_lo,
-                tolerable_hi=tolerable_hi,
+                tolerable_lo=tol_lo,
+                tolerable_hi=tol_hi,
                 source_status=source_status,
             )
         return ParameterAssessment(
@@ -131,8 +137,8 @@ def _assess_parameter(
             unit=unit,
             assessment="outside range",
             optimal=optimal,
-            tolerable_lo=tolerable_lo,
-            tolerable_hi=tolerable_hi,
+            tolerable_lo=tol_lo,
+            tolerable_hi=tol_hi,
             source_status=source_status,
         )
 
@@ -153,10 +159,7 @@ def _verdict_from_assessments(
 ) -> tuple[str, list[str], list[str]]:
     """Determine overall crop verdict from parameter assessments."""
     n_total = len(assessments)
-    n_unknown = sum(
-        1 for a in assessments
-        if a.assessment == "unknown (no range)" or a.assessment == "unknown (no tolerable range)"
-    )
+    n_unknown = sum(1 for a in assessments if a.assessment.startswith("unknown"))
     n_assessed = n_total - n_unknown
 
     if n_assessed < 3:
@@ -229,16 +232,9 @@ def assess_crops(
         for param_key in ASSESSABLE_PARAMS:
             req = crop_cfg["parameters"].get(param_key.lower(), {})
             value = soil_values.get(param_key)
-            if param_key == "pH":
-                value = measured_ph
             assessments.append(_assess_parameter(value, req, param_key))
 
         verdict, limiting, unknown = _verdict_from_assessments(assessments)
-
-        for a in assessments:
-            if a.source_status == "TO VERIFY":
-                a.assessment = "unknown (no range)"
-
         crop_verdicts.append(
             CropVerdict(
                 crop=crop_name,

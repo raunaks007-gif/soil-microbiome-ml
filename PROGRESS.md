@@ -76,3 +76,15 @@
 - Primer warning always included (model trained on V3/V3-V4 data).
 - All accuracy numbers read from model_comparison.csv and permutation_test.csv (P9).
 - Verified: rejection rules work, OOD flag on random data, deterministic predictions.
+
+
+## Phase 7–9 (App Extension Upgrade) - Verified Crops, Demos, SHC Parser, Docs, PPTX & Full Tests (DONE)
+- Fixed `src_ext/climate.py` parameter string (`PRECTOTCORR,T2M`), built `src_ext/shc_parser.py` (text/CSV Soil Health Card importer), and upgraded `config_ext/crop_requirements.yaml` + `src_ext/crops.py` with opened FAO EcoCrop + FAO Annex 1 verified bounds (keeping unverified `OC/N/P/K` and mustard `EC` as `TO VERIFY`).
+- Upgraded `app/app.py` with interactive Plotly visuals, all 7 saved publication PNGs, 1-click Tab 2 Sanity & OOD demo buttons, SHAP biomarker table on uploaded samples, SHC Quick Import in Tab 3, and clean `width="stretch"` (zero deprecation warnings).
+- Added unit and Streamlit `AppTest` coverage in `tests_ext/test_microbiome_predict.py`, `tests_ext/test_soil_profile.py`, `tests_ext/test_crops_climate.py`, and `tests_ext/test_app_smoke.py`.
+- Added `docs_ext/MODEL_CARD.md`, `docs_ext/APP_GUIDE.md`, `docs_ext/SHAP_LITERATURE_NOTES.md`, `docs_ext/VIVA_NOTES_EXT.md`, and updated `docs_ext/Soil_Microbiome_ML_Presentation.pptx` via `scripts_ext/build_presentation.py`.
+- Updated `Makefile` (`test-ext`, `run-app`, `pptx`), `README.md` (`Using the App`), and `DECISIONS.md` (`D010`, `D011`).
+- **Remaining `TO VERIFY / TO FILL BY STUDENT`**:
+  1. Per-crop quantitative `organic_carbon`, `nitrogen`, `phosphorus`, `potassium` and mustard `EC` bounds in `config_ext/crop_requirements.yaml` (`TO VERIFY`).
+  2. Soil micronutrients (`sulphur`, `zinc`, `iron`, `copper`) critical limits in `config_ext/soil_ratings.yaml` (`TO VERIFY`).
+  3. Student literature references in frozen `results/tables/shap_top20_genera.csv` (`TO FILL BY STUDENT`; CrossRef-verified starter citations provided separately in `docs_ext/SHAP_LITERATURE_NOTES.md`).

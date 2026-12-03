@@ -45,3 +45,26 @@ make all
 - **Target availability**: `SOC` was available in only 2 studies (`PRJNA887236`, `PRJNA914075`), forcing `pH` as the cross-study primary target; no shared non-target soil chemistry covariates existed across all 5 studies, so Baseline A uses spatial/compartment covariates (`latitude`, `longitude`, `is_rhizosphere`).
 - **Small study count & narrow within-study pH ranges**: Only 5 studies with distinct mean pH (7.27 to 8.61), causing negative out-of-study regression R².
 - **Observational correlation**: Amplicon taxonomy does not establish causation or measure functional gene activity directly.
+
+
+---
+
+## Using the App (Extension Dashboard)
+
+An interactive 3-tab Streamlit dashboard (`app/app.py`) sits on top of the frozen v1 pipeline (`_frozen_v1/`, `FROZEN_MANIFEST.json`):
+
+```bash
+# Run dashboard locally
+make run-app
+# or directly:
+./.mamba/env/bin/python -m streamlit run app/app.py --server.port 8501
+
+# Verify both frozen research tests and extension app/unit tests
+make test
+make test-ext
+```
+
+- **Tab 1 (`Results & Visuals`)**: Dynamically renders all saved metrics, interactive Plotly plots, all 7 publication PNGs, and the Model Card.
+- **Tab 2 (`Microbiome -> pH class`)**: Deploys `Set B + RandomForest` (`n=266`, 288 genera) with 1-click sanity/OOD demo buttons, `>= 5,000` read & `>= 30%` genera QC checks, SHAP biomarker inspection, and Aitchison OOD alerts (`threshold = 34.36`).
+- **Tab 3 (`Soil profile & crop suitability`)**: Includes a Soil Health Card text/CSV quick-import parser (`src_ext/shc_parser.py`), verified ICAR-IISS rule-based SQI (`config_ext/soil_ratings.yaml`), NASA POWER climatology lookup (`src_ext/climate.py`), and verified FAO EcoCrop / FAO Annex 1 crop suitability ranges (`config_ext/crop_requirements.yaml`; unverified `NPK`/`OC` ranges honestly shown as `unknown`).
+- **Extension Docs & Slides**: See `docs_ext/MODEL_CARD.md`, `docs_ext/APP_GUIDE.md`, `docs_ext/SHAP_LITERATURE_NOTES.md`, `docs_ext/VIVA_NOTES_EXT.md`, and `docs_ext/Soil_Microbiome_ML_Presentation.pptx` (`make pptx`).

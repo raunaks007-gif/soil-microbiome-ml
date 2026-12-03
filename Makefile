@@ -1,4 +1,4 @@
-.PHONY: all setup test resources download dada2 eda features model interpret
+.PHONY: all setup test test-ext run-app pptx resources download dada2 eda features model interpret
 
 PYTHON ?= ./.mamba/env/bin/python
 RSCRIPT ?= ./.mamba/bioinfo/bin/Rscript
@@ -28,3 +28,12 @@ interpret:
 
 test:
 	$(PYTHON) -m pytest tests/ -v
+
+test-ext:
+	$(PYTHON) -m pytest tests_ext/ -v
+
+run-app:
+	$(PYTHON) -m streamlit run app/app.py --server.port 8501
+
+pptx:
+	$(PYTHON) scripts_ext/build_presentation.py

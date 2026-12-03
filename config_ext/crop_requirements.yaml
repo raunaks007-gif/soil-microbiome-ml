@@ -1,100 +1,118 @@
-# Crop requirements — status: TO VERIFY (no official source opened yet)
-# Per P8: no fabricated data. Values marked TO VERIFY will show as
-# "unknown (no range)" in the app. Sources must be ICAR, PAU Package of
-# Practices, FAO EcoCrop, or a cited textbook.
+# Crop environmental & soil requirements.
+# Verified ranges come ONLY from official sources opened on 2026-12-03:
+#   1. FAO EcoCrop Database (OpenCLIM mirror of FAO EcoCrop):
+#      https://raw.githubusercontent.com/OpenCLIM/ecocrop/main/EcoCrop_DB.csv
+#      Provides PHOPMN/PHOPMX (optimal pH), PHMIN/PHMAX (tolerable pH),
+#      TOPMN/TOPMX (optimal temp C), TMIN/TMAX (tolerable temp C),
+#      ROPMN/ROPMX (optimal annual rainfall mm), RMIN/RMAX (tolerable annual rainfall mm).
+#   2. FAO Irrigation & Drainage Paper / Annex 1: Salt Tolerance of Herbaceous Crops:
+#      https://www.fao.org/4/y4263e/y4263e0e.htm
+#      Provides ECe salinity threshold (dS/m at 25C) with zero relative yield decline.
 #
-# Attempted sources (PDFs unreadable as text):
-#   - PAU Package of Practices (rabi/kharif): https://pau.edu/content/ccil/pf/pp_rabi.pdf
-#   - PAU Package of Practices (kharif): https://pau.edu/content/ccil/pf/pp_kharif.pdf
-#   - FAO crop info pages: returned homepage, not crop data
-#
-# source_status: "TO VERIFY" for all entries until a source is opened.
+# Parameters not covered numerically by these sources (organic_carbon, N, P, K,
+# and mustard EC) remain explicitly marked "TO VERIFY" per rule P8.
 
 source:
-  status: "TO VERIFY"
-  note: "No official crop requirement source has been opened. All ranges below are placeholders and will show as unknown in the app."
+  status: "PARTIALLY VERIFIED"
+  verified_sources:
+    - name: "FAO EcoCrop Database (OpenCLIM EcoCrop_DB.csv)"
+      url: "https://raw.githubusercontent.com/OpenCLIM/ecocrop/main/EcoCrop_DB.csv"
+      access_date: "2026-12-03"
+      parameters_covered: ["pH", "annual_rainfall", "temperature"]
+    - name: "FAO Annex 1: Salt Tolerance of Herbaceous Crops (y4263e)"
+      url: "https://www.fao.org/4/y4263e/y4263e0e.htm"
+      access_date: "2026-12-03"
+      parameters_covered: ["EC"]
+  note: "Soil NPK and OC crop-specific ranges remain TO VERIFY until an ICAR/PAU Handbook table is parsed."
 
 crops:
   wheat:
-    source_status: "TO VERIFY"
+    scientific_name: "Triticum aestivum"
+    source_status: "PARTIALLY VERIFIED (FAO EcoCrop + FAO Annex 1)"
     parameters:
-      pH: {optimal: null, tolerable: null, unit: "pH", status: "TO VERIFY"}
-      EC: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
+      ph: {optimal: [6.0, 7.0], tolerable: [5.5, 8.5], unit: "pH", status: "VERIFIED", source: "FAO EcoCrop"}
+      ec: {optimal: [0.0, 6.0], tolerable: [0.0, 6.0], unit: "dS/m", status: "VERIFIED", source: "FAO Annex 1 ECe threshold (0% yield loss <= 6.0 dS/m; slope 7.1%/dS/m)"}
       organic_carbon: {optimal: null, tolerable: null, unit: "%", status: "TO VERIFY"}
       nitrogen: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
       phosphorus: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
       potassium: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
-      annual_rainfall: {optimal: null, tolerable: null, unit: "mm", status: "TO VERIFY"}
-      temperature: {optimal: null, tolerable: null, unit: "°C", status: "TO VERIFY"}
+      annual_rainfall: {optimal: [750, 900], tolerable: [300, 1600], unit: "mm", status: "VERIFIED", source: "FAO EcoCrop"}
+      temperature: {optimal: [15, 23], tolerable: [5, 27], unit: "°C", status: "VERIFIED", source: "FAO EcoCrop"}
 
   rice:
-    source_status: "TO VERIFY"
+    scientific_name: "Oryza sativa"
+    source_status: "PARTIALLY VERIFIED (FAO EcoCrop + FAO Annex 1)"
     parameters:
-      pH: {optimal: null, tolerable: null, unit: "pH", status: "TO VERIFY"}
-      EC: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
+      ph: {optimal: [5.5, 7.0], tolerable: [4.5, 9.0], unit: "pH", status: "VERIFIED", source: "FAO EcoCrop"}
+      ec: {optimal: [0.0, 3.0], tolerable: [0.0, 3.0], unit: "dS/m", status: "VERIFIED", source: "FAO Annex 1 ECe threshold (0% yield loss <= 3.0 dS/m; slope 12%/dS/m)"}
       organic_carbon: {optimal: null, tolerable: null, unit: "%", status: "TO VERIFY"}
       nitrogen: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
       phosphorus: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
       potassium: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
-      annual_rainfall: {optimal: null, tolerable: null, unit: "mm", status: "TO VERIFY"}
-      temperature: {optimal: null, tolerable: null, unit: "°C", status: "TO VERIFY"}
+      annual_rainfall: {optimal: [1500, 2000], tolerable: [1000, 4000], unit: "mm", status: "VERIFIED", source: "FAO EcoCrop"}
+      temperature: {optimal: [20, 30], tolerable: [10, 36], unit: "°C", status: "VERIFIED", source: "FAO EcoCrop"}
 
   maize:
-    source_status: "TO VERIFY"
+    scientific_name: "Zea mays"
+    source_status: "PARTIALLY VERIFIED (FAO EcoCrop + FAO Annex 1)"
     parameters:
-      pH: {optimal: null, tolerable: null, unit: "pH", status: "TO VERIFY"}
-      EC: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
+      ph: {optimal: [5.0, 7.0], tolerable: [4.5, 8.5], unit: "pH", status: "VERIFIED", source: "FAO EcoCrop"}
+      ec: {optimal: [0.0, 1.7], tolerable: [0.0, 1.7], unit: "dS/m", status: "VERIFIED", source: "FAO Annex 1 ECe threshold (0% yield loss <= 1.7 dS/m; slope 12%/dS/m)"}
       organic_carbon: {optimal: null, tolerable: null, unit: "%", status: "TO VERIFY"}
       nitrogen: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
       phosphorus: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
       potassium: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
-      annual_rainfall: {optimal: null, tolerable: null, unit: "mm", status: "TO VERIFY"}
-      temperature: {optimal: null, tolerable: null, unit: "°C", status: "TO VERIFY"}
+      annual_rainfall: {optimal: [600, 1200], tolerable: [400, 1800], unit: "mm", status: "VERIFIED", source: "FAO EcoCrop"}
+      temperature: {optimal: [18, 33], tolerable: [10, 47], unit: "°C", status: "VERIFIED", source: "FAO EcoCrop"}
 
   cotton:
-    source_status: "TO VERIFY"
+    scientific_name: "Gossypium hirsutum"
+    source_status: "PARTIALLY VERIFIED (FAO EcoCrop + FAO Annex 1)"
     parameters:
-      pH: {optimal: null, tolerable: null, unit: "pH", status: "TO VERIFY"}
-      EC: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
+      ph: {optimal: [6.0, 7.5], tolerable: [5.0, 9.5], unit: "pH", status: "VERIFIED", source: "FAO EcoCrop"}
+      ec: {optimal: [0.0, 7.7], tolerable: [0.0, 7.7], unit: "dS/m", status: "VERIFIED", source: "FAO Annex 1 ECe threshold (0% yield loss <= 7.7 dS/m; slope 5.2%/dS/m)"}
       organic_carbon: {optimal: null, tolerable: null, unit: "%", status: "TO VERIFY"}
       nitrogen: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
       phosphorus: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
       potassium: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
-      annual_rainfall: {optimal: null, tolerable: null, unit: "mm", status: "TO VERIFY"}
-      temperature: {optimal: null, tolerable: null, unit: "°C", status: "TO VERIFY"}
+      annual_rainfall: {optimal: [750, 1200], tolerable: [450, 1500], unit: "mm", status: "VERIFIED", source: "FAO EcoCrop"}
+      temperature: {optimal: [22, 36], tolerable: [15, 42], unit: "°C", status: "VERIFIED", source: "FAO EcoCrop"}
 
   sugarcane:
-    source_status: "TO VERIFY"
+    scientific_name: "Saccharum officinarum"
+    source_status: "PARTIALLY VERIFIED (FAO EcoCrop + FAO Annex 1)"
     parameters:
-      pH: {optimal: null, tolerable: null, unit: "pH", status: "TO VERIFY"}
-      EC: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
+      ph: {optimal: [5.0, 8.0], tolerable: [4.5, 9.0], unit: "pH", status: "VERIFIED", source: "FAO EcoCrop"}
+      ec: {optimal: [0.0, 1.7], tolerable: [0.0, 1.7], unit: "dS/m", status: "VERIFIED", source: "FAO Annex 1 ECe threshold (0% yield loss <= 1.7 dS/m; slope 5.9%/dS/m)"}
       organic_carbon: {optimal: null, tolerable: null, unit: "%", status: "TO VERIFY"}
       nitrogen: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
       phosphorus: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
       potassium: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
-      annual_rainfall: {optimal: null, tolerable: null, unit: "mm", status: "TO VERIFY"}
-      temperature: {optimal: null, tolerable: null, unit: "°C", status: "TO VERIFY"}
+      annual_rainfall: {optimal: [1500, 2000], tolerable: [1000, 5000], unit: "mm", status: "VERIFIED", source: "FAO EcoCrop"}
+      temperature: {optimal: [24, 37], tolerable: [15, 41], unit: "°C", status: "VERIFIED", source: "FAO EcoCrop"}
 
   mustard:
-    source_status: "TO VERIFY"
+    scientific_name: "Brassica juncea"
+    source_status: "PARTIALLY VERIFIED (FAO EcoCrop)"
     parameters:
-      pH: {optimal: null, tolerable: null, unit: "pH", status: "TO VERIFY"}
-      EC: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
+      ph: {optimal: [5.5, 6.5], tolerable: [5.0, 8.0], unit: "pH", status: "VERIFIED", source: "FAO EcoCrop"}
+      ec: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
       organic_carbon: {optimal: null, tolerable: null, unit: "%", status: "TO VERIFY"}
       nitrogen: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
       phosphorus: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
       potassium: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
-      annual_rainfall: {optimal: null, tolerable: null, unit: "mm", status: "TO VERIFY"}
-      temperature: {optimal: null, tolerable: null, unit: "°C", status: "TO VERIFY"}
+      annual_rainfall: {optimal: [700, 2400], tolerable: [500, 4200], unit: "mm", status: "VERIFIED", source: "FAO EcoCrop"}
+      temperature: {optimal: [15, 28], tolerable: [7, 40], unit: "°C", status: "VERIFIED", source: "FAO EcoCrop"}
 
   potato:
-    source_status: "TO VERIFY"
+    scientific_name: "Solanum tuberosum"
+    source_status: "PARTIALLY VERIFIED (FAO EcoCrop + FAO Annex 1)"
     parameters:
-      pH: {optimal: null, tolerable: null, unit: "pH", status: "TO VERIFY"}
-      EC: {optimal: null, tolerable: null, unit: "dS/m", status: "TO VERIFY"}
+      ph: {optimal: [5.0, 6.2], tolerable: [4.2, 8.5], unit: "pH", status: "VERIFIED", source: "FAO EcoCrop"}
+      ec: {optimal: [0.0, 1.7], tolerable: [0.0, 1.7], unit: "dS/m", status: "VERIFIED", source: "FAO Annex 1 ECe threshold (0% yield loss <= 1.7 dS/m; slope 12%/dS/m)"}
       organic_carbon: {optimal: null, tolerable: null, unit: "%", status: "TO VERIFY"}
       nitrogen: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
       phosphorus: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
       potassium: {optimal: null, tolerable: null, unit: "kg/ha", status: "TO VERIFY"}
-      annual_rainfall: {optimal: null, tolerable: null, unit: "mm", status: "TO VERIFY"}
-      temperature: {optimal: null, tolerable: null, unit: "°C", status: "TO VERIFY"}
+      annual_rainfall: {optimal: [500, 800], tolerable: [250, 2000], unit: "mm", status: "VERIFIED", source: "FAO EcoCrop"}
+      temperature: {optimal: [15, 25], tolerable: [7, 30], unit: "°C", status: "VERIFIED", source: "FAO EcoCrop"}

@@ -656,7 +656,7 @@ def build_deck() -> Path:
             [
                 ("Deployed Model", f"Set B + RandomForest (n_estimators=600, min_samples_leaf=3) refit on {f['n_qc']} samples."),
                 ("Pooled pH Tertiles", f"Low <= {ph_low_max:.2f} | Medium {ph_low_max:.2f}–{ph_high_min:.2f} | High > {ph_high_min:.2f}."),
-                ("Strict Input QC", ">=5,000 reads/sample & >=30% overlap with 288 training genera."),
+                ("1-Click Demos & QC", "Includes Cohort Sanity & OOD Demos, SHAP biomarker view, >=5k reads & >=30% genera QC."),
                 ("OOD Guardrail", f"Flags Aitchison distance > {ood_thr:.2f} (90th pct cross-study NN) in red."),
             ],
         ),
@@ -665,10 +665,10 @@ def build_deck() -> Path:
             C_LIGHT_AMBER,
             C_ACCENT,
             [
-                ("Rule-Based SQI", "Applies ICAR-IISS Soil Health Card limits for pH, EC, OC, N, P, K (Good >=80 down to Very Poor <40)."),
+                ("SHC Quick Import", "Parses pasted Soil Health Card text/CSV into ICAR-IISS rule-based SQI (0–100)."),
                 ("Unverified Safety", "Micronutrients (S, Zn, Fe, Cu) explicitly display 'no rating available'."),
                 ("NASA POWER Climate", "Fetches 1981–2020 climatology (cached locally) with manual fallback."),
-                ("Honest Crop Status", "Crop thresholds marked TO VERIFY → shows 'unknown (no range)' rather than fabricating."),
+                ("Verified Crop Lookup", "Uses FAO EcoCrop (pH, temp, rain) & FAO Annex 1 (ECe); NPK/OC honestly 'unknown'."),
             ],
         ),
     ]

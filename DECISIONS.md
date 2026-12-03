@@ -59,3 +59,12 @@ Every methodological, data-selection, and tool choice is recorded here with its 
 - **Reason**: P8 — no fabricated data. Crop ranges must come from opened documents. Since no source could be verified, the app will show "unknown (no range)" for all crop parameters, and the optional model was not trained or included.
 
 
+## D010 - Project Upgrade (App Extension): Verified FAO Crop Thresholds & CrossRef SHAP Literature
+- **Date**: 2026-12-03
+- **Decision**: Updated `config_ext/crop_requirements.yaml` and `src_ext/crops.py` using verified numerical ranges from two opened official sources: FAO EcoCrop (`EcoCrop_DB.csv`, covering `pH`, `annual_rainfall`, `temperature` optimal & tolerable bounds for all 7 crops) and FAO Irrigation & Drainage Annex 1 (`https://www.fao.org/4/y4263e/y4263e0e.htm`, covering `ECe` thresholds for 6 crops). Kept `organic_carbon`, `nitrogen`, `phosphorus`, `potassium`, and mustard `EC` explicitly marked `TO VERIFY`. Recorded CrossRef-verified peer-reviewed DOIs for top SHAP genera in `docs_ext/SHAP_LITERATURE_NOTES.md` without modifying frozen `results/tables/shap_top20_genera.csv`.
+- **Reason**: Replaces blank crop placeholders with verified scientific bounds while preserving P8 honesty (`unknown (no range)` wherever official ranges were not opened) and frozen SHA-256 artifact integrity.
+
+## D011 - Project Upgrade (App Extension): 1-Click Tab 2 Demos, SHC Text/CSV Importer & Full Test Suite
+- **Date**: 2026-12-03
+- **Decision**: Added `src_ext/shc_parser.py` (deterministic regex/CSV Soil Health Card value parser), added 1-click Cohort Sanity and OOD Extreme demo buttons + SHAP biomarker breakdown to `app/app.py`, replaced deprecated `use_container_width` calls with `width="stretch"`, added `tests_ext/` unit and `AppTest` smoke tests, and added `docs_ext/` Model Card, App Guide, Extended Viva Notes, and PowerPoint presentation (`scripts_ext/build_presentation.py`).
+- **Reason**: Eliminates the live demo friction of needing a >=30%-overlap 288-genus CSV, streamlines lab SHC entry without fabricating missing numbers, and verifies app/module correctness alongside frozen artifact checks.

@@ -1,0 +1,73 @@
+"""Unit tests for src_ext/crops.py, src_ext/climate.py, and src_ext/shc_parser.py."""
+from __future__ import annotations
+
+from unittest.mock import patch
+
+import requests
+
+from src_ext.climate import fetch_climate
+from src_ext.crops import assess_crops
+from src_ext.shc_parser import parse_shc_text
+
+
+def test_crop_suitability_uses_verified_fao_ranges():
+    res = assess_crops(
+        ph=6.5,
+        ec=1.0,
+        annual_rainfall=800.0,
+        temperature=20.0,
+    )
+    by_crop = {c.crop: c for c in res.crop_verdicts}
+    assert by_crop["wheat"].verdict == "suitable"
+    assert by_crop["rice"].verdict == "not suitable"
+    assert "annual_rainfall" in by_crop["rice"].limiting_parameters
+    # Unverified NPK/OC remain honestly unknown
+    assert "nitrogen" in by_crop["wheat"].unknown_parameters
+    assert "Rule-based" in res.banner
+
+
+def test_measured_ph_takes_priority_over_microbiome_class():
+    cutoffs = {"low_max": 7.69, "high_min": 8.48}
+    res_measured = assess_crops(
+        ph=6.5,
+        ec=1.0,
+        annual_rainfall=800.0,
+        temperature=20.0,
+        predicted_ph_class="High",
+        ph_cutoffs=cutoffs,
+    )
+    assert res_measured.ph_note is None
+
+    res_est = assess_crops(
+        ph=None,
+        ec=1.0,
+        annual_rainfall=800.0,
+        temperature=20.0,
+        predicted_ph_class="High",
+        ph_cutoffs=cutoffs,
+    )
+    assert res_est.ph_note is not None
+    assert "low confidence" in res_est.ph_note
+
+
+def test_climate_graceful_error_on_network_failure(tmp_path, monkeypatch):
+    monkeypatch.setattr("src_ext.climate.CACHE_DIR", tmp_path)
+    with patch("src_ext.climate.requests.get", side_effect=requests.RequestException("offline")):
+        out = fetch_climate(30.9, 75.8)
+    assert "error" in out
+    assert out["latitude"] == 30.9
+
+
+def test_shc_parser_text_and_csv():
+    parsed = parse_shc_text("Soil pH: 7.5\nEC (dS/m) = 0.42\nOrganic Carbon: 0.68%\nN: 340\nP: 22\nK: 195")
+    assert parsed == {
+        "ph": 7.5,
+        "ec": 0.42,
+        "organic_carbon": 0.68,
+        "nitrogen": 340.0,
+        "phosphorus": 22.0,
+        "potassium": 195.0,
+    }
+    csv_parsed = parse_shc_text("pH,EC,OC,N,P,K\n7.1,0.35,0.55,290,15,180")
+    assert csv_parsed["ph"] == 7.1
+    assert csv_parsed["potassium"] == 180.0
