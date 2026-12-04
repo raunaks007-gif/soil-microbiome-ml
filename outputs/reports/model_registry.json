@@ -1,0 +1,6200 @@
+[
+  {
+    "run_id": "v1_microbiome_rf_ph_class",
+    "module": "microbiome",
+    "stage": "Original (v1)",
+    "model_name": "RandomForest (Set B)",
+    "target": "ph_class",
+    "task_type": "classification",
+    "validation_method": "5-study Nested LOSO GroupKFold (n=266)",
+    "dataset_name": "Frozen v1 5-study soil microbiome",
+    "n_train": 213,
+    "n_test": 53,
+    "n_features": 286,
+    "preprocessing": "CLR + PrevalenceFilter(10%, 2 studies) + Environmental Set B",
+    "hyperparameters": {
+      "n_estimators": 600,
+      "min_samples_leaf": 3
+    },
+    "cv_metrics": {
+      "balanced_accuracy": 0.5919
+    },
+    "test_metrics": {
+      "accuracy": 0.5919,
+      "balanced_accuracy": 0.5919,
+      "f1_weighted": 0.3871
+    },
+    "prediction_file": null,
+    "is_leakage_free": true,
+    "notes": "Baseline frozen 5-study LOSO classification result read from results/tables/model_comparison.csv.",
+    "timestamp": "2026-12-03T14:44:11+00:00"
+  },
+  {
+    "run_id": "v1_microbiome_rf_ph_reg",
+    "module": "microbiome",
+    "stage": "Original (v1)",
+    "model_name": "RandomForestRegressor (Set B)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "5-study Pooled LOSO GroupKFold (n=266)",
+    "dataset_name": "Frozen v1 5-study soil microbiome",
+    "n_train": 213,
+    "n_test": 53,
+    "n_features": 286,
+    "preprocessing": "CLR + PrevalenceFilter + Set B",
+    "hyperparameters": {
+      "n_estimators": 600
+    },
+    "cv_metrics": {
+      "r2": -0.6493,
+      "rmse": 0.8315
+    },
+    "test_metrics": {
+      "r2": -0.6493,
+      "rmse": 0.8315,
+      "mae": 0.7228
+    },
+    "prediction_file": null,
+    "is_leakage_free": true,
+    "notes": "Baseline frozen pooled LOSO pH regression read from pooled_regression_metrics.csv.",
+    "timestamp": "2026-12-03T14:44:11+00:00"
+  },
+  {
+    "run_id": "v2_microbiome_extratrees_ph_class",
+    "module": "microbiome",
+    "stage": "Improved (v2)",
+    "model_name": "ExtraTrees",
+    "target": "ph_class",
+    "task_type": "classification",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome cohort (study-grouped split)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 99,
+    "preprocessing": "CLR + VarianceThreshold + CorrelationPruner(|r|>0.92) + StandardScaler",
+    "hyperparameters": {
+      "normalization": "clr",
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "accuracy": 0.2727,
+      "balanced_accuracy": 0.2401,
+      "precision_weighted": 0.1556,
+      "recall_weighted": 0.2727,
+      "f1_weighted": 0.1789,
+      "roc_auc": null,
+      "confusion_matrix": [
+        [
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          37,
+          17
+        ],
+        [
+          1,
+          54,
+          2
+        ]
+      ],
+      "class_labels": [
+        "High",
+        "Low",
+        "Medium"
+      ]
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "accuracy": 0.36,
+      "balanced_accuracy": 0.4242,
+      "precision_weighted": 0.2358,
+      "recall_weighted": 0.36,
+      "f1_weighted": 0.239,
+      "roc_auc": 0.5688,
+      "confusion_matrix": [
+        [
+          0,
+          48,
+          8
+        ],
+        [
+          0,
+          36,
+          0
+        ],
+        [
+          0,
+          24,
+          9
+        ]
+      ],
+      "class_labels": [
+        "High",
+        "Low",
+        "Medium"
+      ]
+    },
+    "prediction_file": "outputs/predictions/v2_microbiome_extratrees_ph_class_test.csv",
+    "is_leakage_free": true,
+    "notes": "Fit-on-train correlation pruning & balanced estimator evaluated on held-out study.",
+    "timestamp": "2026-12-03T14:44:17+00:00"
+  },
+  {
+    "run_id": "v2_microbiome_randomforest_ph_class",
+    "module": "microbiome",
+    "stage": "Improved (v2)",
+    "model_name": "RandomForest",
+    "target": "ph_class",
+    "task_type": "classification",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome cohort (study-grouped split)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 99,
+    "preprocessing": "CLR + VarianceThreshold + CorrelationPruner(|r|>0.92) + StandardScaler",
+    "hyperparameters": {
+      "normalization": "clr",
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "accuracy": 0.2657,
+      "balanced_accuracy": 0.2339,
+      "precision_weighted": 0.1504,
+      "recall_weighted": 0.2657,
+      "f1_weighted": 0.1743,
+      "roc_auc": null,
+      "confusion_matrix": [
+        [
+          0,
+          32,
+          0
+        ],
+        [
+          0,
+          36,
+          18
+        ],
+        [
+          0,
+          55,
+          2
+        ]
+      ],
+      "class_labels": [
+        "High",
+        "Low",
+        "Medium"
+      ]
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "accuracy": 0.32,
+      "balanced_accuracy": 0.3737,
+      "precision_weighted": 0.1738,
+      "recall_weighted": 0.32,
+      "f1_weighted": 0.186,
+      "roc_auc": 0.6159,
+      "confusion_matrix": [
+        [
+          0,
+          47,
+          9
+        ],
+        [
+          0,
+          36,
+          0
+        ],
+        [
+          0,
+          29,
+          4
+        ]
+      ],
+      "class_labels": [
+        "High",
+        "Low",
+        "Medium"
+      ]
+    },
+    "prediction_file": "outputs/predictions/v2_microbiome_randomforest_ph_class_test.csv",
+    "is_leakage_free": true,
+    "notes": "Fit-on-train correlation pruning & balanced estimator evaluated on held-out study.",
+    "timestamp": "2026-12-03T14:44:22+00:00"
+  },
+  {
+    "run_id": "v2_microbiome_logisticregression_ph_class",
+    "module": "microbiome",
+    "stage": "Improved (v2)",
+    "model_name": "LogisticRegression",
+    "target": "ph_class",
+    "task_type": "classification",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome cohort (study-grouped split)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 99,
+    "preprocessing": "CLR + VarianceThreshold + CorrelationPruner(|r|>0.92) + StandardScaler",
+    "hyperparameters": {
+      "normalization": "clr",
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "accuracy": 0.1958,
+      "balanced_accuracy": 0.1725,
+      "precision_weighted": 0.1128,
+      "recall_weighted": 0.1958,
+      "f1_weighted": 0.1341,
+      "roc_auc": null,
+      "confusion_matrix": [
+        [
+          0,
+          32,
+          0
+        ],
+        [
+          9,
+          27,
+          18
+        ],
+        [
+          4,
+          52,
+          1
+        ]
+      ],
+      "class_labels": [
+        "High",
+        "Low",
+        "Medium"
+      ]
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "accuracy": 0.416,
+      "balanced_accuracy": 0.4933,
+      "precision_weighted": 0.6714,
+      "recall_weighted": 0.416,
+      "f1_weighted": 0.3035,
+      "roc_auc": 0.6636,
+      "confusion_matrix": [
+        [
+          1,
+          24,
+          31
+        ],
+        [
+          0,
+          33,
+          3
+        ],
+        [
+          0,
+          15,
+          18
+        ]
+      ],
+      "class_labels": [
+        "High",
+        "Low",
+        "Medium"
+      ]
+    },
+    "prediction_file": "outputs/predictions/v2_microbiome_logisticregression_ph_class_test.csv",
+    "is_leakage_free": true,
+    "notes": "Fit-on-train correlation pruning & balanced estimator evaluated on held-out study.",
+    "timestamp": "2026-12-03T14:44:22+00:00"
+  },
+  {
+    "run_id": "v2_microbiome_gradientboosting_ph_class",
+    "module": "microbiome",
+    "stage": "Improved (v2)",
+    "model_name": "GradientBoosting",
+    "target": "ph_class",
+    "task_type": "classification",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome cohort (study-grouped split)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 99,
+    "preprocessing": "CLR + VarianceThreshold + CorrelationPruner(|r|>0.92) + StandardScaler",
+    "hyperparameters": {
+      "normalization": "clr",
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "accuracy": 0.3287,
+      "balanced_accuracy": 0.2878,
+      "precision_weighted": 0.2336,
+      "recall_weighted": 0.3287,
+      "f1_weighted": 0.2441,
+      "roc_auc": null,
+      "confusion_matrix": [
+        [
+          0,
+          26,
+          6
+        ],
+        [
+          0,
+          40,
+          14
+        ],
+        [
+          0,
+          50,
+          7
+        ]
+      ],
+      "class_labels": [
+        "High",
+        "Low",
+        "Medium"
+      ]
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "accuracy": 0.376,
+      "balanced_accuracy": 0.4444,
+      "precision_weighted": 0.1956,
+      "recall_weighted": 0.376,
+      "f1_weighted": 0.2504,
+      "roc_auc": 0.571,
+      "confusion_matrix": [
+        [
+          0,
+          29,
+          27
+        ],
+        [
+          0,
+          36,
+          0
+        ],
+        [
+          0,
+          22,
+          11
+        ]
+      ],
+      "class_labels": [
+        "High",
+        "Low",
+        "Medium"
+      ]
+    },
+    "prediction_file": "outputs/predictions/v2_microbiome_gradientboosting_ph_class_test.csv",
+    "is_leakage_free": true,
+    "notes": "Fit-on-train correlation pruning & balanced estimator evaluated on held-out study.",
+    "timestamp": "2026-12-03T14:44:24+00:00"
+  },
+  {
+    "run_id": "v2_microbiome_elasticnet_ph_reg",
+    "module": "microbiome",
+    "stage": "Improved (v2)",
+    "model_name": "ElasticNet",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome cohort (study-grouped split)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 99,
+    "preprocessing": "CLR + VarianceThreshold + CorrelationPruner(|r|>0.92) + StandardScaler",
+    "hyperparameters": {
+      "normalization": "clr",
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -1.4732,
+      "adjusted_r2": -7.1672,
+      "mae": 0.8453,
+      "mse": 0.9645,
+      "rmse": 0.9821,
+      "bias": 0.0539,
+      "rpd": 0.6381
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -0.7775,
+      "adjusted_r2": -7.8162,
+      "mae": 0.8021,
+      "mse": 0.7166,
+      "rmse": 0.8465,
+      "bias": -0.4147,
+      "rpd": 0.7531
+    },
+    "prediction_file": "outputs/predictions/v2_microbiome_elasticnet_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Study-grouped holdout regression on continuous soil pH from genus abundance only.",
+    "timestamp": "2026-12-03T14:44:24+00:00"
+  },
+  {
+    "run_id": "v2_microbiome_ridge_ph_reg",
+    "module": "microbiome",
+    "stage": "Improved (v2)",
+    "model_name": "Ridge",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome cohort (study-grouped split)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 99,
+    "preprocessing": "CLR + VarianceThreshold + CorrelationPruner(|r|>0.92) + StandardScaler",
+    "hyperparameters": {
+      "normalization": "clr",
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -4.0877,
+      "adjusted_r2": -15.8013,
+      "mae": 1.2411,
+      "mse": 1.9841,
+      "rmse": 1.4086,
+      "bias": 0.4996,
+      "rpd": 0.4449
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -0.2578,
+      "adjusted_r2": -5.2384,
+      "mae": 0.5792,
+      "mse": 0.5071,
+      "rmse": 0.7121,
+      "bias": -0.5058,
+      "rpd": 0.8953
+    },
+    "prediction_file": "outputs/predictions/v2_microbiome_ridge_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Study-grouped holdout regression on continuous soil pH from genus abundance only.",
+    "timestamp": "2026-12-03T14:44:25+00:00"
+  },
+  {
+    "run_id": "v2_microbiome_svr_ph_reg",
+    "module": "microbiome",
+    "stage": "Improved (v2)",
+    "model_name": "SVR",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome cohort (study-grouped split)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 99,
+    "preprocessing": "CLR + VarianceThreshold + CorrelationPruner(|r|>0.92) + StandardScaler",
+    "hyperparameters": {
+      "normalization": "clr",
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -0.5798,
+      "adjusted_r2": -4.2171,
+      "mae": 0.5294,
+      "mse": 0.6161,
+      "rmse": 0.7849,
+      "bias": -0.3019,
+      "rpd": 0.7984
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -0.4063,
+      "adjusted_r2": -5.9751,
+      "mae": 0.6763,
+      "mse": 0.5669,
+      "rmse": 0.753,
+      "bias": -0.4894,
+      "rpd": 0.8467
+    },
+    "prediction_file": "outputs/predictions/v2_microbiome_svr_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Study-grouped holdout regression on continuous soil pH from genus abundance only.",
+    "timestamp": "2026-12-03T14:44:26+00:00"
+  },
+  {
+    "run_id": "v2_microbiome_extratrees_ph_reg",
+    "module": "microbiome",
+    "stage": "Improved (v2)",
+    "model_name": "ExtraTrees",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome cohort (study-grouped split)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 99,
+    "preprocessing": "CLR + VarianceThreshold + CorrelationPruner(|r|>0.92) + StandardScaler",
+    "hyperparameters": {
+      "normalization": "clr",
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -0.6229,
+      "adjusted_r2": -4.3593,
+      "mae": 0.5631,
+      "mse": 0.6329,
+      "rmse": 0.7956,
+      "bias": -0.3467,
+      "rpd": 0.7877
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -0.6825,
+      "adjusted_r2": -7.3452,
+      "mae": 0.7517,
+      "mse": 0.6783,
+      "rmse": 0.8236,
+      "bias": -0.5014,
+      "rpd": 0.774
+    },
+    "prediction_file": "outputs/predictions/v2_microbiome_extratrees_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Study-grouped holdout regression on continuous soil pH from genus abundance only.",
+    "timestamp": "2026-12-03T14:44:31+00:00"
+  },
+  {
+    "run_id": "v2_microbiome_randomforest_ph_reg",
+    "module": "microbiome",
+    "stage": "Improved (v2)",
+    "model_name": "RandomForest",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome cohort (study-grouped split)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 99,
+    "preprocessing": "CLR + VarianceThreshold + CorrelationPruner(|r|>0.92) + StandardScaler",
+    "hyperparameters": {
+      "normalization": "clr",
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -0.8569,
+      "adjusted_r2": -5.1322,
+      "mae": 0.602,
+      "mse": 0.7242,
+      "rmse": 0.851,
+      "bias": -0.3851,
+      "rpd": 0.7364
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -1.3842,
+      "adjusted_r2": -10.8258,
+      "mae": 0.9376,
+      "mse": 0.9612,
+      "rmse": 0.9804,
+      "bias": -0.3145,
+      "rpd": 0.6502
+    },
+    "prediction_file": "outputs/predictions/v2_microbiome_randomforest_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Study-grouped holdout regression on continuous soil pH from genus abundance only.",
+    "timestamp": "2026-12-03T14:44:36+00:00"
+  },
+  {
+    "run_id": "v1_visnir_pH",
+    "module": "spectroscopy",
+    "stage": "Original (v1)",
+    "model_name": "PLS_30",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Country GroupKFold + India Holdout (v1 metadata)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR",
+    "n_train": 3776,
+    "n_test": 50,
+    "n_features": 1076,
+    "preprocessing": "abs+sg1",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "r2": 0.6128,
+      "rmse": 0.8738,
+      "mae": 0.6725
+    },
+    "test_metrics": {
+      "r2": 0.5238,
+      "rmse": 0.6543,
+      "mae": 0.5058
+    },
+    "prediction_file": null,
+    "is_leakage_free": true,
+    "notes": "Original Vis-NIR PLSR reported in visnir_meta.json (50-sample India holdout suffered soil-mineralogy shift on clay_pct R2=-0.1801).",
+    "timestamp": "2026-12-03T14:52:00+00:00"
+  },
+  {
+    "run_id": "v1_visnir_OC_pct",
+    "module": "spectroscopy",
+    "stage": "Original (v1)",
+    "model_name": "PLS_20",
+    "target": "OC_pct",
+    "task_type": "regression",
+    "validation_method": "Country GroupKFold + India Holdout (v1 metadata)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR",
+    "n_train": 3674,
+    "n_test": 46,
+    "n_features": 1076,
+    "preprocessing": "snv_refl",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "r2": 0.5152,
+      "rmse": 1.0397,
+      "mae": 0.5316
+    },
+    "test_metrics": {
+      "r2": 0.5937,
+      "rmse": 0.4254,
+      "mae": 0.3191
+    },
+    "prediction_file": null,
+    "is_leakage_free": true,
+    "notes": "Original Vis-NIR PLSR reported in visnir_meta.json (50-sample India holdout suffered soil-mineralogy shift on clay_pct R2=-0.1801).",
+    "timestamp": "2026-12-03T14:52:00+00:00"
+  },
+  {
+    "run_id": "v1_visnir_sand_pct",
+    "module": "spectroscopy",
+    "stage": "Original (v1)",
+    "model_name": "PLS_30",
+    "target": "sand_pct",
+    "task_type": "regression",
+    "validation_method": "Country GroupKFold + India Holdout (v1 metadata)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR",
+    "n_train": 3681,
+    "n_test": 50,
+    "n_features": 1076,
+    "preprocessing": "abs+sg1",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "r2": 0.3578,
+      "rmse": 23.4058,
+      "mae": 18.5233
+    },
+    "test_metrics": {
+      "r2": 0.5323,
+      "rmse": 16.2503,
+      "mae": 12.5661
+    },
+    "prediction_file": null,
+    "is_leakage_free": true,
+    "notes": "Original Vis-NIR PLSR reported in visnir_meta.json (50-sample India holdout suffered soil-mineralogy shift on clay_pct R2=-0.1801).",
+    "timestamp": "2026-12-03T14:52:00+00:00"
+  },
+  {
+    "run_id": "v1_visnir_clay_pct",
+    "module": "spectroscopy",
+    "stage": "Original (v1)",
+    "model_name": "PLS_30",
+    "target": "clay_pct",
+    "task_type": "regression",
+    "validation_method": "Country GroupKFold + India Holdout (v1 metadata)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR",
+    "n_train": 3740,
+    "n_test": 50,
+    "n_features": 1076,
+    "preprocessing": "abs+sg1",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "r2": 0.6035,
+      "rmse": 14.0902,
+      "mae": 10.7185
+    },
+    "test_metrics": {
+      "r2": -0.1801,
+      "rmse": 12.0205,
+      "mae": 8.7281
+    },
+    "prediction_file": null,
+    "is_leakage_free": true,
+    "notes": "Original Vis-NIR PLSR reported in visnir_meta.json (50-sample India holdout suffered soil-mineralogy shift on clay_pct R2=-0.1801).",
+    "timestamp": "2026-12-03T14:52:00+00:00"
+  },
+  {
+    "run_id": "v2_visnir_pH_plsr",
+    "module": "spectroscopy",
+    "stage": "Improved (v2)",
+    "model_name": "PLSR",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR (Country-Grouped Holdout)",
+    "n_train": 2942,
+    "n_test": 834,
+    "n_features": 269,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> StandardScaler",
+    "hyperparameters": {
+      "n_pls_components": 18
+    },
+    "cv_metrics": {
+      "n_samples": 2942,
+      "r2": 0.5241,
+      "adjusted_r2": null,
+      "mae": 0.7495,
+      "mse": 0.9184,
+      "rmse": 0.9583,
+      "bias": -0.0055,
+      "rpd": 1.4499
+    },
+    "test_metrics": {
+      "n_samples": 834,
+      "r2": 0.4051,
+      "adjusted_r2": null,
+      "mae": 0.8438,
+      "mse": 1.2278,
+      "rmse": 1.1081,
+      "bias": -0.2883,
+      "rpd": 1.2973
+    },
+    "prediction_file": "outputs/predictions/v2_visnir_pH_plsr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Evaluated on untouched country-grouped 20% test split with fit-on-train SpectralPreprocessor.",
+    "timestamp": "2026-12-03T14:44:37+00:00"
+  },
+  {
+    "run_id": "v2_visnir_pH_ridge",
+    "module": "spectroscopy",
+    "stage": "Improved (v2)",
+    "model_name": "Ridge",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR (Country-Grouped Holdout)",
+    "n_train": 2942,
+    "n_test": 834,
+    "n_features": 269,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {
+      "n_pls_components": null
+    },
+    "cv_metrics": {
+      "n_samples": 2942,
+      "r2": 0.5546,
+      "adjusted_r2": null,
+      "mae": 0.7246,
+      "mse": 0.8595,
+      "rmse": 0.9271,
+      "bias": -0.0077,
+      "rpd": 1.4987
+    },
+    "test_metrics": {
+      "n_samples": 834,
+      "r2": 0.4161,
+      "adjusted_r2": null,
+      "mae": 0.8347,
+      "mse": 1.2051,
+      "rmse": 1.0978,
+      "bias": -0.3071,
+      "rpd": 1.3094
+    },
+    "prediction_file": "outputs/predictions/v2_visnir_pH_ridge_test.csv",
+    "is_leakage_free": true,
+    "notes": "Evaluated on untouched country-grouped 20% test split with fit-on-train SpectralPreprocessor.",
+    "timestamp": "2026-12-03T14:44:38+00:00"
+  },
+  {
+    "run_id": "v2_visnir_pH_svr",
+    "module": "spectroscopy",
+    "stage": "Improved (v2)",
+    "model_name": "SVR",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR (Country-Grouped Holdout)",
+    "n_train": 2942,
+    "n_test": 834,
+    "n_features": 269,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {
+      "n_pls_components": null
+    },
+    "cv_metrics": {
+      "n_samples": 2942,
+      "r2": 0.645,
+      "adjusted_r2": null,
+      "mae": 0.6315,
+      "mse": 0.6852,
+      "rmse": 0.8278,
+      "bias": -0.022,
+      "rpd": 1.6786
+    },
+    "test_metrics": {
+      "n_samples": 834,
+      "r2": 0.6172,
+      "adjusted_r2": null,
+      "mae": 0.6786,
+      "mse": 0.7901,
+      "rmse": 0.8889,
+      "bias": -0.1644,
+      "rpd": 1.6172
+    },
+    "prediction_file": "outputs/predictions/v2_visnir_pH_svr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Evaluated on untouched country-grouped 20% test split with fit-on-train SpectralPreprocessor.",
+    "timestamp": "2026-12-03T14:44:43+00:00"
+  },
+  {
+    "run_id": "v2_visnir_pH_extratrees",
+    "module": "spectroscopy",
+    "stage": "Improved (v2)",
+    "model_name": "ExtraTrees",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR (Country-Grouped Holdout)",
+    "n_train": 2942,
+    "n_test": 834,
+    "n_features": 269,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {
+      "n_pls_components": null
+    },
+    "cv_metrics": {
+      "n_samples": 2942,
+      "r2": 0.5587,
+      "adjusted_r2": null,
+      "mae": 0.7203,
+      "mse": 0.8518,
+      "rmse": 0.9229,
+      "bias": -0.0209,
+      "rpd": 1.5055
+    },
+    "test_metrics": {
+      "n_samples": 834,
+      "r2": 0.5556,
+      "adjusted_r2": null,
+      "mae": 0.7379,
+      "mse": 0.9171,
+      "rmse": 0.9577,
+      "bias": -0.2037,
+      "rpd": 1.501
+    },
+    "prediction_file": "outputs/predictions/v2_visnir_pH_extratrees_test.csv",
+    "is_leakage_free": true,
+    "notes": "Evaluated on untouched country-grouped 20% test split with fit-on-train SpectralPreprocessor.",
+    "timestamp": "2026-12-03T14:45:30+00:00"
+  },
+  {
+    "run_id": "v2_visnir_OC_pct_plsr",
+    "module": "spectroscopy",
+    "stage": "Improved (v2)",
+    "model_name": "PLSR",
+    "target": "OC_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR (Country-Grouped Holdout)",
+    "n_train": 2858,
+    "n_test": 816,
+    "n_features": 269,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler -> log1p(y)",
+    "hyperparameters": {
+      "n_pls_components": 16
+    },
+    "cv_metrics": {
+      "n_samples": 2858,
+      "r2": 0.4417,
+      "adjusted_r2": null,
+      "mae": 0.5776,
+      "mse": 1.2501,
+      "rmse": 1.1181,
+      "bias": -0.0952,
+      "rpd": 1.3386
+    },
+    "test_metrics": {
+      "n_samples": 816,
+      "r2": 0.5585,
+      "adjusted_r2": null,
+      "mae": 0.5408,
+      "mse": 0.9367,
+      "rmse": 0.9678,
+      "bias": -0.2234,
+      "rpd": 1.5059
+    },
+    "prediction_file": "outputs/predictions/v2_visnir_OC_pct_plsr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Evaluated on untouched country-grouped 20% test split with fit-on-train SpectralPreprocessor.",
+    "timestamp": "2026-12-03T14:45:30+00:00"
+  },
+  {
+    "run_id": "v2_visnir_OC_pct_svr",
+    "module": "spectroscopy",
+    "stage": "Improved (v2)",
+    "model_name": "SVR",
+    "target": "OC_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR (Country-Grouped Holdout)",
+    "n_train": 2858,
+    "n_test": 816,
+    "n_features": 269,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler -> log1p(y)",
+    "hyperparameters": {
+      "n_pls_components": null
+    },
+    "cv_metrics": {
+      "n_samples": 2858,
+      "r2": 0.5621,
+      "adjusted_r2": null,
+      "mae": 0.5098,
+      "mse": 0.9804,
+      "rmse": 0.9902,
+      "bias": -0.0664,
+      "rpd": 1.5114
+    },
+    "test_metrics": {
+      "n_samples": 816,
+      "r2": 0.5938,
+      "adjusted_r2": null,
+      "mae": 0.5085,
+      "mse": 0.8617,
+      "rmse": 0.9283,
+      "bias": -0.1403,
+      "rpd": 1.57
+    },
+    "prediction_file": "outputs/predictions/v2_visnir_OC_pct_svr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Evaluated on untouched country-grouped 20% test split with fit-on-train SpectralPreprocessor.",
+    "timestamp": "2026-12-03T14:45:34+00:00"
+  },
+  {
+    "run_id": "v2_visnir_OC_pct_ridge",
+    "module": "spectroscopy",
+    "stage": "Improved (v2)",
+    "model_name": "Ridge",
+    "target": "OC_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR (Country-Grouped Holdout)",
+    "n_train": 2858,
+    "n_test": 816,
+    "n_features": 269,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler -> log1p(y)",
+    "hyperparameters": {
+      "n_pls_components": null
+    },
+    "cv_metrics": {
+      "n_samples": 2858,
+      "r2": 0.4697,
+      "adjusted_r2": null,
+      "mae": 0.5695,
+      "mse": 1.1874,
+      "rmse": 1.0897,
+      "bias": -0.1126,
+      "rpd": 1.3734
+    },
+    "test_metrics": {
+      "n_samples": 816,
+      "r2": 0.5538,
+      "adjusted_r2": null,
+      "mae": 0.5384,
+      "mse": 0.9466,
+      "rmse": 0.9729,
+      "bias": -0.2275,
+      "rpd": 1.498
+    },
+    "prediction_file": "outputs/predictions/v2_visnir_OC_pct_ridge_test.csv",
+    "is_leakage_free": true,
+    "notes": "Evaluated on untouched country-grouped 20% test split with fit-on-train SpectralPreprocessor.",
+    "timestamp": "2026-12-03T14:45:35+00:00"
+  },
+  {
+    "run_id": "v2_visnir_sand_pct_plsr",
+    "module": "spectroscopy",
+    "stage": "Improved (v2)",
+    "model_name": "PLSR",
+    "target": "sand_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR (Country-Grouped Holdout)",
+    "n_train": 2857,
+    "n_test": 824,
+    "n_features": 269,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {
+      "n_pls_components": 18
+    },
+    "cv_metrics": {
+      "n_samples": 2857,
+      "r2": 0.2044,
+      "adjusted_r2": null,
+      "mae": 20.8451,
+      "mse": 671.1559,
+      "rmse": 25.9067,
+      "bias": 0.1249,
+      "rpd": 1.1213
+    },
+    "test_metrics": {
+      "n_samples": 824,
+      "r2": 0.297,
+      "adjusted_r2": null,
+      "mae": 20.4012,
+      "mse": 610.6692,
+      "rmse": 24.7117,
+      "bias": 1.178,
+      "rpd": 1.1934
+    },
+    "prediction_file": "outputs/predictions/v2_visnir_sand_pct_plsr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Evaluated on untouched country-grouped 20% test split with fit-on-train SpectralPreprocessor.",
+    "timestamp": "2026-12-03T14:45:36+00:00"
+  },
+  {
+    "run_id": "v2_visnir_sand_pct_ridge",
+    "module": "spectroscopy",
+    "stage": "Improved (v2)",
+    "model_name": "Ridge",
+    "target": "sand_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR (Country-Grouped Holdout)",
+    "n_train": 2857,
+    "n_test": 824,
+    "n_features": 269,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {
+      "n_pls_components": null
+    },
+    "cv_metrics": {
+      "n_samples": 2857,
+      "r2": 0.2465,
+      "adjusted_r2": null,
+      "mae": 20.6418,
+      "mse": 635.6582,
+      "rmse": 25.2123,
+      "bias": -0.0157,
+      "rpd": 1.1522
+    },
+    "test_metrics": {
+      "n_samples": 824,
+      "r2": 0.292,
+      "adjusted_r2": null,
+      "mae": 20.5848,
+      "mse": 615.0194,
+      "rmse": 24.7996,
+      "bias": 1.7857,
+      "rpd": 1.1892
+    },
+    "prediction_file": "outputs/predictions/v2_visnir_sand_pct_ridge_test.csv",
+    "is_leakage_free": true,
+    "notes": "Evaluated on untouched country-grouped 20% test split with fit-on-train SpectralPreprocessor.",
+    "timestamp": "2026-12-03T14:45:36+00:00"
+  },
+  {
+    "run_id": "v2_visnir_clay_pct_plsr",
+    "module": "spectroscopy",
+    "stage": "Improved (v2)",
+    "model_name": "PLSR",
+    "target": "clay_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR (Country-Grouped Holdout)",
+    "n_train": 2919,
+    "n_test": 821,
+    "n_features": 269,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {
+      "n_pls_components": 18
+    },
+    "cv_metrics": {
+      "n_samples": 2919,
+      "r2": 0.4549,
+      "adjusted_r2": null,
+      "mae": 12.5573,
+      "mse": 262.4997,
+      "rmse": 16.2018,
+      "bias": 0.0747,
+      "rpd": 1.3547
+    },
+    "test_metrics": {
+      "n_samples": 821,
+      "r2": 0.4635,
+      "adjusted_r2": null,
+      "mae": 13.208,
+      "mse": 292.0639,
+      "rmse": 17.0899,
+      "bias": 0.15,
+      "rpd": 1.3661
+    },
+    "prediction_file": "outputs/predictions/v2_visnir_clay_pct_plsr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Evaluated on untouched country-grouped 20% test split with fit-on-train SpectralPreprocessor.",
+    "timestamp": "2026-12-03T14:45:37+00:00"
+  },
+  {
+    "run_id": "v2_visnir_clay_pct_svr",
+    "module": "spectroscopy",
+    "stage": "Improved (v2)",
+    "model_name": "SVR",
+    "target": "clay_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR (Country-Grouped Holdout)",
+    "n_train": 2919,
+    "n_test": 821,
+    "n_features": 269,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {
+      "n_pls_components": null
+    },
+    "cv_metrics": {
+      "n_samples": 2919,
+      "r2": 0.5032,
+      "adjusted_r2": null,
+      "mae": 11.8197,
+      "mse": 239.2759,
+      "rmse": 15.4685,
+      "bias": -1.8043,
+      "rpd": 1.419
+    },
+    "test_metrics": {
+      "n_samples": 821,
+      "r2": 0.4766,
+      "adjusted_r2": null,
+      "mae": 12.5443,
+      "mse": 284.8955,
+      "rmse": 16.8788,
+      "bias": -1.9252,
+      "rpd": 1.3831
+    },
+    "prediction_file": "outputs/predictions/v2_visnir_clay_pct_svr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Evaluated on untouched country-grouped 20% test split with fit-on-train SpectralPreprocessor.",
+    "timestamp": "2026-12-03T14:45:42+00:00"
+  },
+  {
+    "run_id": "v2_visnir_clay_pct_ridge",
+    "module": "spectroscopy",
+    "stage": "Improved (v2)",
+    "model_name": "Ridge",
+    "target": "clay_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Vis-NIR (Country-Grouped Holdout)",
+    "n_train": 2919,
+    "n_test": 821,
+    "n_features": 269,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {
+      "n_pls_components": null
+    },
+    "cv_metrics": {
+      "n_samples": 2919,
+      "r2": 0.4601,
+      "adjusted_r2": null,
+      "mae": 12.5533,
+      "mse": 260.0007,
+      "rmse": 16.1245,
+      "bias": 0.27,
+      "rpd": 1.3612
+    },
+    "test_metrics": {
+      "n_samples": 821,
+      "r2": 0.449,
+      "adjusted_r2": null,
+      "mae": 13.3622,
+      "mse": 299.9184,
+      "rmse": 17.3182,
+      "bias": -0.7269,
+      "rpd": 1.348
+    },
+    "prediction_file": "outputs/predictions/v2_visnir_clay_pct_ridge_test.csv",
+    "is_leakage_free": true,
+    "notes": "Evaluated on untouched country-grouped 20% test split with fit-on-train SpectralPreprocessor.",
+    "timestamp": "2026-12-03T14:45:43+00:00"
+  },
+  {
+    "run_id": "v1_punjab_leaky_pH",
+    "module": "punjab_mapping",
+    "stage": "Original (v1)",
+    "model_name": "KNN(k=7, distance) [Leaky Random KFold]",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Random 5-fold KFold (LEAKY) vs Unseen-Village GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (n=1410, 750 unique coords)",
+    "n_train": 1410,
+    "n_test": 1410,
+    "n_features": 2,
+    "preprocessing": "Raw radians (lat, lon)",
+    "hyperparameters": {
+      "n_neighbors": 7,
+      "weights": "distance"
+    },
+    "cv_metrics": {
+      "r2": 0.7862
+    },
+    "test_metrics": {
+      "r2": -0.7748,
+      "rmse": 0.5821,
+      "mae": null
+    },
+    "prediction_file": null,
+    "is_leakage_free": false,
+    "notes": "CRITICAL LEAKAGE IN V1: Random 5-fold CV reported R2=0.7862 only because duplicate GPS replicates appeared across folds; true Unseen-Village R2 was -0.7748.",
+    "timestamp": "2026-12-03T14:45:43+00:00"
+  },
+  {
+    "run_id": "v1_punjab_leaky_EC",
+    "module": "punjab_mapping",
+    "stage": "Original (v1)",
+    "model_name": "KNN(k=7, distance) [Leaky Random KFold]",
+    "target": "EC",
+    "task_type": "regression",
+    "validation_method": "Random 5-fold KFold (LEAKY) vs Unseen-Village GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (n=1410, 750 unique coords)",
+    "n_train": 1410,
+    "n_test": 1410,
+    "n_features": 2,
+    "preprocessing": "Raw radians (lat, lon)",
+    "hyperparameters": {
+      "n_neighbors": 7,
+      "weights": "distance"
+    },
+    "cv_metrics": {
+      "r2": 0.7326
+    },
+    "test_metrics": {
+      "r2": -0.0156,
+      "rmse": 0.1759,
+      "mae": null
+    },
+    "prediction_file": null,
+    "is_leakage_free": false,
+    "notes": "CRITICAL LEAKAGE IN V1: Random 5-fold CV reported R2=0.7326 only because duplicate GPS replicates appeared across folds; true Unseen-Village R2 was -0.0156.",
+    "timestamp": "2026-12-03T14:45:43+00:00"
+  },
+  {
+    "run_id": "v1_punjab_leaky_OC",
+    "module": "punjab_mapping",
+    "stage": "Original (v1)",
+    "model_name": "KNN(k=7, distance) [Leaky Random KFold]",
+    "target": "OC",
+    "task_type": "regression",
+    "validation_method": "Random 5-fold KFold (LEAKY) vs Unseen-Village GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (n=1410, 750 unique coords)",
+    "n_train": 1410,
+    "n_test": 1410,
+    "n_features": 2,
+    "preprocessing": "Raw radians (lat, lon)",
+    "hyperparameters": {
+      "n_neighbors": 7,
+      "weights": "distance"
+    },
+    "cv_metrics": {
+      "r2": 0.6799
+    },
+    "test_metrics": {
+      "r2": -0.373,
+      "rmse": 0.062,
+      "mae": null
+    },
+    "prediction_file": null,
+    "is_leakage_free": false,
+    "notes": "CRITICAL LEAKAGE IN V1: Random 5-fold CV reported R2=0.6799 only because duplicate GPS replicates appeared across folds; true Unseen-Village R2 was -0.373.",
+    "timestamp": "2026-12-03T14:45:43+00:00"
+  },
+  {
+    "run_id": "v1_punjab_leaky_P",
+    "module": "punjab_mapping",
+    "stage": "Original (v1)",
+    "model_name": "KNN(k=7, distance) [Leaky Random KFold]",
+    "target": "P",
+    "task_type": "regression",
+    "validation_method": "Random 5-fold KFold (LEAKY) vs Unseen-Village GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (n=1410, 750 unique coords)",
+    "n_train": 1410,
+    "n_test": 1410,
+    "n_features": 2,
+    "preprocessing": "Raw radians (lat, lon)",
+    "hyperparameters": {
+      "n_neighbors": 7,
+      "weights": "distance"
+    },
+    "cv_metrics": {
+      "r2": 0.8736
+    },
+    "test_metrics": {
+      "r2": -2.0667,
+      "rmse": 16.5525,
+      "mae": null
+    },
+    "prediction_file": null,
+    "is_leakage_free": false,
+    "notes": "CRITICAL LEAKAGE IN V1: Random 5-fold CV reported R2=0.8736 only because duplicate GPS replicates appeared across folds; true Unseen-Village R2 was -2.0667.",
+    "timestamp": "2026-12-03T14:45:43+00:00"
+  },
+  {
+    "run_id": "v1_punjab_leaky_K",
+    "module": "punjab_mapping",
+    "stage": "Original (v1)",
+    "model_name": "KNN(k=7, distance) [Leaky Random KFold]",
+    "target": "K",
+    "task_type": "regression",
+    "validation_method": "Random 5-fold KFold (LEAKY) vs Unseen-Village GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (n=1410, 750 unique coords)",
+    "n_train": 1410,
+    "n_test": 1410,
+    "n_features": 2,
+    "preprocessing": "Raw radians (lat, lon)",
+    "hyperparameters": {
+      "n_neighbors": 7,
+      "weights": "distance"
+    },
+    "cv_metrics": {
+      "r2": 0.8901
+    },
+    "test_metrics": {
+      "r2": -1.4389,
+      "rmse": 182.2896,
+      "mae": null
+    },
+    "prediction_file": null,
+    "is_leakage_free": false,
+    "notes": "CRITICAL LEAKAGE IN V1: Random 5-fold CV reported R2=0.8901 only because duplicate GPS replicates appeared across folds; true Unseen-Village R2 was -1.4389.",
+    "timestamp": "2026-12-03T14:45:43+00:00"
+  },
+  {
+    "run_id": "v2_punjab_pH_meanbaseline",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "MeanBaseline",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": -0.0013,
+      "adjusted_r2": null,
+      "mae": 0.3779,
+      "mse": 0.1934,
+      "rmse": 0.4397,
+      "bias": -0.0,
+      "rpd": 0.9998
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": -0.0359,
+      "adjusted_r2": null,
+      "mae": 0.375,
+      "mse": 0.1842,
+      "rmse": 0.4292,
+      "bias": 0.0799,
+      "rpd": 0.9844
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0359,
+      "adjusted_r2": null,
+      "mae": 0.375,
+      "mse": 0.1842,
+      "rmse": 0.4292,
+      "bias": 0.0799,
+      "rpd": 0.9844
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_pH_meanbaseline_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:45:43+00:00"
+  },
+  {
+    "run_id": "v2_punjab_pH_kriging_gaussianprocess",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "Kriging (GaussianProcess)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": -0.032,
+      "adjusted_r2": null,
+      "mae": 0.3375,
+      "mse": 0.1993,
+      "rmse": 0.4464,
+      "bias": -0.0232,
+      "rpd": 0.9848
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.1749,
+      "adjusted_r2": null,
+      "mae": 0.2891,
+      "mse": 0.1468,
+      "rmse": 0.3831,
+      "bias": 0.0191,
+      "rpd": 1.1029
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0359,
+      "adjusted_r2": null,
+      "mae": 0.375,
+      "mse": 0.1842,
+      "rmse": 0.4292,
+      "bias": 0.0799,
+      "rpd": 0.9844
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_pH_kriging_gaussianprocess_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:02+00:00"
+  },
+  {
+    "run_id": "v2_punjab_pH_extratrees",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "ExtraTrees",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.1962,
+      "adjusted_r2": null,
+      "mae": 0.316,
+      "mse": 0.1552,
+      "rmse": 0.394,
+      "bias": -0.0023,
+      "rpd": 1.1159
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.2824,
+      "adjusted_r2": null,
+      "mae": 0.2887,
+      "mse": 0.1276,
+      "rmse": 0.3573,
+      "bias": 0.0503,
+      "rpd": 1.1827
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0359,
+      "adjusted_r2": null,
+      "mae": 0.375,
+      "mse": 0.1842,
+      "rmse": 0.4292,
+      "bias": 0.0799,
+      "rpd": 0.9844
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_pH_extratrees_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:03+00:00"
+  },
+  {
+    "run_id": "v2_punjab_pH_randomforest",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "RandomForest",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.2037,
+      "adjusted_r2": null,
+      "mae": 0.3115,
+      "mse": 0.1538,
+      "rmse": 0.3922,
+      "bias": -0.0035,
+      "rpd": 1.1211
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.339,
+      "adjusted_r2": null,
+      "mae": 0.2689,
+      "mse": 0.1176,
+      "rmse": 0.3429,
+      "bias": 0.0386,
+      "rpd": 1.2323
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0359,
+      "adjusted_r2": null,
+      "mae": 0.375,
+      "mse": 0.1842,
+      "rmse": 0.4292,
+      "bias": 0.0799,
+      "rpd": 0.9844
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_pH_randomforest_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:04+00:00"
+  },
+  {
+    "run_id": "v2_punjab_pH_gradientboosting",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "GradientBoosting",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.2039,
+      "adjusted_r2": null,
+      "mae": 0.3152,
+      "mse": 0.1537,
+      "rmse": 0.3921,
+      "bias": -0.004,
+      "rpd": 1.1213
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.3003,
+      "adjusted_r2": null,
+      "mae": 0.2826,
+      "mse": 0.1245,
+      "rmse": 0.3528,
+      "bias": 0.0473,
+      "rpd": 1.1977
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0359,
+      "adjusted_r2": null,
+      "mae": 0.375,
+      "mse": 0.1842,
+      "rmse": 0.4292,
+      "bias": 0.0799,
+      "rpd": 0.9844
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_pH_gradientboosting_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:05+00:00"
+  },
+  {
+    "run_id": "v2_punjab_pH_xgboost",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "XGBoost",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.2048,
+      "adjusted_r2": null,
+      "mae": 0.3124,
+      "mse": 0.1536,
+      "rmse": 0.3919,
+      "bias": -0.0046,
+      "rpd": 1.1219
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.318,
+      "adjusted_r2": null,
+      "mae": 0.2785,
+      "mse": 0.1213,
+      "rmse": 0.3483,
+      "bias": 0.0414,
+      "rpd": 1.2131
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0359,
+      "adjusted_r2": null,
+      "mae": 0.375,
+      "mse": 0.1842,
+      "rmse": 0.4292,
+      "bias": 0.0799,
+      "rpd": 0.9844
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_pH_xgboost_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:05+00:00"
+  },
+  {
+    "run_id": "v2_punjab_pH_knn_uniform",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "KNN_Uniform",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.2026,
+      "adjusted_r2": null,
+      "mae": 0.3062,
+      "mse": 0.154,
+      "rmse": 0.3924,
+      "bias": 0.0002,
+      "rpd": 1.1204
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.3719,
+      "adjusted_r2": null,
+      "mae": 0.2625,
+      "mse": 0.1117,
+      "rmse": 0.3342,
+      "bias": 0.0407,
+      "rpd": 1.2642
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0359,
+      "adjusted_r2": null,
+      "mae": 0.375,
+      "mse": 0.1842,
+      "rmse": 0.4292,
+      "bias": 0.0799,
+      "rpd": 0.9844
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_pH_knn_uniform_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:05+00:00"
+  },
+  {
+    "run_id": "v2_punjab_EC_meanbaseline",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "MeanBaseline",
+    "target": "EC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": -0.0003,
+      "adjusted_r2": null,
+      "mae": 0.1223,
+      "mse": 0.0317,
+      "rmse": 0.1782,
+      "bias": 0.0,
+      "rpd": 1.0003
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": -0.0268,
+      "adjusted_r2": null,
+      "mae": 0.1142,
+      "mse": 0.0247,
+      "rmse": 0.1572,
+      "bias": 0.0254,
+      "rpd": 0.9887
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0268,
+      "adjusted_r2": null,
+      "mae": 0.1142,
+      "mse": 0.0247,
+      "rmse": 0.1572,
+      "bias": 0.0254,
+      "rpd": 0.9887
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_EC_meanbaseline_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:05+00:00"
+  },
+  {
+    "run_id": "v2_punjab_EC_kriging_gaussianprocess",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "Kriging (GaussianProcess)",
+    "target": "EC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": -0.2857,
+      "adjusted_r2": null,
+      "mae": 0.1344,
+      "mse": 0.0408,
+      "rmse": 0.202,
+      "bias": 0.0046,
+      "rpd": 0.8823
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": -0.2179,
+      "adjusted_r2": null,
+      "mae": 0.1214,
+      "mse": 0.0293,
+      "rmse": 0.1712,
+      "bias": 0.0317,
+      "rpd": 0.9078
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0268,
+      "adjusted_r2": null,
+      "mae": 0.1142,
+      "mse": 0.0247,
+      "rmse": 0.1572,
+      "bias": 0.0254,
+      "rpd": 0.9887
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_EC_kriging_gaussianprocess_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:25+00:00"
+  },
+  {
+    "run_id": "v2_punjab_EC_extratrees",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "ExtraTrees",
+    "target": "EC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.2449,
+      "adjusted_r2": null,
+      "mae": 0.1075,
+      "mse": 0.024,
+      "rmse": 0.1548,
+      "bias": 0.001,
+      "rpd": 1.1513
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.1805,
+      "adjusted_r2": null,
+      "mae": 0.0978,
+      "mse": 0.0197,
+      "rmse": 0.1405,
+      "bias": 0.0174,
+      "rpd": 1.1067
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0268,
+      "adjusted_r2": null,
+      "mae": 0.1142,
+      "mse": 0.0247,
+      "rmse": 0.1572,
+      "bias": 0.0254,
+      "rpd": 0.9887
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_EC_extratrees_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:26+00:00"
+  },
+  {
+    "run_id": "v2_punjab_EC_randomforest",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "RandomForest",
+    "target": "EC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.2068,
+      "adjusted_r2": null,
+      "mae": 0.1084,
+      "mse": 0.0252,
+      "rmse": 0.1587,
+      "bias": 0.0007,
+      "rpd": 1.1233
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.1639,
+      "adjusted_r2": null,
+      "mae": 0.1003,
+      "mse": 0.0201,
+      "rmse": 0.1419,
+      "bias": 0.0198,
+      "rpd": 1.0957
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0268,
+      "adjusted_r2": null,
+      "mae": 0.1142,
+      "mse": 0.0247,
+      "rmse": 0.1572,
+      "bias": 0.0254,
+      "rpd": 0.9887
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_EC_randomforest_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:27+00:00"
+  },
+  {
+    "run_id": "v2_punjab_EC_gradientboosting",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "GradientBoosting",
+    "target": "EC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.1585,
+      "adjusted_r2": null,
+      "mae": 0.1093,
+      "mse": 0.0267,
+      "rmse": 0.1634,
+      "bias": 0.0031,
+      "rpd": 1.0906
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.1803,
+      "adjusted_r2": null,
+      "mae": 0.0957,
+      "mse": 0.0197,
+      "rmse": 0.1405,
+      "bias": 0.0143,
+      "rpd": 1.1066
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0268,
+      "adjusted_r2": null,
+      "mae": 0.1142,
+      "mse": 0.0247,
+      "rmse": 0.1572,
+      "bias": 0.0254,
+      "rpd": 0.9887
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_EC_gradientboosting_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:28+00:00"
+  },
+  {
+    "run_id": "v2_punjab_EC_xgboost",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "XGBoost",
+    "target": "EC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.1559,
+      "adjusted_r2": null,
+      "mae": 0.11,
+      "mse": 0.0268,
+      "rmse": 0.1637,
+      "bias": 0.0028,
+      "rpd": 1.0889
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.19,
+      "adjusted_r2": null,
+      "mae": 0.0969,
+      "mse": 0.0195,
+      "rmse": 0.1396,
+      "bias": 0.0151,
+      "rpd": 1.1132
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0268,
+      "adjusted_r2": null,
+      "mae": 0.1142,
+      "mse": 0.0247,
+      "rmse": 0.1572,
+      "bias": 0.0254,
+      "rpd": 0.9887
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_EC_xgboost_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:28+00:00"
+  },
+  {
+    "run_id": "v2_punjab_EC_knn_uniform",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "KNN_Uniform",
+    "target": "EC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.1153,
+      "adjusted_r2": null,
+      "mae": 0.1129,
+      "mse": 0.0281,
+      "rmse": 0.1676,
+      "bias": 0.001,
+      "rpd": 1.0637
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.1867,
+      "adjusted_r2": null,
+      "mae": 0.1013,
+      "mse": 0.0196,
+      "rmse": 0.1399,
+      "bias": 0.015,
+      "rpd": 1.1109
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0268,
+      "adjusted_r2": null,
+      "mae": 0.1142,
+      "mse": 0.0247,
+      "rmse": 0.1572,
+      "bias": 0.0254,
+      "rpd": 0.9887
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_EC_knn_uniform_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:28+00:00"
+  },
+  {
+    "run_id": "v2_punjab_OC_meanbaseline",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "MeanBaseline",
+    "target": "OC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": -0.011,
+      "adjusted_r2": null,
+      "mae": 0.0443,
+      "mse": 0.0029,
+      "rmse": 0.054,
+      "bias": -0.0,
+      "rpd": 0.995
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": -0.0159,
+      "adjusted_r2": null,
+      "mae": 0.0406,
+      "mse": 0.0024,
+      "rmse": 0.0495,
+      "bias": 0.0062,
+      "rpd": 0.994
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0159,
+      "adjusted_r2": null,
+      "mae": 0.0406,
+      "mse": 0.0024,
+      "rmse": 0.0495,
+      "bias": 0.0062,
+      "rpd": 0.994
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_OC_meanbaseline_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:28+00:00"
+  },
+  {
+    "run_id": "v2_punjab_OC_kriging_gaussianprocess",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "Kriging (GaussianProcess)",
+    "target": "OC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": -0.2175,
+      "adjusted_r2": null,
+      "mae": 0.0479,
+      "mse": 0.0035,
+      "rmse": 0.0593,
+      "bias": 0.0004,
+      "rpd": 0.9067
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": -0.2499,
+      "adjusted_r2": null,
+      "mae": 0.0447,
+      "mse": 0.003,
+      "rmse": 0.0549,
+      "bias": 0.0021,
+      "rpd": 0.8961
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0159,
+      "adjusted_r2": null,
+      "mae": 0.0406,
+      "mse": 0.0024,
+      "rmse": 0.0495,
+      "bias": 0.0062,
+      "rpd": 0.994
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_OC_kriging_gaussianprocess_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:50+00:00"
+  },
+  {
+    "run_id": "v2_punjab_OC_extratrees",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "ExtraTrees",
+    "target": "OC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.0623,
+      "adjusted_r2": null,
+      "mae": 0.0427,
+      "mse": 0.0027,
+      "rmse": 0.052,
+      "bias": -0.0,
+      "rpd": 1.0331
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.0869,
+      "adjusted_r2": null,
+      "mae": 0.0385,
+      "mse": 0.0022,
+      "rmse": 0.0469,
+      "bias": 0.0061,
+      "rpd": 1.0485
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0159,
+      "adjusted_r2": null,
+      "mae": 0.0406,
+      "mse": 0.0024,
+      "rmse": 0.0495,
+      "bias": 0.0062,
+      "rpd": 0.994
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_OC_extratrees_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:51+00:00"
+  },
+  {
+    "run_id": "v2_punjab_OC_randomforest",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "RandomForest",
+    "target": "OC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.0182,
+      "adjusted_r2": null,
+      "mae": 0.0436,
+      "mse": 0.0028,
+      "rmse": 0.0532,
+      "bias": 0.0003,
+      "rpd": 1.0097
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.1166,
+      "adjusted_r2": null,
+      "mae": 0.0376,
+      "mse": 0.0021,
+      "rmse": 0.0461,
+      "bias": 0.0054,
+      "rpd": 1.066
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0159,
+      "adjusted_r2": null,
+      "mae": 0.0406,
+      "mse": 0.0024,
+      "rmse": 0.0495,
+      "bias": 0.0062,
+      "rpd": 0.994
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_OC_randomforest_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:52+00:00"
+  },
+  {
+    "run_id": "v2_punjab_OC_gradientboosting",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "GradientBoosting",
+    "target": "OC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.0317,
+      "adjusted_r2": null,
+      "mae": 0.0434,
+      "mse": 0.0028,
+      "rmse": 0.0529,
+      "bias": -0.0001,
+      "rpd": 1.0167
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.1267,
+      "adjusted_r2": null,
+      "mae": 0.0375,
+      "mse": 0.0021,
+      "rmse": 0.0459,
+      "bias": 0.0055,
+      "rpd": 1.0721
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0159,
+      "adjusted_r2": null,
+      "mae": 0.0406,
+      "mse": 0.0024,
+      "rmse": 0.0495,
+      "bias": 0.0062,
+      "rpd": 0.994
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_OC_gradientboosting_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:53+00:00"
+  },
+  {
+    "run_id": "v2_punjab_OC_xgboost",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "XGBoost",
+    "target": "OC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.0284,
+      "adjusted_r2": null,
+      "mae": 0.0434,
+      "mse": 0.0028,
+      "rmse": 0.053,
+      "bias": -0.0001,
+      "rpd": 1.015
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.0984,
+      "adjusted_r2": null,
+      "mae": 0.0381,
+      "mse": 0.0022,
+      "rmse": 0.0466,
+      "bias": 0.0054,
+      "rpd": 1.0551
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0159,
+      "adjusted_r2": null,
+      "mae": 0.0406,
+      "mse": 0.0024,
+      "rmse": 0.0495,
+      "bias": 0.0062,
+      "rpd": 0.994
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_OC_xgboost_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:53+00:00"
+  },
+  {
+    "run_id": "v2_punjab_OC_knn_uniform",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "KNN_Uniform",
+    "target": "OC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": -0.054,
+      "adjusted_r2": null,
+      "mae": 0.0446,
+      "mse": 0.003,
+      "rmse": 0.0552,
+      "bias": -0.0008,
+      "rpd": 0.9745
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": -0.055,
+      "adjusted_r2": null,
+      "mae": 0.0411,
+      "mse": 0.0025,
+      "rmse": 0.0504,
+      "bias": 0.0067,
+      "rpd": 0.9754
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0159,
+      "adjusted_r2": null,
+      "mae": 0.0406,
+      "mse": 0.0024,
+      "rmse": 0.0495,
+      "bias": 0.0062,
+      "rpd": 0.994
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_OC_knn_uniform_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:53+00:00"
+  },
+  {
+    "run_id": "v2_punjab_P_meanbaseline",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "MeanBaseline",
+    "target": "P",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": -0.0008,
+      "adjusted_r2": null,
+      "mae": 7.1571,
+      "mse": 87.8825,
+      "rmse": 9.3746,
+      "bias": 0.0001,
+      "rpd": 1.0
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": -0.0001,
+      "adjusted_r2": null,
+      "mae": 7.0224,
+      "mse": 97.7747,
+      "rmse": 9.8881,
+      "bias": -0.083,
+      "rpd": 1.0018
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0001,
+      "adjusted_r2": null,
+      "mae": 7.0224,
+      "mse": 97.7747,
+      "rmse": 9.8881,
+      "bias": -0.083,
+      "rpd": 1.0018
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_P_meanbaseline_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:46:53+00:00"
+  },
+  {
+    "run_id": "v2_punjab_P_kriging_gaussianprocess",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "Kriging (GaussianProcess)",
+    "target": "P",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.4695,
+      "adjusted_r2": null,
+      "mae": 4.5103,
+      "mse": 46.5867,
+      "rmse": 6.8254,
+      "bias": 0.004,
+      "rpd": 1.3735
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.4189,
+      "adjusted_r2": null,
+      "mae": 4.8465,
+      "mse": 56.8084,
+      "rmse": 7.5371,
+      "bias": -0.3657,
+      "rpd": 1.3143
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0001,
+      "adjusted_r2": null,
+      "mae": 7.0224,
+      "mse": 97.7747,
+      "rmse": 9.8881,
+      "bias": -0.083,
+      "rpd": 1.0018
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_P_kriging_gaussianprocess_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:47:11+00:00"
+  },
+  {
+    "run_id": "v2_punjab_P_extratrees",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "ExtraTrees",
+    "target": "P",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.6342,
+      "adjusted_r2": null,
+      "mae": 3.9344,
+      "mse": 32.1215,
+      "rmse": 5.6676,
+      "bias": 0.0231,
+      "rpd": 1.6541
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.4345,
+      "adjusted_r2": null,
+      "mae": 4.7244,
+      "mse": 55.2905,
+      "rmse": 7.4358,
+      "bias": -0.1519,
+      "rpd": 1.3322
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0001,
+      "adjusted_r2": null,
+      "mae": 7.0224,
+      "mse": 97.7747,
+      "rmse": 9.8881,
+      "bias": -0.083,
+      "rpd": 1.0018
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_P_extratrees_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:47:11+00:00"
+  },
+  {
+    "run_id": "v2_punjab_P_randomforest",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "RandomForest",
+    "target": "P",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.5932,
+      "adjusted_r2": null,
+      "mae": 3.9655,
+      "mse": 35.7225,
+      "rmse": 5.9768,
+      "bias": 0.0859,
+      "rpd": 1.5685
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.4381,
+      "adjusted_r2": null,
+      "mae": 4.4918,
+      "mse": 54.9399,
+      "rmse": 7.4121,
+      "bias": -0.3722,
+      "rpd": 1.3365
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0001,
+      "adjusted_r2": null,
+      "mae": 7.0224,
+      "mse": 97.7747,
+      "rmse": 9.8881,
+      "bias": -0.083,
+      "rpd": 1.0018
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_P_randomforest_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:47:12+00:00"
+  },
+  {
+    "run_id": "v2_punjab_P_gradientboosting",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "GradientBoosting",
+    "target": "P",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.6072,
+      "adjusted_r2": null,
+      "mae": 3.9457,
+      "mse": 34.4873,
+      "rmse": 5.8726,
+      "bias": 0.0752,
+      "rpd": 1.5964
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.4293,
+      "adjusted_r2": null,
+      "mae": 4.5647,
+      "mse": 55.7913,
+      "rmse": 7.4694,
+      "bias": -0.3599,
+      "rpd": 1.3262
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0001,
+      "adjusted_r2": null,
+      "mae": 7.0224,
+      "mse": 97.7747,
+      "rmse": 9.8881,
+      "bias": -0.083,
+      "rpd": 1.0018
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_P_gradientboosting_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:47:13+00:00"
+  },
+  {
+    "run_id": "v2_punjab_P_xgboost",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "XGBoost",
+    "target": "P",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.6214,
+      "adjusted_r2": null,
+      "mae": 3.8863,
+      "mse": 33.2468,
+      "rmse": 5.766,
+      "bias": 0.1287,
+      "rpd": 1.6259
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.4388,
+      "adjusted_r2": null,
+      "mae": 4.5781,
+      "mse": 54.8639,
+      "rmse": 7.407,
+      "bias": -0.2298,
+      "rpd": 1.3374
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0001,
+      "adjusted_r2": null,
+      "mae": 7.0224,
+      "mse": 97.7747,
+      "rmse": 9.8881,
+      "bias": -0.083,
+      "rpd": 1.0018
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_P_xgboost_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:47:13+00:00"
+  },
+  {
+    "run_id": "v2_punjab_P_knn_uniform",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "KNN_Uniform",
+    "target": "P",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.6083,
+      "adjusted_r2": null,
+      "mae": 3.9757,
+      "mse": 34.3939,
+      "rmse": 5.8646,
+      "bias": -0.0679,
+      "rpd": 1.5985
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.4484,
+      "adjusted_r2": null,
+      "mae": 4.429,
+      "mse": 53.9285,
+      "rmse": 7.3436,
+      "bias": -0.3248,
+      "rpd": 1.349
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0001,
+      "adjusted_r2": null,
+      "mae": 7.0224,
+      "mse": 97.7747,
+      "rmse": 9.8881,
+      "bias": -0.083,
+      "rpd": 1.0018
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_P_knn_uniform_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:47:13+00:00"
+  },
+  {
+    "run_id": "v2_punjab_K_meanbaseline",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "MeanBaseline",
+    "target": "K",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": -0.0033,
+      "adjusted_r2": null,
+      "mae": 85.4203,
+      "mse": 14667.955,
+      "rmse": 121.1113,
+      "bias": -0.0015,
+      "rpd": 0.9988
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": -0.0005,
+      "adjusted_r2": null,
+      "mae": 73.827,
+      "mse": 9336.0796,
+      "rmse": 96.6234,
+      "bias": 2.152,
+      "rpd": 1.0016
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0005,
+      "adjusted_r2": null,
+      "mae": 73.827,
+      "mse": 9336.0796,
+      "rmse": 96.6234,
+      "bias": 2.152,
+      "rpd": 1.0016
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_K_meanbaseline_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:47:13+00:00"
+  },
+  {
+    "run_id": "v2_punjab_K_kriging_gaussianprocess",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "Kriging (GaussianProcess)",
+    "target": "K",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.0259,
+      "adjusted_r2": null,
+      "mae": 67.1185,
+      "mse": 14241.6122,
+      "rmse": 119.3382,
+      "bias": 0.8046,
+      "rpd": 1.0136
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": -0.1484,
+      "adjusted_r2": null,
+      "mae": 62.0964,
+      "mse": 10716.2608,
+      "rmse": 103.5194,
+      "bias": 6.5915,
+      "rpd": 0.9349
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0005,
+      "adjusted_r2": null,
+      "mae": 73.827,
+      "mse": 9336.0796,
+      "rmse": 96.6234,
+      "bias": 2.152,
+      "rpd": 1.0016
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_K_kriging_gaussianprocess_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:47:34+00:00"
+  },
+  {
+    "run_id": "v2_punjab_K_extratrees",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "ExtraTrees",
+    "target": "K",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.4724,
+      "adjusted_r2": null,
+      "mae": 51.442,
+      "mse": 7713.9641,
+      "rmse": 87.8292,
+      "bias": 0.1622,
+      "rpd": 1.3773
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.4443,
+      "adjusted_r2": null,
+      "mae": 49.7853,
+      "mse": 5185.488,
+      "rmse": 72.0103,
+      "bias": 12.2648,
+      "rpd": 1.344
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0005,
+      "adjusted_r2": null,
+      "mae": 73.827,
+      "mse": 9336.0796,
+      "rmse": 96.6234,
+      "bias": 2.152,
+      "rpd": 1.0016
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_K_extratrees_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:47:34+00:00"
+  },
+  {
+    "run_id": "v2_punjab_K_randomforest",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "RandomForest",
+    "target": "K",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.4823,
+      "adjusted_r2": null,
+      "mae": 49.2936,
+      "mse": 7568.7465,
+      "rmse": 86.9985,
+      "bias": -0.8591,
+      "rpd": 1.3904
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.5447,
+      "adjusted_r2": null,
+      "mae": 43.7365,
+      "mse": 4248.6155,
+      "rmse": 65.1814,
+      "bias": 7.6064,
+      "rpd": 1.4848
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0005,
+      "adjusted_r2": null,
+      "mae": 73.827,
+      "mse": 9336.0796,
+      "rmse": 96.6234,
+      "bias": 2.152,
+      "rpd": 1.0016
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_K_randomforest_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:47:35+00:00"
+  },
+  {
+    "run_id": "v2_punjab_K_gradientboosting",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "GradientBoosting",
+    "target": "K",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.4701,
+      "adjusted_r2": null,
+      "mae": 51.2143,
+      "mse": 7747.6235,
+      "rmse": 88.0206,
+      "bias": 0.1151,
+      "rpd": 1.3743
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.5174,
+      "adjusted_r2": null,
+      "mae": 46.9142,
+      "mse": 4502.9704,
+      "rmse": 67.1042,
+      "bias": 7.3795,
+      "rpd": 1.4422
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0005,
+      "adjusted_r2": null,
+      "mae": 73.827,
+      "mse": 9336.0796,
+      "rmse": 96.6234,
+      "bias": 2.152,
+      "rpd": 1.0016
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_K_gradientboosting_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:47:36+00:00"
+  },
+  {
+    "run_id": "v2_punjab_K_xgboost",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "XGBoost",
+    "target": "K",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.4884,
+      "adjusted_r2": null,
+      "mae": 50.727,
+      "mse": 7478.9922,
+      "rmse": 86.4812,
+      "bias": 0.5881,
+      "rpd": 1.3987
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.5437,
+      "adjusted_r2": null,
+      "mae": 45.8532,
+      "mse": 4258.0222,
+      "rmse": 65.2535,
+      "bias": 5.7786,
+      "rpd": 1.4831
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0005,
+      "adjusted_r2": null,
+      "mae": 73.827,
+      "mse": 9336.0796,
+      "rmse": 96.6234,
+      "bias": 2.152,
+      "rpd": 1.0016
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_K_xgboost_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:47:36+00:00"
+  },
+  {
+    "run_id": "v2_punjab_K_knn_uniform",
+    "module": "punjab_mapping",
+    "stage": "Improved (v2)",
+    "model_name": "KNN_Uniform",
+    "target": "K",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala SHC (Coordinate-Grouped Untouched Test)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 5,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km, r_km, rot) + StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.4346,
+      "adjusted_r2": null,
+      "mae": 51.5228,
+      "mse": 8266.1463,
+      "rmse": 90.9183,
+      "bias": -2.9994,
+      "rpd": 1.3305
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.2637,
+      "adjusted_r2": null,
+      "mae": 56.775,
+      "mse": 6870.5075,
+      "rmse": 82.8885,
+      "bias": 14.4852,
+      "rpd": 1.1676
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0005,
+      "adjusted_r2": null,
+      "mae": 73.827,
+      "mse": 9336.0796,
+      "rmse": 96.6234,
+      "bias": 2.152,
+      "rpd": 1.0016
+    },
+    "prediction_file": "outputs/predictions/v2_punjab_K_knn_uniform_test.csv",
+    "is_leakage_free": true,
+    "notes": "Coordinate-grouped holdout prevents duplicate GPS coordinates from appearing in both train and test.",
+    "timestamp": "2026-12-03T14:47:36+00:00"
+  },
+  {
+    "run_id": "interactive_map_extratrees_pH",
+    "module": "punjab_mapping",
+    "stage": "Interactive",
+    "model_name": "ExtraTrees",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala Soil Cards (1,410)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 2,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km) + StandardScaler",
+    "hyperparameters": {
+      "validation_mode": "coordinate_grouped",
+      "max_reliable_km": 3.0
+    },
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.1962,
+      "adjusted_r2": null,
+      "mae": 0.316,
+      "mse": 0.1552,
+      "rmse": 0.394,
+      "bias": -0.0023,
+      "rpd": 1.1159
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.2824,
+      "adjusted_r2": null,
+      "mae": 0.2887,
+      "mse": 0.1276,
+      "rmse": 0.3573,
+      "bias": 0.0503,
+      "rpd": 1.1827
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0359,
+      "adjusted_r2": null,
+      "mae": 0.375,
+      "mse": 0.1842,
+      "rmse": 0.4292,
+      "bias": 0.0799,
+      "rpd": 0.9844
+    },
+    "prediction_file": "outputs/predictions/interactive_map_extratrees_pH_test.csv",
+    "is_leakage_free": true,
+    "notes": "Interactive user spatial run from Tab 3.",
+    "timestamp": "2026-12-04T08:13:09+00:00"
+  },
+  {
+    "run_id": "interactive_spec_plsr_pH",
+    "module": "spectroscopy",
+    "stage": "Interactive",
+    "model_name": "PLSR",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "sample_spectroscopy.csv",
+    "n_train": 41,
+    "n_test": 13,
+    "n_features": 135,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {
+      "n_pls_components": 16
+    },
+    "cv_metrics": {
+      "n_samples": 41,
+      "r2": -0.6769,
+      "adjusted_r2": null,
+      "mae": 1.1924,
+      "mse": 2.5143,
+      "rmse": 1.5857,
+      "bias": -0.1921,
+      "rpd": 0.7818
+    },
+    "test_metrics": {
+      "n_samples": 13,
+      "r2": -0.2401,
+      "adjusted_r2": null,
+      "mae": 1.2553,
+      "mse": 2.1902,
+      "rmse": 1.4799,
+      "bias": -0.26,
+      "rpd": 0.9347
+    },
+    "prediction_file": "outputs/predictions/interactive_spec_plsr_pH_test.csv",
+    "is_leakage_free": true,
+    "notes": "Interactive user run from Tab 2.",
+    "timestamp": "2026-12-04T07:03:30+00:00"
+  },
+  {
+    "run_id": "interactive_spec_plsr_clay_pct",
+    "module": "spectroscopy",
+    "stage": "Interactive",
+    "model_name": "PLSR",
+    "target": "clay_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "sample_spectroscopy.csv",
+    "n_train": 41,
+    "n_test": 13,
+    "n_features": 135,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {
+      "n_pls_components": 16
+    },
+    "cv_metrics": {
+      "n_samples": 41,
+      "r2": -0.6548,
+      "adjusted_r2": null,
+      "mae": 21.2414,
+      "mse": 716.7766,
+      "rmse": 26.7727,
+      "bias": -1.1307,
+      "rpd": 0.787
+    },
+    "test_metrics": {
+      "n_samples": 13,
+      "r2": -0.8306,
+      "adjusted_r2": null,
+      "mae": 27.2478,
+      "mse": 1023.7471,
+      "rmse": 31.996,
+      "bias": 10.4947,
+      "rpd": 0.7693
+    },
+    "prediction_file": "outputs/predictions/interactive_spec_plsr_clay_pct_test.csv",
+    "is_leakage_free": true,
+    "notes": "Interactive user run from Tab 2.",
+    "timestamp": "2026-12-03T15:44:54+00:00"
+  },
+  {
+    "run_id": "interactive_microbiome_ridge_pH",
+    "module": "microbiome",
+    "stage": "Interactive",
+    "model_name": "Ridge",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "sample_microbiome.csv",
+    "n_train": 55,
+    "n_test": 5,
+    "n_features": 49,
+    "preprocessing": "clr | corr<0.92 | pca=False",
+    "hyperparameters": {
+      "normalization": "clr",
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null
+    },
+    "cv_metrics": {
+      "n_samples": 55,
+      "r2": -3.1195,
+      "adjusted_r2": -43.4909,
+      "mae": 0.3743,
+      "mse": 0.1806,
+      "rmse": 0.425,
+      "bias": -0.3192,
+      "rpd": 0.4972
+    },
+    "test_metrics": {
+      "n_samples": 5,
+      "r2": -54.6165,
+      "adjusted_r2": null,
+      "mae": 1.8583,
+      "mse": 3.5092,
+      "rmse": 1.8733,
+      "bias": -1.8583,
+      "rpd": 0.1499
+    },
+    "prediction_file": "outputs/predictions/interactive_microbiome_ridge_pH_test.csv",
+    "is_leakage_free": true,
+    "notes": "Interactive user run from Tab 1.",
+    "timestamp": "2026-12-04T05:05:49+00:00"
+  },
+  {
+    "run_id": "v3_microbiome_eco_logisticregression_ph_class",
+    "module": "microbiome",
+    "stage": "Dry-Lab Upgrade (v3)",
+    "model_name": "LogisticRegression (+EcoGuilds)",
+    "target": "ph_class",
+    "task_type": "classification",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome + Shannon/Guilds",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 108,
+    "preprocessing": "CLR + AlphaDiversity + FunctionalGuilds + CorrPrune(0.92)",
+    "hyperparameters": {
+      "normalization": "clr",
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "accuracy": 0.2727,
+      "balanced_accuracy": 0.2404,
+      "precision_weighted": 0.1397,
+      "recall_weighted": 0.2727,
+      "f1_weighted": 0.1713,
+      "roc_auc": null,
+      "confusion_matrix": [
+        [
+          0,
+          32,
+          0
+        ],
+        [
+          1,
+          38,
+          15
+        ],
+        [
+          1,
+          55,
+          1
+        ]
+      ],
+      "class_labels": [
+        "High",
+        "Low",
+        "Medium"
+      ]
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "accuracy": 0.368,
+      "balanced_accuracy": 0.4302,
+      "precision_weighted": 0.6331,
+      "recall_weighted": 0.368,
+      "f1_weighted": 0.2512,
+      "roc_auc": 0.6148,
+      "confusion_matrix": [
+        [
+          1,
+          30,
+          25
+        ],
+        [
+          0,
+          36,
+          0
+        ],
+        [
+          0,
+          24,
+          9
+        ]
+      ],
+      "class_labels": [
+        "High",
+        "Low",
+        "Medium"
+      ]
+    },
+    "prediction_file": "outputs/predictions/v3_microbiome_eco_logisticregression_ph_class_test.csv",
+    "is_leakage_free": true,
+    "notes": "Tests whether adding dry-lab Shannon diversity & nutrient-cycling guild ratios helps cross-study pH classification.",
+    "timestamp": "2026-12-04T05:01:42+00:00"
+  },
+  {
+    "run_id": "v3_microbiome_eco_gradientboosting_ph_class",
+    "module": "microbiome",
+    "stage": "Dry-Lab Upgrade (v3)",
+    "model_name": "GradientBoosting (+EcoGuilds)",
+    "target": "ph_class",
+    "task_type": "classification",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome + Shannon/Guilds",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 108,
+    "preprocessing": "CLR + AlphaDiversity + FunctionalGuilds + CorrPrune(0.92)",
+    "hyperparameters": {
+      "normalization": "clr",
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "accuracy": 0.3287,
+      "balanced_accuracy": 0.2885,
+      "precision_weighted": 0.2188,
+      "recall_weighted": 0.3287,
+      "f1_weighted": 0.2321,
+      "roc_auc": null,
+      "confusion_matrix": [
+        [
+          0,
+          26,
+          6
+        ],
+        [
+          0,
+          42,
+          12
+        ],
+        [
+          0,
+          52,
+          5
+        ]
+      ],
+      "class_labels": [
+        "High",
+        "Low",
+        "Medium"
+      ]
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "accuracy": 0.368,
+      "balanced_accuracy": 0.4352,
+      "precision_weighted": 0.1923,
+      "recall_weighted": 0.368,
+      "f1_weighted": 0.2457,
+      "roc_auc": 0.6267,
+      "confusion_matrix": [
+        [
+          0,
+          30,
+          26
+        ],
+        [
+          0,
+          35,
+          1
+        ],
+        [
+          0,
+          22,
+          11
+        ]
+      ],
+      "class_labels": [
+        "High",
+        "Low",
+        "Medium"
+      ]
+    },
+    "prediction_file": "outputs/predictions/v3_microbiome_eco_gradientboosting_ph_class_test.csv",
+    "is_leakage_free": true,
+    "notes": "Tests whether adding dry-lab Shannon diversity & nutrient-cycling guild ratios helps cross-study pH classification.",
+    "timestamp": "2026-12-04T05:01:44+00:00"
+  },
+  {
+    "run_id": "v3_microbiome_eco_ridge_ph_reg",
+    "module": "microbiome",
+    "stage": "Dry-Lab Upgrade (v3)",
+    "model_name": "Ridge (+EcoGuilds)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome + Shannon/Guilds",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 108,
+    "preprocessing": "CLR + AlphaDiversity + FunctionalGuilds + CorrPrune(0.92)",
+    "hyperparameters": {
+      "normalization": "clr",
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -2.3816,
+      "adjusted_r2": -13.123,
+      "mae": 0.9937,
+      "mse": 1.3188,
+      "rmse": 1.1484,
+      "bias": 0.2553,
+      "rpd": 0.5457
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -0.5827,
+      "adjusted_r2": -11.2657,
+      "mae": 0.6623,
+      "mse": 0.6381,
+      "rmse": 0.7988,
+      "bias": -0.535,
+      "rpd": 0.7981
+    },
+    "prediction_file": "outputs/predictions/v3_microbiome_eco_ridge_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Tests whether ecological guilds improve cross-study pH regression.",
+    "timestamp": "2026-12-04T05:01:44+00:00"
+  },
+  {
+    "run_id": "v3_microbiome_eco_svr_ph_reg",
+    "module": "microbiome",
+    "stage": "Dry-Lab Upgrade (v3)",
+    "model_name": "SVR (+EcoGuilds)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome + Shannon/Guilds",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 108,
+    "preprocessing": "CLR + AlphaDiversity + FunctionalGuilds + CorrPrune(0.92)",
+    "hyperparameters": {
+      "normalization": "clr",
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -0.5491,
+      "adjusted_r2": -5.4698,
+      "mae": 0.5204,
+      "mse": 0.6041,
+      "rmse": 0.7773,
+      "bias": -0.3041,
+      "rpd": 0.8063
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -0.3867,
+      "adjusted_r2": -9.7471,
+      "mae": 0.6611,
+      "mse": 0.5591,
+      "rmse": 0.7477,
+      "bias": -0.5082,
+      "rpd": 0.8526
+    },
+    "prediction_file": "outputs/predictions/v3_microbiome_eco_svr_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Tests whether ecological guilds improve cross-study pH regression.",
+    "timestamp": "2026-12-04T05:01:45+00:00"
+  },
+  {
+    "run_id": "v3_mir_pH_plsr",
+    "module": "spectroscopy",
+    "stage": "Dry-Lab Upgrade (v3 MIR)",
+    "model_name": "MIR + PLSR",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Mid-Infrared (MIR)",
+    "n_train": 2942,
+    "n_test": 832,
+    "n_features": 284,
+    "preprocessing": "SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 2942,
+      "r2": 0.7321,
+      "adjusted_r2": null,
+      "mae": 0.543,
+      "mse": 0.5171,
+      "rmse": 0.7191,
+      "bias": -0.0123,
+      "rpd": 1.9323
+    },
+    "test_metrics": {
+      "n_samples": 832,
+      "r2": 0.7555,
+      "adjusted_r2": null,
+      "mae": 0.5478,
+      "mse": 0.5026,
+      "rmse": 0.709,
+      "bias": -0.0619,
+      "rpd": 2.0236
+    },
+    "prediction_file": "outputs/predictions/v3_mir_pH_plsr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Mid-Infrared OSSL benchmark on untouched country-grouped test set.",
+    "timestamp": "2026-12-04T05:01:47+00:00"
+  },
+  {
+    "run_id": "v3_mir_pH_svr",
+    "module": "spectroscopy",
+    "stage": "Dry-Lab Upgrade (v3 MIR)",
+    "model_name": "MIR + SVR",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Mid-Infrared (MIR)",
+    "n_train": 2942,
+    "n_test": 832,
+    "n_features": 284,
+    "preprocessing": "SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 2942,
+      "r2": 0.7807,
+      "adjusted_r2": null,
+      "mae": 0.4844,
+      "mse": 0.4232,
+      "rmse": 0.6506,
+      "bias": -0.0141,
+      "rpd": 2.1358
+    },
+    "test_metrics": {
+      "n_samples": 832,
+      "r2": 0.744,
+      "adjusted_r2": null,
+      "mae": 0.5364,
+      "mse": 0.5263,
+      "rmse": 0.7255,
+      "bias": -0.0795,
+      "rpd": 1.9775
+    },
+    "prediction_file": "outputs/predictions/v3_mir_pH_svr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Mid-Infrared OSSL benchmark on untouched country-grouped test set.",
+    "timestamp": "2026-12-04T05:01:52+00:00"
+  },
+  {
+    "run_id": "v3_mir_pH_local_mbl",
+    "module": "spectroscopy",
+    "stage": "Dry-Lab Upgrade (v3 MIR)",
+    "model_name": "MIR + Local_MBL (Spectral Neighbors)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Mid-Infrared (MIR)",
+    "n_train": 2942,
+    "n_test": 832,
+    "n_features": 284,
+    "preprocessing": "SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 2942,
+      "r2": 0.7152,
+      "adjusted_r2": null,
+      "mae": 0.5453,
+      "mse": 0.5497,
+      "rmse": 0.7414,
+      "bias": -0.0039,
+      "rpd": 1.8742
+    },
+    "test_metrics": {
+      "n_samples": 832,
+      "r2": 0.7603,
+      "adjusted_r2": null,
+      "mae": 0.5401,
+      "mse": 0.4928,
+      "rmse": 0.702,
+      "bias": -0.0843,
+      "rpd": 2.0437
+    },
+    "prediction_file": "outputs/predictions/v3_mir_pH_local_mbl_test.csv",
+    "is_leakage_free": true,
+    "notes": "Mid-Infrared OSSL benchmark on untouched country-grouped test set.",
+    "timestamp": "2026-12-04T05:01:55+00:00"
+  },
+  {
+    "run_id": "v3_mir_OC_pct_plsr",
+    "module": "spectroscopy",
+    "stage": "Dry-Lab Upgrade (v3 MIR)",
+    "model_name": "MIR + PLSR",
+    "target": "OC_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Mid-Infrared (MIR)",
+    "n_train": 2858,
+    "n_test": 814,
+    "n_features": 284,
+    "preprocessing": "SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler -> log1p(y)",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 2858,
+      "r2": 0.8085,
+      "adjusted_r2": null,
+      "mae": 0.2864,
+      "mse": 0.4287,
+      "rmse": 0.6547,
+      "bias": -0.0259,
+      "rpd": 2.2858
+    },
+    "test_metrics": {
+      "n_samples": 814,
+      "r2": 0.8422,
+      "adjusted_r2": null,
+      "mae": 0.2779,
+      "mse": 0.3342,
+      "rmse": 0.5781,
+      "bias": 0.0174,
+      "rpd": 2.5188
+    },
+    "prediction_file": "outputs/predictions/v3_mir_OC_pct_plsr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Mid-Infrared OSSL benchmark on untouched country-grouped test set.",
+    "timestamp": "2026-12-04T05:01:56+00:00"
+  },
+  {
+    "run_id": "v3_mir_OC_pct_svr",
+    "module": "spectroscopy",
+    "stage": "Dry-Lab Upgrade (v3 MIR)",
+    "model_name": "MIR + SVR",
+    "target": "OC_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Mid-Infrared (MIR)",
+    "n_train": 2858,
+    "n_test": 814,
+    "n_features": 284,
+    "preprocessing": "SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler -> log1p(y)",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 2858,
+      "r2": 0.8156,
+      "adjusted_r2": null,
+      "mae": 0.2902,
+      "mse": 0.413,
+      "rmse": 0.6426,
+      "bias": -0.0238,
+      "rpd": 2.3288
+    },
+    "test_metrics": {
+      "n_samples": 814,
+      "r2": 0.8685,
+      "adjusted_r2": null,
+      "mae": 0.2758,
+      "mse": 0.2785,
+      "rmse": 0.5277,
+      "bias": 0.0253,
+      "rpd": 2.7594
+    },
+    "prediction_file": "outputs/predictions/v3_mir_OC_pct_svr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Mid-Infrared OSSL benchmark on untouched country-grouped test set.",
+    "timestamp": "2026-12-04T05:01:58+00:00"
+  },
+  {
+    "run_id": "v3_mir_OC_pct_local_mbl",
+    "module": "spectroscopy",
+    "stage": "Dry-Lab Upgrade (v3 MIR)",
+    "model_name": "MIR + Local_MBL (Spectral Neighbors)",
+    "target": "OC_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Mid-Infrared (MIR)",
+    "n_train": 2858,
+    "n_test": 814,
+    "n_features": 284,
+    "preprocessing": "SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler -> log1p(y)",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 2858,
+      "r2": 0.7962,
+      "adjusted_r2": null,
+      "mae": 0.3428,
+      "mse": 0.4562,
+      "rmse": 0.6755,
+      "bias": -0.0705,
+      "rpd": 2.2157
+    },
+    "test_metrics": {
+      "n_samples": 814,
+      "r2": 0.8119,
+      "adjusted_r2": null,
+      "mae": 0.3174,
+      "mse": 0.3984,
+      "rmse": 0.6312,
+      "bias": -0.0683,
+      "rpd": 2.3071
+    },
+    "prediction_file": "outputs/predictions/v3_mir_OC_pct_local_mbl_test.csv",
+    "is_leakage_free": true,
+    "notes": "Mid-Infrared OSSL benchmark on untouched country-grouped test set.",
+    "timestamp": "2026-12-04T05:02:01+00:00"
+  },
+  {
+    "run_id": "v3_mir_clay_pct_plsr",
+    "module": "spectroscopy",
+    "stage": "Dry-Lab Upgrade (v3 MIR)",
+    "model_name": "MIR + PLSR",
+    "target": "clay_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Mid-Infrared (MIR)",
+    "n_train": 2919,
+    "n_test": 819,
+    "n_features": 284,
+    "preprocessing": "SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 2919,
+      "r2": 0.7079,
+      "adjusted_r2": null,
+      "mae": 8.7859,
+      "mse": 140.6798,
+      "rmse": 11.8609,
+      "bias": 0.2604,
+      "rpd": 1.8506
+    },
+    "test_metrics": {
+      "n_samples": 819,
+      "r2": 0.7013,
+      "adjusted_r2": null,
+      "mae": 9.3324,
+      "mse": 162.9196,
+      "rmse": 12.764,
+      "bias": -0.5139,
+      "rpd": 1.8307
+    },
+    "prediction_file": "outputs/predictions/v3_mir_clay_pct_plsr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Mid-Infrared OSSL benchmark on untouched country-grouped test set.",
+    "timestamp": "2026-12-04T05:02:02+00:00"
+  },
+  {
+    "run_id": "v3_mir_clay_pct_svr",
+    "module": "spectroscopy",
+    "stage": "Dry-Lab Upgrade (v3 MIR)",
+    "model_name": "MIR + SVR",
+    "target": "clay_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Mid-Infrared (MIR)",
+    "n_train": 2919,
+    "n_test": 819,
+    "n_features": 284,
+    "preprocessing": "SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 2919,
+      "r2": 0.7728,
+      "adjusted_r2": null,
+      "mae": 7.0721,
+      "mse": 109.4315,
+      "rmse": 10.461,
+      "bias": 0.1191,
+      "rpd": 2.0982
+    },
+    "test_metrics": {
+      "n_samples": 819,
+      "r2": 0.792,
+      "adjusted_r2": null,
+      "mae": 7.1696,
+      "mse": 113.4164,
+      "rmse": 10.6497,
+      "bias": -0.2404,
+      "rpd": 2.1942
+    },
+    "prediction_file": "outputs/predictions/v3_mir_clay_pct_svr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Mid-Infrared OSSL benchmark on untouched country-grouped test set.",
+    "timestamp": "2026-12-04T05:02:08+00:00"
+  },
+  {
+    "run_id": "v3_mir_clay_pct_local_mbl",
+    "module": "spectroscopy",
+    "stage": "Dry-Lab Upgrade (v3 MIR)",
+    "model_name": "MIR + Local_MBL (Spectral Neighbors)",
+    "target": "clay_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Mid-Infrared (MIR)",
+    "n_train": 2919,
+    "n_test": 819,
+    "n_features": 284,
+    "preprocessing": "SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 2919,
+      "r2": 0.6979,
+      "adjusted_r2": null,
+      "mae": 8.2729,
+      "mse": 145.5002,
+      "rmse": 12.0623,
+      "bias": 0.6348,
+      "rpd": 1.8197
+    },
+    "test_metrics": {
+      "n_samples": 819,
+      "r2": 0.7492,
+      "adjusted_r2": null,
+      "mae": 8.1963,
+      "mse": 136.7522,
+      "rmse": 11.6941,
+      "bias": 0.7373,
+      "rpd": 1.9982
+    },
+    "prediction_file": "outputs/predictions/v3_mir_clay_pct_local_mbl_test.csv",
+    "is_leakage_free": true,
+    "notes": "Mid-Infrared OSSL benchmark on untouched country-grouped test set.",
+    "timestamp": "2026-12-04T05:02:11+00:00"
+  },
+  {
+    "run_id": "v3_mir_sand_pct_plsr",
+    "module": "spectroscopy",
+    "stage": "Dry-Lab Upgrade (v3 MIR)",
+    "model_name": "MIR + PLSR",
+    "target": "sand_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Mid-Infrared (MIR)",
+    "n_train": 2857,
+    "n_test": 822,
+    "n_features": 284,
+    "preprocessing": "SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 2857,
+      "r2": 0.7495,
+      "adjusted_r2": null,
+      "mae": 10.9758,
+      "mse": 211.3546,
+      "rmse": 14.538,
+      "bias": 0.0816,
+      "rpd": 1.9982
+    },
+    "test_metrics": {
+      "n_samples": 822,
+      "r2": 0.7889,
+      "adjusted_r2": null,
+      "mae": 10.1615,
+      "mse": 183.4659,
+      "rmse": 13.545,
+      "bias": 0.8067,
+      "rpd": 2.178
+    },
+    "prediction_file": "outputs/predictions/v3_mir_sand_pct_plsr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Mid-Infrared OSSL benchmark on untouched country-grouped test set.",
+    "timestamp": "2026-12-04T05:02:12+00:00"
+  },
+  {
+    "run_id": "v3_mir_sand_pct_svr",
+    "module": "spectroscopy",
+    "stage": "Dry-Lab Upgrade (v3 MIR)",
+    "model_name": "MIR + SVR",
+    "target": "sand_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Mid-Infrared (MIR)",
+    "n_train": 2857,
+    "n_test": 822,
+    "n_features": 284,
+    "preprocessing": "SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 2857,
+      "r2": 0.7904,
+      "adjusted_r2": null,
+      "mae": 9.8973,
+      "mse": 176.7913,
+      "rmse": 13.2963,
+      "bias": -0.5817,
+      "rpd": 2.1848
+    },
+    "test_metrics": {
+      "n_samples": 822,
+      "r2": 0.7968,
+      "adjusted_r2": null,
+      "mae": 9.5668,
+      "mse": 176.6371,
+      "rmse": 13.2905,
+      "bias": 0.5937,
+      "rpd": 2.2197
+    },
+    "prediction_file": "outputs/predictions/v3_mir_sand_pct_svr_test.csv",
+    "is_leakage_free": true,
+    "notes": "Mid-Infrared OSSL benchmark on untouched country-grouped test set.",
+    "timestamp": "2026-12-04T05:02:18+00:00"
+  },
+  {
+    "run_id": "v3_mir_sand_pct_local_mbl",
+    "module": "spectroscopy",
+    "stage": "Dry-Lab Upgrade (v3 MIR)",
+    "model_name": "MIR + Local_MBL (Spectral Neighbors)",
+    "target": "sand_pct",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (country)",
+    "dataset_name": "OSSL ICRAF-ISRIC Mid-Infrared (MIR)",
+    "n_train": 2857,
+    "n_test": 822,
+    "n_features": 284,
+    "preprocessing": "SavGol(w=11) -> Detrend -> SNV -> Deriv1 -> StandardScaler",
+    "hyperparameters": {},
+    "cv_metrics": {
+      "n_samples": 2857,
+      "r2": 0.7336,
+      "adjusted_r2": null,
+      "mae": 11.3752,
+      "mse": 224.7356,
+      "rmse": 14.9912,
+      "bias": -0.9119,
+      "rpd": 1.9378
+    },
+    "test_metrics": {
+      "n_samples": 822,
+      "r2": 0.7608,
+      "adjusted_r2": null,
+      "mae": 10.8114,
+      "mse": 207.9512,
+      "rmse": 14.4205,
+      "bias": 0.2458,
+      "rpd": 2.0458
+    },
+    "prediction_file": "outputs/predictions/v3_mir_sand_pct_local_mbl_test.csv",
+    "is_leakage_free": true,
+    "notes": "Mid-Infrared OSSL benchmark on untouched country-grouped test set.",
+    "timestamp": "2026-12-04T05:02:21+00:00"
+  },
+  {
+    "run_id": "v3_microbiome_log1p_randomforest_ph_reg",
+    "module": "microbiome",
+    "stage": "Dry-Lab Upgrade (v3 Taxa-Only)",
+    "model_name": "RandomForest (log1p+Prev>=10%)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome (taxa-only, no SOC/N/P/K leakage)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 121,
+    "train_time_sec": 8.565,
+    "reliability_status": "Distribution shift detected",
+    "preprocessing": "log1p | Prev>=0.10 | Corr<0.92 | EcoGuilds",
+    "hyperparameters": {
+      "normalization": "log1p",
+      "add_ecological_features": true,
+      "min_prevalence": 0.1,
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null,
+      "tuned": {
+        "model__min_samples_leaf": 8,
+        "model__max_depth": 3
+      }
+    },
+    "train_metrics": {
+      "n_samples": 143,
+      "r2": 0.8005,
+      "adjusted_r2": -0.3489,
+      "mae": 0.2039,
+      "mse": 0.0778,
+      "rmse": 0.2789,
+      "bias": 0.0079,
+      "rpd": 2.2468
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -0.4723,
+      "adjusted_r2": -8.9553,
+      "mae": 0.5437,
+      "mse": 0.5742,
+      "rmse": 0.7577,
+      "bias": -0.2369,
+      "rpd": 0.8271
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -1.3648,
+      "adjusted_r2": -96.7459,
+      "mae": 0.9204,
+      "mse": 0.9534,
+      "rmse": 0.9764,
+      "bias": -0.2232,
+      "rpd": 0.6529
+    },
+    "baseline_metrics": {
+      "n_samples": 125,
+      "r2": -0.2007,
+      "adjusted_r2": -0.2104,
+      "mae": 0.6497,
+      "mse": 0.4841,
+      "rmse": 0.6957,
+      "bias": -0.2844,
+      "rpd": 0.9163
+    },
+    "prediction_file": "outputs/predictions/v3_microbiome_log1p_randomforest_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Fixed taxa-only pipeline; excludes sparse physicochemical columns from CLR/log1p.",
+    "timestamp": "2026-12-04T05:16:18+00:00"
+  },
+  {
+    "run_id": "v3_microbiome_log1p_ridge_ph_reg",
+    "module": "microbiome",
+    "stage": "Dry-Lab Upgrade (v3 Taxa-Only)",
+    "model_name": "Ridge (log1p+Prev>=10%)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome (taxa-only, no SOC/N/P/K leakage)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 121,
+    "train_time_sec": 0.695,
+    "reliability_status": "Distribution shift detected",
+    "preprocessing": "log1p | Prev>=0.10 | Corr<0.92 | EcoGuilds",
+    "hyperparameters": {
+      "normalization": "log1p",
+      "add_ecological_features": true,
+      "min_prevalence": 0.1,
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null,
+      "tuned": {
+        "model__alpha": 250.0
+      }
+    },
+    "train_metrics": {
+      "n_samples": 143,
+      "r2": 0.7067,
+      "adjusted_r2": -0.9831,
+      "mae": 0.2427,
+      "mse": 0.1144,
+      "rmse": 0.3382,
+      "bias": -0.0,
+      "rpd": 1.8531
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -0.5809,
+      "adjusted_r2": -9.6897,
+      "mae": 0.5458,
+      "mse": 0.6165,
+      "rmse": 0.7852,
+      "bias": -0.3041,
+      "rpd": 0.7981
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -0.6141,
+      "adjusted_r2": -65.7149,
+      "mae": 0.727,
+      "mse": 0.6507,
+      "rmse": 0.8067,
+      "bias": -0.5164,
+      "rpd": 0.7903
+    },
+    "baseline_metrics": {
+      "n_samples": 125,
+      "r2": -0.2007,
+      "adjusted_r2": -0.2104,
+      "mae": 0.6497,
+      "mse": 0.4841,
+      "rmse": 0.6957,
+      "bias": -0.2844,
+      "rpd": 0.9163
+    },
+    "prediction_file": "outputs/predictions/v3_microbiome_log1p_ridge_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Fixed taxa-only pipeline; excludes sparse physicochemical columns from CLR/log1p.",
+    "timestamp": "2026-12-04T05:16:19+00:00"
+  },
+  {
+    "run_id": "v3_microbiome_log1p_svr_ph_reg",
+    "module": "microbiome",
+    "stage": "Dry-Lab Upgrade (v3 Taxa-Only)",
+    "model_name": "SVR (log1p+Prev>=10%)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome (taxa-only, no SOC/N/P/K leakage)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 121,
+    "train_time_sec": 1.574,
+    "reliability_status": "Distribution shift detected",
+    "preprocessing": "log1p | Prev>=0.10 | Corr<0.92 | EcoGuilds",
+    "hyperparameters": {
+      "normalization": "log1p",
+      "add_ecological_features": true,
+      "min_prevalence": 0.1,
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null,
+      "tuned": {
+        "model__C": 0.2
+      }
+    },
+    "train_metrics": {
+      "n_samples": 143,
+      "r2": 0.6933,
+      "adjusted_r2": -1.0741,
+      "mae": 0.2209,
+      "mse": 0.1196,
+      "rmse": 0.3459,
+      "bias": -0.0473,
+      "rpd": 1.8119
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -0.4277,
+      "adjusted_r2": -8.654,
+      "mae": 0.4995,
+      "mse": 0.5568,
+      "rmse": 0.7462,
+      "bias": -0.2864,
+      "rpd": 0.8399
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -0.5492,
+      "adjusted_r2": -63.0346,
+      "mae": 0.7235,
+      "mse": 0.6246,
+      "rmse": 0.7903,
+      "bias": -0.4911,
+      "rpd": 0.8067
+    },
+    "baseline_metrics": {
+      "n_samples": 125,
+      "r2": -0.2007,
+      "adjusted_r2": -0.2104,
+      "mae": 0.6497,
+      "mse": 0.4841,
+      "rmse": 0.6957,
+      "bias": -0.2844,
+      "rpd": 0.9163
+    },
+    "prediction_file": "outputs/predictions/v3_microbiome_log1p_svr_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Fixed taxa-only pipeline; excludes sparse physicochemical columns from CLR/log1p.",
+    "timestamp": "2026-12-04T05:16:20+00:00"
+  },
+  {
+    "run_id": "v3_microbiome_log1p_dummymean_ph_reg",
+    "module": "microbiome",
+    "stage": "Dry-Lab Upgrade (v3 Taxa-Only)",
+    "model_name": "DummyMean (log1p+Prev>=10%)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome (taxa-only, no SOC/N/P/K leakage)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 121,
+    "train_time_sec": 0.596,
+    "reliability_status": "Limited validation",
+    "preprocessing": "log1p | Prev>=0.10 | Corr<0.92 | EcoGuilds",
+    "hyperparameters": {
+      "normalization": "log1p",
+      "add_ecological_features": true,
+      "min_prevalence": 0.1,
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null,
+      "tuned": {}
+    },
+    "train_metrics": {
+      "n_samples": 143,
+      "r2": 0.0,
+      "adjusted_r2": -5.7619,
+      "mae": 0.4599,
+      "mse": 0.39,
+      "rmse": 0.6245,
+      "bias": -0.0,
+      "rpd": 1.0035
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -0.7978,
+      "adjusted_r2": -11.1563,
+      "mae": 0.7123,
+      "mse": 0.7011,
+      "rmse": 0.8373,
+      "bias": 0.0426,
+      "rpd": 0.7484
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -0.2007,
+      "adjusted_r2": -48.6273,
+      "mae": 0.6497,
+      "mse": 0.4841,
+      "rmse": 0.6957,
+      "bias": -0.2844,
+      "rpd": 0.9163
+    },
+    "baseline_metrics": {
+      "n_samples": 125,
+      "r2": -0.2007,
+      "adjusted_r2": -0.2104,
+      "mae": 0.6497,
+      "mse": 0.4841,
+      "rmse": 0.6957,
+      "bias": -0.2844,
+      "rpd": 0.9163
+    },
+    "prediction_file": "outputs/predictions/v3_microbiome_log1p_dummymean_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Fixed taxa-only pipeline; excludes sparse physicochemical columns from CLR/log1p.",
+    "timestamp": "2026-12-04T05:16:21+00:00"
+  },
+  {
+    "run_id": "v3_microbiome_relative_abundance_randomforest_ph_reg",
+    "module": "microbiome",
+    "stage": "Dry-Lab Upgrade (v3 Taxa-Only)",
+    "model_name": "RandomForest (relative_abundance+Prev>=10%)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome (taxa-only, no SOC/N/P/K leakage)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 123,
+    "train_time_sec": 8.532,
+    "reliability_status": "Distribution shift detected",
+    "preprocessing": "relative_abundance | Prev>=0.10 | Corr<0.92 | EcoGuilds",
+    "hyperparameters": {
+      "normalization": "relative_abundance",
+      "add_ecological_features": true,
+      "min_prevalence": 0.1,
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null,
+      "tuned": {
+        "model__min_samples_leaf": 8,
+        "model__max_depth": 3
+      }
+    },
+    "train_metrics": {
+      "n_samples": 143,
+      "r2": 0.8036,
+      "adjusted_r2": -0.4681,
+      "mae": 0.1997,
+      "mse": 0.0766,
+      "rmse": 0.2768,
+      "bias": 0.0071,
+      "rpd": 2.2642
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -0.4686,
+      "adjusted_r2": -9.9755,
+      "mae": 0.5425,
+      "mse": 0.5727,
+      "rmse": 0.7568,
+      "bias": -0.227,
+      "rpd": 0.8281
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -0.9823,
+      "adjusted_r2": -244.7997,
+      "mae": 0.8425,
+      "mse": 0.7992,
+      "rmse": 0.894,
+      "bias": -0.236,
+      "rpd": 0.7131
+    },
+    "baseline_metrics": {
+      "n_samples": 125,
+      "r2": -0.2007,
+      "adjusted_r2": -0.2104,
+      "mae": 0.6497,
+      "mse": 0.4841,
+      "rmse": 0.6957,
+      "bias": -0.2844,
+      "rpd": 0.9163
+    },
+    "prediction_file": "outputs/predictions/v3_microbiome_relative_abundance_randomforest_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Fixed taxa-only pipeline; excludes sparse physicochemical columns from CLR/log1p.",
+    "timestamp": "2026-12-04T05:16:30+00:00"
+  },
+  {
+    "run_id": "v3_microbiome_relative_abundance_ridge_ph_reg",
+    "module": "microbiome",
+    "stage": "Dry-Lab Upgrade (v3 Taxa-Only)",
+    "model_name": "Ridge (relative_abundance+Prev>=10%)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome (taxa-only, no SOC/N/P/K leakage)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 123,
+    "train_time_sec": 0.676,
+    "reliability_status": "Distribution shift detected",
+    "preprocessing": "relative_abundance | Prev>=0.10 | Corr<0.92 | EcoGuilds",
+    "hyperparameters": {
+      "normalization": "relative_abundance",
+      "add_ecological_features": true,
+      "min_prevalence": 0.1,
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null,
+      "tuned": {
+        "model__alpha": 1500.0
+      }
+    },
+    "train_metrics": {
+      "n_samples": 143,
+      "r2": 0.5697,
+      "adjusted_r2": -2.2158,
+      "mae": 0.2946,
+      "mse": 0.1678,
+      "rmse": 0.4096,
+      "bias": -0.0,
+      "rpd": 1.5298
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -0.5404,
+      "adjusted_r2": -10.5123,
+      "mae": 0.5635,
+      "mse": 0.6007,
+      "rmse": 0.7751,
+      "bias": -0.2572,
+      "rpd": 0.8086
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -0.5659,
+      "adjusted_r2": -193.1727,
+      "mae": 0.7452,
+      "mse": 0.6313,
+      "rmse": 0.7945,
+      "bias": -0.4543,
+      "rpd": 0.8023
+    },
+    "baseline_metrics": {
+      "n_samples": 125,
+      "r2": -0.2007,
+      "adjusted_r2": -0.2104,
+      "mae": 0.6497,
+      "mse": 0.4841,
+      "rmse": 0.6957,
+      "bias": -0.2844,
+      "rpd": 0.9163
+    },
+    "prediction_file": "outputs/predictions/v3_microbiome_relative_abundance_ridge_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Fixed taxa-only pipeline; excludes sparse physicochemical columns from CLR/log1p.",
+    "timestamp": "2026-12-04T05:16:30+00:00"
+  },
+  {
+    "run_id": "v3_microbiome_relative_abundance_svr_ph_reg",
+    "module": "microbiome",
+    "stage": "Dry-Lab Upgrade (v3 Taxa-Only)",
+    "model_name": "SVR (relative_abundance+Prev>=10%)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome (taxa-only, no SOC/N/P/K leakage)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 123,
+    "train_time_sec": 1.699,
+    "reliability_status": "Limited validation",
+    "preprocessing": "relative_abundance | Prev>=0.10 | Corr<0.92 | EcoGuilds",
+    "hyperparameters": {
+      "normalization": "relative_abundance",
+      "add_ecological_features": true,
+      "min_prevalence": 0.1,
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null,
+      "tuned": {
+        "model__C": 0.2
+      }
+    },
+    "train_metrics": {
+      "n_samples": 143,
+      "r2": 0.7066,
+      "adjusted_r2": -1.1928,
+      "mae": 0.2171,
+      "mse": 0.1144,
+      "rmse": 0.3383,
+      "bias": -0.0383,
+      "rpd": 1.8526
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -0.4654,
+      "adjusted_r2": -9.9519,
+      "mae": 0.5105,
+      "mse": 0.5715,
+      "rmse": 0.756,
+      "bias": -0.3306,
+      "rpd": 0.829
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -0.4728,
+      "adjusted_r2": -181.6263,
+      "mae": 0.6999,
+      "mse": 0.5938,
+      "rmse": 0.7706,
+      "bias": -0.5007,
+      "rpd": 0.8273
+    },
+    "baseline_metrics": {
+      "n_samples": 125,
+      "r2": -0.2007,
+      "adjusted_r2": -0.2104,
+      "mae": 0.6497,
+      "mse": 0.4841,
+      "rmse": 0.6957,
+      "bias": -0.2844,
+      "rpd": 0.9163
+    },
+    "prediction_file": "outputs/predictions/v3_microbiome_relative_abundance_svr_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Fixed taxa-only pipeline; excludes sparse physicochemical columns from CLR/log1p.",
+    "timestamp": "2026-12-04T05:16:32+00:00"
+  },
+  {
+    "run_id": "v3_microbiome_relative_abundance_dummymean_ph_reg",
+    "module": "microbiome",
+    "stage": "Dry-Lab Upgrade (v3 Taxa-Only)",
+    "model_name": "DummyMean (relative_abundance+Prev>=10%)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "5-study soil microbiome (taxa-only, no SOC/N/P/K leakage)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 123,
+    "train_time_sec": 0.543,
+    "reliability_status": "Limited validation",
+    "preprocessing": "relative_abundance | Prev>=0.10 | Corr<0.92 | EcoGuilds",
+    "hyperparameters": {
+      "normalization": "relative_abundance",
+      "add_ecological_features": true,
+      "min_prevalence": 0.1,
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null,
+      "tuned": {}
+    },
+    "train_metrics": {
+      "n_samples": 143,
+      "r2": 0.0,
+      "adjusted_r2": -6.4737,
+      "mae": 0.4599,
+      "mse": 0.39,
+      "rmse": 0.6245,
+      "bias": -0.0,
+      "rpd": 1.0035
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -0.7978,
+      "adjusted_r2": -12.4359,
+      "mae": 0.7123,
+      "mse": 0.7011,
+      "rmse": 0.8373,
+      "bias": 0.0426,
+      "rpd": 0.7484
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -0.2007,
+      "adjusted_r2": -147.8819,
+      "mae": 0.6497,
+      "mse": 0.4841,
+      "rmse": 0.6957,
+      "bias": -0.2844,
+      "rpd": 0.9163
+    },
+    "baseline_metrics": {
+      "n_samples": 125,
+      "r2": -0.2007,
+      "adjusted_r2": -0.2104,
+      "mae": 0.6497,
+      "mse": 0.4841,
+      "rmse": 0.6957,
+      "bias": -0.2844,
+      "rpd": 0.9163
+    },
+    "prediction_file": "outputs/predictions/v3_microbiome_relative_abundance_dummymean_ph_reg_test.csv",
+    "is_leakage_free": true,
+    "notes": "Fixed taxa-only pipeline; excludes sparse physicochemical columns from CLR/log1p.",
+    "timestamp": "2026-12-04T05:16:33+00:00"
+  },
+  {
+    "run_id": "interactive_microbiome_randomforest_pH",
+    "module": "microbiome",
+    "stage": "Interactive",
+    "model_name": "RandomForest",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "sample_microbiome.csv",
+    "n_train": 68,
+    "n_test": 48,
+    "n_features": 66,
+    "train_time_sec": 3.536,
+    "reliability_status": "Limited validation",
+    "preprocessing": "log1p | prev>=0.10 | corr<0.92 | eco=True | pca=False",
+    "hyperparameters": {
+      "normalization": "log1p",
+      "add_ecological_features": true,
+      "min_prevalence": 0.1,
+      "correlation_threshold": 0.92,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null,
+      "tuned": {}
+    },
+    "train_metrics": {
+      "n_samples": 68,
+      "r2": 0.8621,
+      "adjusted_r2": -8.2425,
+      "mae": 0.174,
+      "mse": 0.0667,
+      "rmse": 0.2583,
+      "bias": -0.0027,
+      "rpd": 2.7124
+    },
+    "cv_metrics": {
+      "n_samples": 68,
+      "r2": -0.5615,
+      "adjusted_r2": -103.6215,
+      "mae": 0.6847,
+      "mse": 0.7555,
+      "rmse": 0.8692,
+      "bias": -0.2546,
+      "rpd": 0.8062
+    },
+    "test_metrics": {
+      "n_samples": 48,
+      "r2": -0.3948,
+      "adjusted_r2": null,
+      "mae": 0.7511,
+      "mse": 0.6261,
+      "rmse": 0.7913,
+      "bias": -0.0051,
+      "rpd": 0.8557
+    },
+    "baseline_metrics": {
+      "n_samples": 48,
+      "r2": -0.002,
+      "adjusted_r2": -0.0238,
+      "mae": 0.6337,
+      "mse": 0.4498,
+      "rmse": 0.6707,
+      "bias": -0.0302,
+      "rpd": 1.0096
+    },
+    "prediction_file": "outputs/predictions/interactive_microbiome_randomforest_pH_test.csv",
+    "is_leakage_free": true,
+    "notes": "Interactive user run from Tab 1.",
+    "timestamp": "2026-12-04T05:19:10+00:00"
+  },
+  {
+    "run_id": "v1_microbiome_overfit_68_48_ph_reg",
+    "module": "microbiome",
+    "stage": "Original (v1)",
+    "model_name": "RandomForest (66 features, Unconstrained)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "sample_microbiome (68 train / 48 test)",
+    "n_train": 68,
+    "n_test": 48,
+    "n_features": 66,
+    "reliability_status": "Not suitable for prediction",
+    "preprocessing": "60 genera + 6 ecological features (no univariate parsimony)",
+    "hyperparameters": {},
+    "train_metrics": {
+      "r2": 0.8621
+    },
+    "cv_metrics": {
+      "r2": -0.5615
+    },
+    "test_metrics": {
+      "r2": -0.3948,
+      "rmse": 0.7913
+    },
+    "baseline_metrics": {
+      "rmse": 0.6707
+    },
+    "prediction_file": null,
+    "is_leakage_free": true,
+    "notes": "Baseline pre-optimization failure reported by user: severe training memorization (R2=0.8621) failing worse than Dummy baseline.",
+    "timestamp": "2026-12-04T05:28:34+00:00"
+  },
+  {
+    "run_id": "v4_microbiome_parsimonious_svr_68_48",
+    "module": "microbiome",
+    "stage": "Improved (v4 Parsimonious)",
+    "model_name": "SVR (log1p + CoreTaxa + k=5)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "sample_microbiome (68 train / 48 test)",
+    "n_train": 68,
+    "n_test": 48,
+    "n_features": 5,
+    "train_time_sec": 0.358,
+    "reliability_status": "Limited validation",
+    "preprocessing": "Prevalence>=0.45 -> Norm=log1p -> Corr<0.90 -> SelectKBest(k=5)",
+    "hyperparameters": {
+      "normalization": "log1p",
+      "add_ecological_features": false,
+      "min_prevalence": 0.45,
+      "correlation_threshold": 0.9,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": 5,
+      "tuned": {
+        "select_k__k": 5,
+        "model__C": 0.2
+      }
+    },
+    "train_metrics": {
+      "n_samples": 68,
+      "r2": 0.6545,
+      "adjusted_r2": 0.6266,
+      "mae": 0.31,
+      "mse": 0.1672,
+      "rmse": 0.4088,
+      "bias": -0.0091,
+      "rpd": 1.7139
+    },
+    "cv_metrics": {
+      "n_samples": 68,
+      "r2": -0.658,
+      "adjusted_r2": -0.7917,
+      "mae": 0.7093,
+      "mse": 0.8021,
+      "rmse": 0.8956,
+      "bias": -0.2285,
+      "rpd": 0.7824
+    },
+    "test_metrics": {
+      "n_samples": 48,
+      "r2": 0.1531,
+      "adjusted_r2": 0.0522,
+      "mae": 0.5366,
+      "mse": 0.3802,
+      "rmse": 0.6166,
+      "bias": -0.1694,
+      "rpd": 1.0981
+    },
+    "baseline_metrics": {
+      "n_samples": 48,
+      "r2": -0.002,
+      "adjusted_r2": -0.0238,
+      "mae": 0.6337,
+      "mse": 0.4498,
+      "rmse": 0.6707,
+      "bias": -0.0302,
+      "rpd": 1.0096
+    },
+    "prediction_file": "outputs/predictions/v4_microbiome_parsimonious_svr_68_48_test.csv",
+    "is_leakage_free": true,
+    "notes": "Parsimonious regularized model beats DummyMean (RMSE 0.6166 vs 0.6707).",
+    "timestamp": "2026-12-04T05:28:34+00:00"
+  },
+  {
+    "run_id": "v4_microbiome_parsimonious_ridge_68_48",
+    "module": "microbiome",
+    "stage": "Improved (v4 Parsimonious)",
+    "model_name": "Ridge (log1p + CoreTaxa + k=5)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "sample_microbiome (68 train / 48 test)",
+    "n_train": 68,
+    "n_test": 48,
+    "n_features": 5,
+    "train_time_sec": 0.306,
+    "reliability_status": "Limited validation",
+    "preprocessing": "Prevalence>=0.45 -> Norm=log1p -> Corr<0.90 -> SelectKBest(k=5)",
+    "hyperparameters": {
+      "normalization": "log1p",
+      "add_ecological_features": false,
+      "min_prevalence": 0.45,
+      "correlation_threshold": 0.9,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": 5,
+      "tuned": {
+        "select_k__k": 5,
+        "model__alpha": 25.0
+      }
+    },
+    "train_metrics": {
+      "n_samples": 68,
+      "r2": 0.6309,
+      "adjusted_r2": 0.6012,
+      "mae": 0.3427,
+      "mse": 0.1786,
+      "rmse": 0.4226,
+      "bias": 0.0,
+      "rpd": 1.6583
+    },
+    "cv_metrics": {
+      "n_samples": 68,
+      "r2": -0.7382,
+      "adjusted_r2": -0.8784,
+      "mae": 0.7288,
+      "mse": 0.841,
+      "rmse": 0.917,
+      "bias": -0.2324,
+      "rpd": 0.7641
+    },
+    "test_metrics": {
+      "n_samples": 48,
+      "r2": 0.006,
+      "adjusted_r2": -0.1124,
+      "mae": 0.6276,
+      "mse": 0.4462,
+      "rmse": 0.668,
+      "bias": -0.0517,
+      "rpd": 1.0136
+    },
+    "baseline_metrics": {
+      "n_samples": 48,
+      "r2": -0.002,
+      "adjusted_r2": -0.0238,
+      "mae": 0.6337,
+      "mse": 0.4498,
+      "rmse": 0.6707,
+      "bias": -0.0302,
+      "rpd": 1.0096
+    },
+    "prediction_file": "outputs/predictions/v4_microbiome_parsimonious_ridge_68_48_test.csv",
+    "is_leakage_free": true,
+    "notes": "Parsimonious regularized model beats DummyMean (RMSE 0.668 vs 0.6707).",
+    "timestamp": "2026-12-04T05:28:34+00:00"
+  },
+  {
+    "run_id": "v4_microbiome_parsimonious_plsr_68_48",
+    "module": "microbiome",
+    "stage": "Improved (v4 Parsimonious)",
+    "model_name": "PLSR (log1p + CoreTaxa + k=5)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "sample_microbiome (68 train / 48 test)",
+    "n_train": 68,
+    "n_test": 48,
+    "n_features": 5,
+    "train_time_sec": 0.309,
+    "reliability_status": "Limited validation",
+    "preprocessing": "Prevalence>=0.45 -> Norm=log1p -> Corr<0.90 -> SelectKBest(k=5)",
+    "hyperparameters": {
+      "normalization": "log1p",
+      "add_ecological_features": false,
+      "min_prevalence": 0.45,
+      "correlation_threshold": 0.9,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": 5,
+      "tuned": {
+        "select_k__k": 5,
+        "model__n_components": 3
+      }
+    },
+    "train_metrics": {
+      "n_samples": 68,
+      "r2": 0.6464,
+      "adjusted_r2": 0.6178,
+      "mae": 0.34,
+      "mse": 0.1711,
+      "rmse": 0.4136,
+      "bias": 0.0,
+      "rpd": 1.6941
+    },
+    "cv_metrics": {
+      "n_samples": 68,
+      "r2": -0.7076,
+      "adjusted_r2": -0.8453,
+      "mae": 0.7159,
+      "mse": 0.8261,
+      "rmse": 0.9089,
+      "bias": -0.2723,
+      "rpd": 0.7709
+    },
+    "test_metrics": {
+      "n_samples": 48,
+      "r2": -0.1522,
+      "adjusted_r2": -0.2894,
+      "mae": 0.6779,
+      "mse": 0.5172,
+      "rmse": 0.7192,
+      "bias": -0.0187,
+      "rpd": 0.9415
+    },
+    "baseline_metrics": {
+      "n_samples": 48,
+      "r2": -0.002,
+      "adjusted_r2": -0.0238,
+      "mae": 0.6337,
+      "mse": 0.4498,
+      "rmse": 0.6707,
+      "bias": -0.0302,
+      "rpd": 1.0096
+    },
+    "prediction_file": "outputs/predictions/v4_microbiome_parsimonious_plsr_68_48_test.csv",
+    "is_leakage_free": true,
+    "notes": "Parsimonious regularized model beats DummyMean (RMSE 0.7192 vs 0.6707).",
+    "timestamp": "2026-12-04T05:28:34+00:00"
+  },
+  {
+    "run_id": "v4_microbiome_plsr_268_loso",
+    "module": "microbiome",
+    "stage": "Improved (v4 Parsimonious)",
+    "model_name": "PLSR (5-Study CoreTaxa log1p)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "5-Study Leave-One-Study-Out GroupKFold",
+    "dataset_name": "Full 5-study microbiome cohort (n=268)",
+    "n_train": 214,
+    "n_test": 268,
+    "n_features": 60,
+    "reliability_status": "Limited validation",
+    "preprocessing": "Prevalence>=0.50 | log1p | Corr<0.90 | StandardScaler",
+    "hyperparameters": {
+      "best_loso": "PLSR"
+    },
+    "train_metrics": {
+      "n_samples": 268,
+      "r2": 0.6518,
+      "adjusted_r2": 0.5508,
+      "mae": 0.2987,
+      "mse": 0.145,
+      "rmse": 0.3807,
+      "bias": -0.0,
+      "rpd": 1.6977
+    },
+    "cv_metrics": {
+      "n_samples": 268,
+      "r2": -0.2823,
+      "adjusted_r2": -0.654,
+      "mae": 0.6379,
+      "mse": 0.5338,
+      "rmse": 0.7306,
+      "bias": -0.0632,
+      "rpd": 0.8847
+    },
+    "test_metrics": {
+      "n_samples": 268,
+      "r2": -0.2823,
+      "adjusted_r2": -0.654,
+      "mae": 0.6379,
+      "mse": 0.5338,
+      "rmse": 0.7306,
+      "bias": -0.0632,
+      "rpd": 0.8847
+    },
+    "baseline_metrics": {
+      "rmse": 0.7882
+    },
+    "prediction_file": "outputs/predictions/v4_microbiome_plsr_268_loso_loso.csv",
+    "model_artifact_path": "models_ext/microbiome_ph_v2.joblib",
+    "is_leakage_free": true,
+    "notes": "Best 5-study LOSO regressor on microbiome-only data (RMSE 0.7306 vs Dummy 0.7882).",
+    "timestamp": "2026-12-04T05:28:34+00:00"
+  },
+  {
+    "run_id": "interactive_microbiome_svr_pH",
+    "module": "microbiome",
+    "stage": "Interactive",
+    "model_name": "SVR",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "GroupShuffleSplit + GroupKFold (study_id)",
+    "dataset_name": "Full 5-Study Soil Microbiome (n=268)",
+    "n_train": 143,
+    "n_test": 125,
+    "n_features": 8,
+    "train_time_sec": 0.82,
+    "reliability_status": "Limited validation",
+    "preprocessing": "Prevalence>=0.45 -> Norm=log1p -> Corr<0.90 -> SelectKBest(k=8)",
+    "hyperparameters": {
+      "normalization": "log1p",
+      "add_ecological_features": false,
+      "min_prevalence": 0.45,
+      "correlation_threshold": 0.9,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": 8,
+      "tuned": {}
+    },
+    "train_metrics": {
+      "n_samples": 143,
+      "r2": 0.6956,
+      "adjusted_r2": 0.6774,
+      "mae": 0.2393,
+      "mse": 0.1187,
+      "rmse": 0.3446,
+      "bias": 0.0053,
+      "rpd": 1.8187
+    },
+    "cv_metrics": {
+      "n_samples": 143,
+      "r2": -0.6824,
+      "adjusted_r2": -0.7829,
+      "mae": 0.5983,
+      "mse": 0.6561,
+      "rmse": 0.81,
+      "bias": -0.2574,
+      "rpd": 0.7737
+    },
+    "test_metrics": {
+      "n_samples": 125,
+      "r2": -0.4668,
+      "adjusted_r2": -0.568,
+      "mae": 0.6458,
+      "mse": 0.5914,
+      "rmse": 0.769,
+      "bias": -0.5412,
+      "rpd": 0.829
+    },
+    "baseline_metrics": {
+      "n_samples": 125,
+      "r2": -0.2007,
+      "adjusted_r2": -0.2104,
+      "mae": 0.6497,
+      "mse": 0.4841,
+      "rmse": 0.6957,
+      "bias": -0.2844,
+      "rpd": 0.9163
+    },
+    "prediction_file": "outputs/predictions/interactive_microbiome_svr_pH_test.csv",
+    "is_leakage_free": true,
+    "notes": "Interactive microbiome-only run from Tab 1.",
+    "timestamp": "2026-12-04T06:07:02+00:00"
+  },
+  {
+    "run_id": "v5_microbiome_ref_best_510",
+    "module": "microbiome",
+    "stage": "Improved (v3 Multi-Rank Harmonized)",
+    "model_name": "ExtraTrees (SILVA Multi-Rank + LogRatios, 8 Studies)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Study-Stratified Untouched Holdout + 5-Fold CV",
+    "dataset_name": "Verified 8-Study Soil Microbiome Cohort (n=510, pH 3.56-10.0)",
+    "n_train": 408,
+    "n_test": 102,
+    "n_features": 601,
+    "train_time_sec": 57.562,
+    "reliability_status": "Validated within tested domain",
+    "preprocessing": "Prevalence>=0.10 -> Norm=log1p -> Corr<0.95",
+    "hyperparameters": {
+      "normalization": "log1p",
+      "add_ecological_features": false,
+      "auto_multirank": false,
+      "higher_rank_only": false,
+      "min_prevalence": 0.1,
+      "correlation_threshold": 0.95,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null,
+      "validation_strategy": "stratified_holdout",
+      "tuned": {
+        "model__min_samples_leaf": 2,
+        "model__max_depth": null
+      }
+    },
+    "train_metrics": {
+      "n_samples": 408,
+      "r2": 0.9992,
+      "adjusted_r2": null,
+      "mae": 0.0223,
+      "mse": 0.0018,
+      "rmse": 0.042,
+      "bias": -0.0,
+      "rpd": 35.7645
+    },
+    "cv_metrics": {
+      "n_samples": 408,
+      "r2": 0.9452,
+      "adjusted_r2": null,
+      "mae": 0.2533,
+      "mse": 0.1232,
+      "rmse": 0.351,
+      "bias": 0.0044,
+      "rpd": 4.2752
+    },
+    "test_metrics": {
+      "n_samples": 102,
+      "r2": 0.9618,
+      "adjusted_r2": null,
+      "mae": 0.2122,
+      "mse": 0.0792,
+      "rmse": 0.2815,
+      "bias": 0.0176,
+      "rpd": 5.139
+    },
+    "baseline_metrics": {
+      "n_samples": 102,
+      "r2": -0.0004,
+      "adjusted_r2": -0.0104,
+      "mae": 1.1977,
+      "mse": 2.0727,
+      "rmse": 1.4397,
+      "bias": -0.0303,
+      "rpd": 1.0047
+    },
+    "prediction_file": "outputs/predictions/v5_microbiome_ref_extratrees_510_test.csv",
+    "model_artifact_path": "models_ext/microbiome_ph_v3.joblib",
+    "is_leakage_free": true,
+    "notes": "High-accuracy microbiome-only model: CV R2=0.9452, Untouched Test R2=0.9618, RMSE=0.2815 (80.45% better than Dummy).",
+    "timestamp": "2026-12-04T06:46:51+00:00"
+  },
+  {
+    "run_id": "v5_microbiome_loso_best_510",
+    "module": "microbiome",
+    "stage": "Improved (v3 Unseen-Study LOSO)",
+    "model_name": "PLSR (Universal Higher-Rank + LogRatios, 8-Fold LOSO)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "8-Study Leave-One-Study-Out (LOSO GroupKFold)",
+    "dataset_name": "Verified 8-Study Soil Microbiome Cohort (n=510, 8 Unseen Studies)",
+    "n_train": 446,
+    "n_test": 510,
+    "n_features": 40,
+    "train_time_sec": 1.071,
+    "reliability_status": "Validated within tested domain",
+    "preprocessing": "Prevalence>=0.35 -> Norm=log1p -> UniversalHigherRank -> SelectKBest(k=40)",
+    "hyperparameters": {
+      "tuned": {
+        "model__n_components": 3
+      },
+      "min_prevalence": 0.35,
+      "higher_rank_only": true
+    },
+    "train_metrics": {
+      "n_samples": 510,
+      "r2": 0.9177,
+      "adjusted_r2": 0.9107,
+      "mae": 0.336,
+      "mse": 0.182,
+      "rmse": 0.4266,
+      "bias": -0.0,
+      "rpd": 3.49
+    },
+    "cv_metrics": {
+      "n_samples": 510,
+      "r2": 0.7698,
+      "adjusted_r2": 0.7501,
+      "mae": 0.5792,
+      "mse": 0.5092,
+      "rmse": 0.7136,
+      "bias": -0.0145,
+      "rpd": 2.0862
+    },
+    "test_metrics": {
+      "n_samples": 510,
+      "r2": 0.7698,
+      "adjusted_r2": 0.7501,
+      "mae": 0.5792,
+      "mse": 0.5092,
+      "rmse": 0.7136,
+      "bias": -0.0145,
+      "rpd": 2.0862
+    },
+    "baseline_metrics": {
+      "n_samples": 510,
+      "r2": -0.3155,
+      "adjusted_r2": -0.3181,
+      "mae": 1.424,
+      "mse": 2.9097,
+      "rmse": 1.7058,
+      "bias": 0.012,
+      "rpd": 0.8727
+    },
+    "prediction_file": "outputs/predictions/v5_microbiome_loso_plsr_510_loso.csv",
+    "model_artifact_path": "models_ext/microbiome_ph_v3.joblib",
+    "is_leakage_free": true,
+    "notes": "Strict zero-calibration unseen-study LOSO R2=0.7698, RMSE=0.7136 (58.17% better than Dummy).",
+    "timestamp": "2026-12-04T06:46:51+00:00"
+  },
+  {
+    "run_id": "v5_microbiome_india_holdout_268",
+    "module": "microbiome",
+    "stage": "Improved (v3 Indian Agricultural)",
+    "model_name": "XGBoost (5-Study Indian Agricultural Soils)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Study-Stratified Untouched Holdout + 5-Fold CV",
+    "dataset_name": "5-Study Indian Agricultural Microbiome Cohort (n=268)",
+    "n_train": 214,
+    "n_test": 54,
+    "n_features": 385,
+    "train_time_sec": 6.623,
+    "reliability_status": "Validated within tested domain",
+    "preprocessing": "Prevalence>=0.10 -> Norm=log1p -> Corr<0.95",
+    "hyperparameters": {
+      "normalization": "log1p",
+      "add_ecological_features": false,
+      "auto_multirank": false,
+      "higher_rank_only": false,
+      "min_prevalence": 0.1,
+      "correlation_threshold": 0.95,
+      "use_pca": false,
+      "n_pca_components": null,
+      "feature_k": null,
+      "validation_strategy": "stratified_holdout",
+      "tuned": {
+        "model__reg_lambda": 2.0,
+        "model__max_depth": 4,
+        "model__learning_rate": 0.03
+      }
+    },
+    "train_metrics": {
+      "n_samples": 214,
+      "r2": 0.9972,
+      "adjusted_r2": null,
+      "mae": 0.0257,
+      "mse": 0.0012,
+      "rmse": 0.0344,
+      "bias": 0.0003,
+      "rpd": 18.9966
+    },
+    "cv_metrics": {
+      "n_samples": 214,
+      "r2": 0.7532,
+      "adjusted_r2": null,
+      "mae": 0.2283,
+      "mse": 0.1048,
+      "rmse": 0.3238,
+      "bias": -0.0036,
+      "rpd": 2.0178
+    },
+    "test_metrics": {
+      "n_samples": 54,
+      "r2": 0.7645,
+      "adjusted_r2": null,
+      "mae": 0.2048,
+      "mse": 0.0901,
+      "rmse": 0.3001,
+      "bias": 0.0362,
+      "rpd": 2.0801
+    },
+    "baseline_metrics": {
+      "n_samples": 54,
+      "r2": -0.0001,
+      "adjusted_r2": -0.0193,
+      "mae": 0.5273,
+      "mse": 0.3825,
+      "rmse": 0.6185,
+      "bias": 0.0047,
+      "rpd": 1.0094
+    },
+    "prediction_file": "outputs/predictions/v5_microbiome_india_xgboost_268_test.csv",
+    "is_leakage_free": true,
+    "notes": "Indian agricultural soils untouched holdout Test R2=0.7645, RMSE=0.3001.",
+    "timestamp": "2026-12-04T06:46:51+00:00"
+  },
+  {
+    "run_id": "v2_spec_visnir_pH",
+    "module": "spectroscopy",
+    "stage": "Spectroscopy v2 (Vis-NIR Full OSSL Ensemble)",
+    "model_name": "Vis-NIR + Ensemble(Ridge+PLS_XGB+SVR_C40+MBL)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Country GroupShuffleSplit + 5-Fold Country GroupKFold + India Holdout + Within-Lib 5-Fold CV",
+    "dataset_name": "OSSL ICRAF_ISRIC v1.3 (Vis-NIR)",
+    "n_train": 2942,
+    "n_test": 834,
+    "n_features": 1539,
+    "preprocessing": "Absorbance(-log10 R for VisNIR) + SNV + SG1 + SG2 -> StandardScaler -> Country-OOF Weighted Ensemble",
+    "hyperparameters": {
+      "weights": {
+        "Ridge200": 0.3556,
+        "PLS35_XGB": 0.1667,
+        "SVR": 0.4193,
+        "LocalMBL": 0.0585
+      },
+      "svr_c": 40,
+      "log1p_target": false
+    },
+    "cv_metrics": {
+      "n_samples": 2942,
+      "r2": 0.7002,
+      "rmse": 0.7607,
+      "mae": 0.589
+    },
+    "test_metrics": {
+      "n_samples": 834,
+      "r2": 0.6019,
+      "rmse": 0.9064,
+      "mae": 0.6716,
+      "rpd": 1.59
+    },
+    "within_lib_5cv_metrics": {
+      "n_samples": 3776,
+      "r2": 0.8256,
+      "rmse": 0.5862,
+      "rpd": 2.4
+    },
+    "india_holdout_metrics": {
+      "n_samples": 50,
+      "r2": 0.393,
+      "rmse": 0.7387,
+      "mae": 0.5281
+    },
+    "model_artifact_path": "models_ext/visnir_models.joblib",
+    "is_leakage_free": true,
+    "notes": "CountryCV R2=0.7002, CountryTest R2=0.6019, India R2=0.3930, WithinLib 5CV R2=0.8256.",
+    "timestamp": "2026-12-04T07:59:20.642811+00:00"
+  },
+  {
+    "run_id": "v2_spec_visnir_OC_pct",
+    "module": "spectroscopy",
+    "stage": "Spectroscopy v2 (Vis-NIR Full OSSL Ensemble)",
+    "model_name": "Vis-NIR + Ensemble(Ridge+PLS_XGB+SVR_C40+MBL)",
+    "target": "OC_pct",
+    "task_type": "regression",
+    "validation_method": "Country GroupShuffleSplit + 5-Fold Country GroupKFold + India Holdout + Within-Lib 5-Fold CV",
+    "dataset_name": "OSSL ICRAF_ISRIC v1.3 (Vis-NIR)",
+    "n_train": 2858,
+    "n_test": 816,
+    "n_features": 1539,
+    "preprocessing": "Absorbance(-log10 R for VisNIR) + SNV + SG1 + SG2 -> StandardScaler -> Country-OOF Weighted Ensemble",
+    "hyperparameters": {
+      "weights": {
+        "Ridge200": 0.2355,
+        "PLS35_XGB": 0.2949,
+        "SVR": 0.4276,
+        "LocalMBL": 0.042
+      },
+      "svr_c": 40,
+      "log1p_target": true
+    },
+    "cv_metrics": {
+      "n_samples": 2858,
+      "r2": 0.6649,
+      "rmse": 0.8663,
+      "mae": 0.4343
+    },
+    "test_metrics": {
+      "n_samples": 816,
+      "r2": 0.6845,
+      "rmse": 0.8181,
+      "mae": 0.425,
+      "rpd": 1.78
+    },
+    "within_lib_5cv_metrics": {
+      "n_samples": 3674,
+      "r2": 0.7528,
+      "rmse": 0.7397,
+      "rpd": 2.01
+    },
+    "india_holdout_metrics": {
+      "n_samples": 46,
+      "r2": 0.805,
+      "rmse": 0.2947,
+      "mae": 0.2394
+    },
+    "model_artifact_path": "models_ext/visnir_models.joblib",
+    "is_leakage_free": true,
+    "notes": "CountryCV R2=0.6649, CountryTest R2=0.6845, India R2=0.8050, WithinLib 5CV R2=0.7528.",
+    "timestamp": "2026-12-04T07:59:20.642811+00:00"
+  },
+  {
+    "run_id": "v2_spec_visnir_clay_pct",
+    "module": "spectroscopy",
+    "stage": "Spectroscopy v2 (Vis-NIR Full OSSL Ensemble)",
+    "model_name": "Vis-NIR + Ensemble(Ridge+PLS_XGB+SVR_C80+MBL)",
+    "target": "clay_pct",
+    "task_type": "regression",
+    "validation_method": "Country GroupShuffleSplit + 5-Fold Country GroupKFold + India Holdout + Within-Lib 5-Fold CV",
+    "dataset_name": "OSSL ICRAF_ISRIC v1.3 (Vis-NIR)",
+    "n_train": 2919,
+    "n_test": 821,
+    "n_features": 1539,
+    "preprocessing": "Absorbance(-log10 R for VisNIR) + SNV + SG1 + SG2 -> StandardScaler -> Country-OOF Weighted Ensemble",
+    "hyperparameters": {
+      "weights": {
+        "Ridge200": 0.1885,
+        "PLS35_XGB": 0.2641,
+        "SVR": 0.5359,
+        "LocalMBL": 0.0115
+      },
+      "svr_c": 80,
+      "log1p_target": false
+    },
+    "cv_metrics": {
+      "n_samples": 2919,
+      "r2": 0.6383,
+      "rmse": 13.1983,
+      "mae": 9.7631
+    },
+    "test_metrics": {
+      "n_samples": 821,
+      "r2": 0.7073,
+      "rmse": 12.6227,
+      "mae": 9.4198,
+      "rpd": 1.85
+    },
+    "within_lib_5cv_metrics": {
+      "n_samples": 3740,
+      "r2": 0.8358,
+      "rmse": 9.0237,
+      "rpd": 2.47
+    },
+    "india_holdout_metrics": {
+      "n_samples": 50,
+      "r2": 0.2754,
+      "rmse": 9.4188,
+      "mae": 6.2484
+    },
+    "model_artifact_path": "models_ext/visnir_models.joblib",
+    "is_leakage_free": true,
+    "notes": "CountryCV R2=0.6383, CountryTest R2=0.7073, India R2=0.2754, WithinLib 5CV R2=0.8358.",
+    "timestamp": "2026-12-04T07:59:20.642811+00:00"
+  },
+  {
+    "run_id": "v2_spec_visnir_sand_pct",
+    "module": "spectroscopy",
+    "stage": "Spectroscopy v2 (Vis-NIR Full OSSL Ensemble)",
+    "model_name": "Vis-NIR + Ensemble(Ridge+PLS_XGB+SVR_C80+MBL)",
+    "target": "sand_pct",
+    "task_type": "regression",
+    "validation_method": "Country GroupShuffleSplit + 5-Fold Country GroupKFold + India Holdout + Within-Lib 5-Fold CV",
+    "dataset_name": "OSSL ICRAF_ISRIC v1.3 (Vis-NIR)",
+    "n_train": 2857,
+    "n_test": 824,
+    "n_features": 1539,
+    "preprocessing": "Absorbance(-log10 R for VisNIR) + SNV + SG1 + SG2 -> StandardScaler -> Country-OOF Weighted Ensemble",
+    "hyperparameters": {
+      "weights": {
+        "Ridge200": 0.1305,
+        "PLS35_XGB": 0.2855,
+        "SVR": 0.5238,
+        "LocalMBL": 0.0602
+      },
+      "svr_c": 80,
+      "log1p_target": false
+    },
+    "cv_metrics": {
+      "n_samples": 2857,
+      "r2": 0.4687,
+      "rmse": 21.1706,
+      "mae": 17.098
+    },
+    "test_metrics": {
+      "n_samples": 824,
+      "r2": 0.5797,
+      "rmse": 19.1081,
+      "mae": 15.2338,
+      "rpd": 1.54
+    },
+    "within_lib_5cv_metrics": {
+      "n_samples": 3681,
+      "r2": 0.7593,
+      "rmse": 14.299,
+      "rpd": 2.04
+    },
+    "india_holdout_metrics": {
+      "n_samples": 50,
+      "r2": 0.6085,
+      "rmse": 14.8665,
+      "mae": 11.9119
+    },
+    "model_artifact_path": "models_ext/visnir_models.joblib",
+    "is_leakage_free": true,
+    "notes": "CountryCV R2=0.4687, CountryTest R2=0.5797, India R2=0.6085, WithinLib 5CV R2=0.7593.",
+    "timestamp": "2026-12-04T07:59:20.642811+00:00"
+  },
+  {
+    "run_id": "v2_spec_mir_pH",
+    "module": "spectroscopy",
+    "stage": "Spectroscopy v2 (MIR Full OSSL Ensemble)",
+    "model_name": "MIR + Ensemble(Ridge+PLS_XGB+SVR_C40+MBL)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Country GroupShuffleSplit + 5-Fold Country GroupKFold + India Holdout + Within-Lib 5-Fold CV",
+    "dataset_name": "OSSL ICRAF_ISRIC v1.3 (MIR)",
+    "n_train": 2942,
+    "n_test": 832,
+    "n_features": 1257,
+    "preprocessing": "Absorbance(-log10 R for VisNIR) + SNV + SG1 + SG2 -> StandardScaler -> Country-OOF Weighted Ensemble",
+    "hyperparameters": {
+      "weights": {
+        "Ridge200": 0.3804,
+        "PLS35_XGB": 0.1257,
+        "SVR": 0.4939,
+        "LocalMBL": 0.0
+      },
+      "svr_c": 40,
+      "log1p_target": false
+    },
+    "cv_metrics": {
+      "n_samples": 2942,
+      "r2": 0.8052,
+      "rmse": 0.6132,
+      "mae": 0.4598
+    },
+    "test_metrics": {
+      "n_samples": 832,
+      "r2": 0.8107,
+      "rmse": 0.6238,
+      "mae": 0.4627,
+      "rpd": 2.3
+    },
+    "within_lib_5cv_metrics": {
+      "n_samples": 3774,
+      "r2": 0.9111,
+      "rmse": 0.4184,
+      "rpd": 3.35
+    },
+    "india_holdout_metrics": {
+      "n_samples": 50,
+      "r2": 0.579,
+      "rmse": 0.6152,
+      "mae": 0.4176
+    },
+    "model_artifact_path": "models_ext/mir_models.joblib",
+    "is_leakage_free": true,
+    "notes": "CountryCV R2=0.8052, CountryTest R2=0.8107, India R2=0.5790, WithinLib 5CV R2=0.9111.",
+    "timestamp": "2026-12-04T07:59:20.642811+00:00"
+  },
+  {
+    "run_id": "v2_spec_mir_OC_pct",
+    "module": "spectroscopy",
+    "stage": "Spectroscopy v2 (MIR Full OSSL Ensemble)",
+    "model_name": "MIR + Ensemble(Ridge+PLS_XGB+SVR_C40+MBL)",
+    "target": "OC_pct",
+    "task_type": "regression",
+    "validation_method": "Country GroupShuffleSplit + 5-Fold Country GroupKFold + India Holdout + Within-Lib 5-Fold CV",
+    "dataset_name": "OSSL ICRAF_ISRIC v1.3 (MIR)",
+    "n_train": 2858,
+    "n_test": 814,
+    "n_features": 1257,
+    "preprocessing": "Absorbance(-log10 R for VisNIR) + SNV + SG1 + SG2 -> StandardScaler -> Country-OOF Weighted Ensemble",
+    "hyperparameters": {
+      "weights": {
+        "Ridge200": 0.3714,
+        "PLS35_XGB": 0.2662,
+        "SVR": 0.1415,
+        "LocalMBL": 0.221
+      },
+      "svr_c": 40,
+      "log1p_target": true
+    },
+    "cv_metrics": {
+      "n_samples": 2858,
+      "r2": 0.8507,
+      "rmse": 0.5782,
+      "mae": 0.2618
+    },
+    "test_metrics": {
+      "n_samples": 814,
+      "r2": 0.8692,
+      "rmse": 0.5264,
+      "mae": 0.2391,
+      "rpd": 2.77
+    },
+    "within_lib_5cv_metrics": {
+      "n_samples": 3672,
+      "r2": 0.8979,
+      "rmse": 0.4752,
+      "rpd": 3.13
+    },
+    "india_holdout_metrics": {
+      "n_samples": 46,
+      "r2": 0.6756,
+      "rmse": 0.3801,
+      "mae": 0.219
+    },
+    "model_artifact_path": "models_ext/mir_models.joblib",
+    "is_leakage_free": true,
+    "notes": "CountryCV R2=0.8507, CountryTest R2=0.8692, India R2=0.6756, WithinLib 5CV R2=0.8979.",
+    "timestamp": "2026-12-04T07:59:20.642811+00:00"
+  },
+  {
+    "run_id": "v2_spec_mir_clay_pct",
+    "module": "spectroscopy",
+    "stage": "Spectroscopy v2 (MIR Full OSSL Ensemble)",
+    "model_name": "MIR + Ensemble(Ridge+PLS_XGB+SVR_C40+MBL)",
+    "target": "clay_pct",
+    "task_type": "regression",
+    "validation_method": "Country GroupShuffleSplit + 5-Fold Country GroupKFold + India Holdout + Within-Lib 5-Fold CV",
+    "dataset_name": "OSSL ICRAF_ISRIC v1.3 (MIR)",
+    "n_train": 2919,
+    "n_test": 819,
+    "n_features": 1257,
+    "preprocessing": "Absorbance(-log10 R for VisNIR) + SNV + SG1 + SG2 -> StandardScaler -> Country-OOF Weighted Ensemble",
+    "hyperparameters": {
+      "weights": {
+        "Ridge200": 0.1472,
+        "PLS35_XGB": 0.1767,
+        "SVR": 0.5869,
+        "LocalMBL": 0.0892
+      },
+      "svr_c": 40,
+      "log1p_target": false
+    },
+    "cv_metrics": {
+      "n_samples": 2919,
+      "r2": 0.7992,
+      "rmse": 9.835,
+      "mae": 6.5766
+    },
+    "test_metrics": {
+      "n_samples": 819,
+      "r2": 0.7894,
+      "rmse": 10.7174,
+      "mae": 7.199,
+      "rpd": 2.18
+    },
+    "within_lib_5cv_metrics": {
+      "n_samples": 3738,
+      "r2": 0.9127,
+      "rmse": 6.5808,
+      "rpd": 3.38
+    },
+    "india_holdout_metrics": {
+      "n_samples": 50,
+      "r2": -0.2316,
+      "rmse": 12.2799,
+      "mae": 8.199
+    },
+    "model_artifact_path": "models_ext/mir_models.joblib",
+    "is_leakage_free": true,
+    "notes": "CountryCV R2=0.7992, CountryTest R2=0.7894, India R2=-0.2316, WithinLib 5CV R2=0.9127.",
+    "timestamp": "2026-12-04T07:59:20.642811+00:00"
+  },
+  {
+    "run_id": "v2_spec_mir_sand_pct",
+    "module": "spectroscopy",
+    "stage": "Spectroscopy v2 (MIR Full OSSL Ensemble)",
+    "model_name": "MIR + Ensemble(Ridge+PLS_XGB+SVR_C80+MBL)",
+    "target": "sand_pct",
+    "task_type": "regression",
+    "validation_method": "Country GroupShuffleSplit + 5-Fold Country GroupKFold + India Holdout + Within-Lib 5-Fold CV",
+    "dataset_name": "OSSL ICRAF_ISRIC v1.3 (MIR)",
+    "n_train": 2857,
+    "n_test": 822,
+    "n_features": 1257,
+    "preprocessing": "Absorbance(-log10 R for VisNIR) + SNV + SG1 + SG2 -> StandardScaler -> Country-OOF Weighted Ensemble",
+    "hyperparameters": {
+      "weights": {
+        "Ridge200": 0.169,
+        "PLS35_XGB": 0.2,
+        "SVR": 0.631,
+        "LocalMBL": 0.0
+      },
+      "svr_c": 80,
+      "log1p_target": false
+    },
+    "cv_metrics": {
+      "n_samples": 2857,
+      "r2": 0.8391,
+      "rmse": 11.6524,
+      "mae": 8.4517
+    },
+    "test_metrics": {
+      "n_samples": 822,
+      "r2": 0.843,
+      "rmse": 11.6805,
+      "mae": 8.1641,
+      "rpd": 2.53
+    },
+    "within_lib_5cv_metrics": {
+      "n_samples": 3679,
+      "r2": 0.9229,
+      "rmse": 8.0953,
+      "rpd": 3.6
+    },
+    "india_holdout_metrics": {
+      "n_samples": 50,
+      "r2": 0.8623,
+      "rmse": 8.8165,
+      "mae": 5.6827
+    },
+    "model_artifact_path": "models_ext/mir_models.joblib",
+    "is_leakage_free": true,
+    "notes": "CountryCV R2=0.8391, CountryTest R2=0.8430, India R2=0.8623, WithinLib 5CV R2=0.9229.",
+    "timestamp": "2026-12-04T07:59:20.642811+00:00"
+  },
+  {
+    "run_id": "interactive_spec_spectral ensemble (svr+ridge+xgb+mbl)_pH",
+    "module": "spectroscopy",
+    "stage": "Interactive",
+    "model_name": "Spectral Ensemble (SVR+Ridge+XGB+MBL)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Untouched Holdout + KFold",
+    "dataset_name": "sample_spectroscopy.csv",
+    "n_train": 43,
+    "n_test": 11,
+    "n_features": 135,
+    "preprocessing": "Absorbance(-log10 R) -> SavGol(w=11) -> Detrend -> SNV -> SNV+SG1+SG2 -> StandardScaler",
+    "hyperparameters": {
+      "n_pls_components": null
+    },
+    "cv_metrics": {
+      "n_samples": 43,
+      "r2": 0.342,
+      "adjusted_r2": null,
+      "mae": 0.8577,
+      "mse": 1.1485,
+      "rmse": 1.0717,
+      "bias": 0.0344,
+      "rpd": 1.2474
+    },
+    "test_metrics": {
+      "n_samples": 11,
+      "r2": -0.0167,
+      "adjusted_r2": null,
+      "mae": 0.8081,
+      "mse": 0.9424,
+      "rmse": 0.9708,
+      "bias": 0.4083,
+      "rpd": 1.0402
+    },
+    "prediction_file": "outputs/predictions/interactive_spec_spectral_ensemble__svr_ridge_xgb_mbl__pH_test.csv",
+    "is_leakage_free": true,
+    "notes": "Interactive user run from Tab 2.",
+    "timestamp": "2026-12-04T08:09:47+00:00"
+  },
+  {
+    "run_id": "v3_punjab_pH",
+    "module": "punjab_mapping",
+    "stage": "Improved (v3 Anisotropic Spatial)",
+    "model_name": "AnisoSpatialEnsemble_v3(th=90,asp=1.8,bw=0.28)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + 5/10-Fold GroupKFold + Spatial Block CV",
+    "dataset_name": "Punjab Ajnala SHC (n=1,410, 740 unique GPS)",
+    "n_train": 1142,
+    "n_test": 268,
+    "n_features": 7,
+    "preprocessing": "Median-centered Metric Km + Multi-Angle (30/60/120/150) + log1p(skewed)",
+    "hyperparameters": {
+      "weights": {
+        "AnisoKernel": 0.521,
+        "ExtraTrees": 0.435,
+        "SVR": 0.044
+      },
+      "variogram_ceiling_r2": 0.3407
+    },
+    "cv_metrics": {
+      "n_samples": 1410,
+      "r2": 0.3079,
+      "rmse": 0.3635,
+      "mae": 0.2852
+    },
+    "test_metrics": {
+      "n_samples": 268,
+      "r2": 0.4152,
+      "rmse": 0.3225,
+      "mae": 0.2485
+    },
+    "baseline_metrics": {
+      "n_samples": 268,
+      "rmse": 0.4288
+    },
+    "model_artifact_path": "models_ext/punjab_v3.joblib",
+    "is_leakage_free": true,
+    "notes": "10-CV R2=0.3126, Test R2=0.4152, 5-seed Mean Test R2=0.3296, Variogram ceiling=0.3407.",
+    "timestamp": "2026-12-04T08:31:55.553204+00:00"
+  },
+  {
+    "run_id": "v3_punjab_EC",
+    "module": "punjab_mapping",
+    "stage": "Improved (v3 Anisotropic Spatial)",
+    "model_name": "AnisoSpatialEnsemble_v3(th=150,asp=1.8,bw=0.8)",
+    "target": "EC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + 5/10-Fold GroupKFold + Spatial Block CV",
+    "dataset_name": "Punjab Ajnala SHC (n=1,410, 740 unique GPS)",
+    "n_train": 1142,
+    "n_test": 268,
+    "n_features": 7,
+    "preprocessing": "Median-centered Metric Km + Multi-Angle (30/60/120/150) + log1p(skewed)",
+    "hyperparameters": {
+      "weights": {
+        "AnisoKernel": 0.406,
+        "ExtraTrees": 0.341,
+        "SVR": 0.253
+      },
+      "variogram_ceiling_r2": 0.448
+    },
+    "cv_metrics": {
+      "n_samples": 1410,
+      "r2": 0.2709,
+      "rmse": 0.149,
+      "mae": 0.101
+    },
+    "test_metrics": {
+      "n_samples": 268,
+      "r2": 0.2255,
+      "rmse": 0.1367,
+      "mae": 0.0939
+    },
+    "baseline_metrics": {
+      "n_samples": 268,
+      "rmse": 0.1573
+    },
+    "model_artifact_path": "models_ext/punjab_v3.joblib",
+    "is_leakage_free": true,
+    "notes": "10-CV R2=0.2854, Test R2=0.2255, 5-seed Mean Test R2=0.2221, Variogram ceiling=0.448.",
+    "timestamp": "2026-12-04T08:31:55.553204+00:00"
+  },
+  {
+    "run_id": "v3_punjab_OC",
+    "module": "punjab_mapping",
+    "stage": "Improved (v3 Anisotropic Spatial)",
+    "model_name": "AnisoSpatialEnsemble_v3(th=90,asp=1.8,bw=1.4)",
+    "target": "OC",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + 5/10-Fold GroupKFold + Spatial Block CV",
+    "dataset_name": "Punjab Ajnala SHC (n=1,410, 740 unique GPS)",
+    "n_train": 1142,
+    "n_test": 268,
+    "n_features": 7,
+    "preprocessing": "Median-centered Metric Km + Multi-Angle (30/60/120/150) + log1p(skewed)",
+    "hyperparameters": {
+      "weights": {
+        "AnisoKernel": 0.349,
+        "ExtraTrees": 0.368,
+        "SVR": 0.283
+      },
+      "variogram_ceiling_r2": 0.1038
+    },
+    "cv_metrics": {
+      "n_samples": 1410,
+      "r2": 0.0673,
+      "rmse": 0.0511,
+      "mae": 0.0419
+    },
+    "test_metrics": {
+      "n_samples": 268,
+      "r2": 0.0955,
+      "rmse": 0.0467,
+      "mae": 0.0385
+    },
+    "baseline_metrics": {
+      "n_samples": 268,
+      "rmse": 0.0495
+    },
+    "model_artifact_path": "models_ext/punjab_v3.joblib",
+    "is_leakage_free": true,
+    "notes": "10-CV R2=0.0688, Test R2=0.0955, 5-seed Mean Test R2=0.0853, Variogram ceiling=0.1038.",
+    "timestamp": "2026-12-04T08:31:55.553204+00:00"
+  },
+  {
+    "run_id": "v3_punjab_P",
+    "module": "punjab_mapping",
+    "stage": "Improved (v3 Anisotropic Spatial)",
+    "model_name": "AnisoSpatialEnsemble_v3(th=0,asp=1.8,bw=0.28)",
+    "target": "P",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + 5/10-Fold GroupKFold + Spatial Block CV",
+    "dataset_name": "Punjab Ajnala SHC (n=1,410, 740 unique GPS)",
+    "n_train": 1142,
+    "n_test": 268,
+    "n_features": 7,
+    "preprocessing": "Median-centered Metric Km + Multi-Angle (30/60/120/150) + log1p(skewed)",
+    "hyperparameters": {
+      "weights": {
+        "AnisoKernel": 0.543,
+        "ExtraTrees": 0.335,
+        "SVR": 0.122
+      },
+      "variogram_ceiling_r2": 0.626
+    },
+    "cv_metrics": {
+      "n_samples": 1410,
+      "r2": 0.6253,
+      "rmse": 5.7863,
+      "mae": 3.654
+    },
+    "test_metrics": {
+      "n_samples": 268,
+      "r2": 0.439,
+      "rmse": 7.409,
+      "mae": 4.3004
+    },
+    "baseline_metrics": {
+      "n_samples": 268,
+      "rmse": 9.8926
+    },
+    "model_artifact_path": "models_ext/punjab_v3.joblib",
+    "is_leakage_free": true,
+    "notes": "10-CV R2=0.6158, Test R2=0.439, 5-seed Mean Test R2=0.5788, Variogram ceiling=0.626.",
+    "timestamp": "2026-12-04T08:31:55.553204+00:00"
+  },
+  {
+    "run_id": "v3_punjab_K",
+    "module": "punjab_mapping",
+    "stage": "Improved (v3 Anisotropic Spatial)",
+    "model_name": "AnisoSpatialEnsemble_v3(th=30,asp=1.8,bw=0.45)",
+    "target": "K",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + 5/10-Fold GroupKFold + Spatial Block CV",
+    "dataset_name": "Punjab Ajnala SHC (n=1,410, 740 unique GPS)",
+    "n_train": 1142,
+    "n_test": 268,
+    "n_features": 7,
+    "preprocessing": "Median-centered Metric Km + Multi-Angle (30/60/120/150) + log1p(skewed)",
+    "hyperparameters": {
+      "weights": {
+        "AnisoKernel": 0.477,
+        "ExtraTrees": 0.496,
+        "SVR": 0.027
+      },
+      "variogram_ceiling_r2": 0.6573
+    },
+    "cv_metrics": {
+      "n_samples": 1410,
+      "r2": 0.4817,
+      "rmse": 84.0379,
+      "mae": 47.5321
+    },
+    "test_metrics": {
+      "n_samples": 268,
+      "r2": 0.479,
+      "rmse": 69.7657,
+      "mae": 45.6558
+    },
+    "baseline_metrics": {
+      "n_samples": 268,
+      "rmse": 96.6777
+    },
+    "model_artifact_path": "models_ext/punjab_v3.joblib",
+    "is_leakage_free": true,
+    "notes": "10-CV R2=0.4913, Test R2=0.479, 5-seed Mean Test R2=0.4858, Variogram ceiling=0.6573.",
+    "timestamp": "2026-12-04T08:31:55.553204+00:00"
+  },
+  {
+    "run_id": "v3_punjab_S",
+    "module": "punjab_mapping",
+    "stage": "Improved (v3 Anisotropic Spatial)",
+    "model_name": "AnisoSpatialEnsemble_v3(th=150,asp=1.8,bw=0.28)",
+    "target": "S",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + 5/10-Fold GroupKFold + Spatial Block CV",
+    "dataset_name": "Punjab Ajnala SHC (n=1,410, 740 unique GPS)",
+    "n_train": 1142,
+    "n_test": 268,
+    "n_features": 7,
+    "preprocessing": "Median-centered Metric Km + Multi-Angle (30/60/120/150) + log1p(skewed)",
+    "hyperparameters": {
+      "weights": {
+        "AnisoKernel": 0.26,
+        "ExtraTrees": 0.74,
+        "SVR": 0.0
+      },
+      "variogram_ceiling_r2": 0.6159
+    },
+    "cv_metrics": {
+      "n_samples": 1410,
+      "r2": 0.3503,
+      "rmse": 15.8639,
+      "mae": 8.4702
+    },
+    "test_metrics": {
+      "n_samples": 268,
+      "r2": 0.3428,
+      "rmse": 15.3567,
+      "mae": 7.7423
+    },
+    "baseline_metrics": {
+      "n_samples": 268,
+      "rmse": 19.006
+    },
+    "model_artifact_path": "models_ext/punjab_v3.joblib",
+    "is_leakage_free": true,
+    "notes": "10-CV R2=0.3592, Test R2=0.3428, 5-seed Mean Test R2=0.3384, Variogram ceiling=0.6159.",
+    "timestamp": "2026-12-04T08:31:55.553204+00:00"
+  },
+  {
+    "run_id": "v3_punjab_Zn",
+    "module": "punjab_mapping",
+    "stage": "Improved (v3 Anisotropic Spatial)",
+    "model_name": "AnisoSpatialEnsemble_v3(th=30,asp=1.8,bw=0.45)",
+    "target": "Zn",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + 5/10-Fold GroupKFold + Spatial Block CV",
+    "dataset_name": "Punjab Ajnala SHC (n=1,410, 740 unique GPS)",
+    "n_train": 1142,
+    "n_test": 268,
+    "n_features": 7,
+    "preprocessing": "Median-centered Metric Km + Multi-Angle (30/60/120/150) + log1p(skewed)",
+    "hyperparameters": {
+      "weights": {
+        "AnisoKernel": 0.607,
+        "ExtraTrees": 0.175,
+        "SVR": 0.219
+      },
+      "variogram_ceiling_r2": 0.4893
+    },
+    "cv_metrics": {
+      "n_samples": 1410,
+      "r2": 0.4097,
+      "rmse": 0.5224,
+      "mae": 0.3128
+    },
+    "test_metrics": {
+      "n_samples": 268,
+      "r2": 0.5187,
+      "rmse": 0.4141,
+      "mae": 0.2678
+    },
+    "baseline_metrics": {
+      "n_samples": 268,
+      "rmse": 0.5996
+    },
+    "model_artifact_path": "models_ext/punjab_v3.joblib",
+    "is_leakage_free": true,
+    "notes": "10-CV R2=0.4149, Test R2=0.5187, 5-seed Mean Test R2=0.4663, Variogram ceiling=0.4893.",
+    "timestamp": "2026-12-04T08:31:55.553204+00:00"
+  },
+  {
+    "run_id": "v3_punjab_Fe",
+    "module": "punjab_mapping",
+    "stage": "Improved (v3 Anisotropic Spatial)",
+    "model_name": "AnisoSpatialEnsemble_v3(th=150,asp=1.8,bw=0.8)",
+    "target": "Fe",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + 5/10-Fold GroupKFold + Spatial Block CV",
+    "dataset_name": "Punjab Ajnala SHC (n=1,410, 740 unique GPS)",
+    "n_train": 1142,
+    "n_test": 268,
+    "n_features": 7,
+    "preprocessing": "Median-centered Metric Km + Multi-Angle (30/60/120/150) + log1p(skewed)",
+    "hyperparameters": {
+      "weights": {
+        "AnisoKernel": 0.872,
+        "ExtraTrees": 0.128,
+        "SVR": 0.0
+      },
+      "variogram_ceiling_r2": 0.5802
+    },
+    "cv_metrics": {
+      "n_samples": 1410,
+      "r2": 0.5369,
+      "rmse": 3.5892,
+      "mae": 2.35
+    },
+    "test_metrics": {
+      "n_samples": 268,
+      "r2": 0.4425,
+      "rmse": 4.3408,
+      "mae": 2.6174
+    },
+    "baseline_metrics": {
+      "n_samples": 268,
+      "rmse": 5.8211
+    },
+    "model_artifact_path": "models_ext/punjab_v3.joblib",
+    "is_leakage_free": true,
+    "notes": "10-CV R2=0.534, Test R2=0.4425, 5-seed Mean Test R2=0.5469, Variogram ceiling=0.5802.",
+    "timestamp": "2026-12-04T08:31:55.553204+00:00"
+  },
+  {
+    "run_id": "v3_punjab_Mn",
+    "module": "punjab_mapping",
+    "stage": "Improved (v3 Anisotropic Spatial)",
+    "model_name": "AnisoSpatialEnsemble_v3(th=90,asp=1.8,bw=0.8)",
+    "target": "Mn",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + 5/10-Fold GroupKFold + Spatial Block CV",
+    "dataset_name": "Punjab Ajnala SHC (n=1,410, 740 unique GPS)",
+    "n_train": 1142,
+    "n_test": 268,
+    "n_features": 7,
+    "preprocessing": "Median-centered Metric Km + Multi-Angle (30/60/120/150) + log1p(skewed)",
+    "hyperparameters": {
+      "weights": {
+        "AnisoKernel": 0.466,
+        "ExtraTrees": 0.45,
+        "SVR": 0.084
+      },
+      "variogram_ceiling_r2": 0.5202
+    },
+    "cv_metrics": {
+      "n_samples": 1410,
+      "r2": 0.6344,
+      "rmse": 0.8667,
+      "mae": 0.5948
+    },
+    "test_metrics": {
+      "n_samples": 268,
+      "r2": 0.6177,
+      "rmse": 0.8525,
+      "mae": 0.6121
+    },
+    "baseline_metrics": {
+      "n_samples": 268,
+      "rmse": 1.379
+    },
+    "model_artifact_path": "models_ext/punjab_v3.joblib",
+    "is_leakage_free": true,
+    "notes": "10-CV R2=0.6354, Test R2=0.6177, 5-seed Mean Test R2=0.6385, Variogram ceiling=0.5202.",
+    "timestamp": "2026-12-04T08:31:55.553204+00:00"
+  },
+  {
+    "run_id": "v3_punjab_Cu",
+    "module": "punjab_mapping",
+    "stage": "Improved (v3 Anisotropic Spatial)",
+    "model_name": "AnisoSpatialEnsemble_v3(th=150,asp=1.8,bw=0.45)",
+    "target": "Cu",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + 5/10-Fold GroupKFold + Spatial Block CV",
+    "dataset_name": "Punjab Ajnala SHC (n=1,410, 740 unique GPS)",
+    "n_train": 1142,
+    "n_test": 268,
+    "n_features": 7,
+    "preprocessing": "Median-centered Metric Km + Multi-Angle (30/60/120/150) + log1p(skewed)",
+    "hyperparameters": {
+      "weights": {
+        "AnisoKernel": 0.617,
+        "ExtraTrees": 0.383,
+        "SVR": 0.0
+      },
+      "variogram_ceiling_r2": 0.6842
+    },
+    "cv_metrics": {
+      "n_samples": 1410,
+      "r2": 0.5861,
+      "rmse": 0.5245,
+      "mae": 0.3778
+    },
+    "test_metrics": {
+      "n_samples": 268,
+      "r2": 0.6005,
+      "rmse": 0.5874,
+      "mae": 0.3915
+    },
+    "baseline_metrics": {
+      "n_samples": 268,
+      "rmse": 0.9296
+    },
+    "model_artifact_path": "models_ext/punjab_v3.joblib",
+    "is_leakage_free": true,
+    "notes": "10-CV R2=0.5865, Test R2=0.6005, 5-seed Mean Test R2=0.5832, Variogram ceiling=0.6842.",
+    "timestamp": "2026-12-04T08:31:55.553204+00:00"
+  },
+  {
+    "run_id": "interactive_map_adaptive_spatial_ensemble_anisokernel+et+svr_pH",
+    "module": "punjab_mapping",
+    "stage": "Interactive",
+    "model_name": "Adaptive Spatial Ensemble (AnisoKernel+ET+SVR)",
+    "target": "pH",
+    "task_type": "regression",
+    "validation_method": "Coordinate-Grouped GroupShuffleSplit + GroupKFold",
+    "dataset_name": "Punjab Ajnala Soil Cards (1,410)",
+    "n_train": 1146,
+    "n_test": 269,
+    "n_features": 2,
+    "preprocessing": "Metric Projected Coordinates (x_km, y_km) + StandardScaler",
+    "hyperparameters": {
+      "validation_mode": "coordinate_grouped",
+      "max_reliable_km": 3.0
+    },
+    "cv_metrics": {
+      "n_samples": 1146,
+      "r2": 0.2455,
+      "adjusted_r2": null,
+      "mae": 0.2991,
+      "mse": 0.1457,
+      "rmse": 0.3817,
+      "bias": -0.0091,
+      "rpd": 1.1518
+    },
+    "test_metrics": {
+      "n_samples": 269,
+      "r2": 0.3872,
+      "adjusted_r2": null,
+      "mae": 0.2588,
+      "mse": 0.109,
+      "rmse": 0.3301,
+      "bias": 0.041,
+      "rpd": 1.2798
+    },
+    "baseline_metrics": {
+      "n_samples": 269,
+      "r2": -0.0359,
+      "adjusted_r2": null,
+      "mae": 0.375,
+      "mse": 0.1842,
+      "rmse": 0.4292,
+      "bias": 0.0799,
+      "rpd": 0.9844
+    },
+    "prediction_file": "outputs/predictions/interactive_map_adaptive_spatial_ensemble_anisokernel_et_svr_pH_test.csv",
+    "is_leakage_free": true,
+    "notes": "Interactive user spatial run from Tab 3.",
+    "timestamp": "2026-12-04T10:04:25+00:00"
+  }
+]

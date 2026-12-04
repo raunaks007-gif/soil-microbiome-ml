@@ -1,0 +1,41 @@
+study_id,n_samples,within_study_rank,feature,taxonomic_rank,within_study_spearman_r
+PRJNA1126111,48,1,genus__Geodermatophilus,Genus,0.2726
+PRJNA1126111,48,2,ratio__VicinamibacteriaBlastocatellia_vs_Acidobacteriae,Compositional Log-Ratio (Phylum/Class),0.2409
+PRJNA1126111,48,3,class__Acidobacteriae,Class,-0.2218
+PRJNA1126111,48,4,family__Nitrospiraceae,Family,-0.2017
+PRJNA1126111,48,5,class__Nitrospiria,Class,-0.2017
+PRJNA665712,90,1,family__Nitrospiraceae,Family,0.3961
+PRJNA665712,90,2,class__Nitrospiria,Class,0.3961
+PRJNA665712,90,3,eco__simpson,Alpha Diversity Index,-0.3954
+PRJNA665712,90,4,class__Rubrobacteria,Class,0.3772
+PRJNA665712,90,5,class__Blastocatellia,Class,0.354
+PRJNA851912,75,1,class__Blastocatellia,Class,0.3266
+PRJNA851912,75,2,phylum__Acidobacteriota,Phylum,0.2319
+PRJNA851912,75,3,class__Rubrobacteria,Class,-0.2126
+PRJNA851912,75,4,genus__Geodermatophilus,Genus,-0.2088
+PRJNA851912,75,5,order__Gaiellales,Order,-0.1538
+PRJNA887236,20,1,phylum__Acidobacteriota,Phylum,0.5231
+PRJNA887236,20,2,class__Acidobacteriae,Class,0.4968
+PRJNA887236,20,3,family__Pyrinomonadaceae,Family,0.3824
+PRJNA887236,20,4,class__Blastocatellia,Class,0.341
+PRJNA887236,20,5,ratio__VicinamibacteriaBlastocatellia_vs_Acidobacteriae,Compositional Log-Ratio (Phylum/Class),-0.3192
+PRJNA914075,35,1,family__Nitrospiraceae,Family,-0.5747
+PRJNA914075,35,2,class__Nitrospiria,Class,-0.5747
+PRJNA914075,35,3,class__Acidobacteriae,Class,-0.5387
+PRJNA914075,35,4,phylum__Acidobacteriota,Phylum,-0.5272
+PRJNA914075,35,5,order__Acidobacteriales,Order,-0.4537
+QIITA_103_88SOILS,88,1,order__Acidobacteriales,Order,-0.9551
+QIITA_103_88SOILS,88,2,class__Acidobacteriae,Class,-0.9379
+QIITA_103_88SOILS,88,3,ratio__VicinamibacteriaBlastocatellia_vs_Acidobacteriae,Compositional Log-Ratio (Phylum/Class),0.9124
+QIITA_103_88SOILS,88,4,class__Rubrobacteria,Class,0.802
+QIITA_103_88SOILS,88,5,phylum__Acidobacteriota,Phylum,-0.7729
+ZENODO_15163981_ECM,75,1,order__Gaiellales,Order,-0.452
+ZENODO_15163981_ECM,75,2,order__Acidobacteriales,Order,-0.4069
+ZENODO_15163981_ECM,75,3,class__Blastocatellia,Class,-0.3087
+ZENODO_15163981_ECM,75,4,class__Acidobacteriae,Class,-0.3084
+ZENODO_15163981_ECM,75,5,family__Acidobacteriaceae (Subgroup 1),Family,-0.2799
+ZENODO_4994442_ALASKA,79,1,eco__simpson,Alpha Diversity Index,-0.6821
+ZENODO_4994442_ALASKA,79,2,eco__shannon,Alpha Diversity Index,-0.6818
+ZENODO_4994442_ALASKA,79,3,family__Acidobacteriaceae (Subgroup 1),Family,-0.6482
+ZENODO_4994442_ALASKA,79,4,order__Acidobacteriales,Order,-0.6482
+ZENODO_4994442_ALASKA,79,5,class__Acidobacteriae,Class,-0.528

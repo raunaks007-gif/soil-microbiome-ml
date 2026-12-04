@@ -1,0 +1,17 @@
+study_id,source_repository,country,primer_region,raw_records_found,processed_16s_samples,verified_ph_matched_samples,ph_min,ph_max,status,notes
+PRJNA887236,NCBI SRA + BioSample / PMC,India,16S V3-V4,20,20,20,6.82,7.83,INCLUDED (Core Indian Agricultural Cohort),Verified Tier-1 DADA2 + SILVA 138.1 counts paired with lab soil pH.
+PRJNA914075,NCBI SRA + BioSample / PMC,India,16S V3-V4,35,35,35,7.13,7.49,INCLUDED (Core Indian Agricultural Cohort),Verified Tier-1 DADA2 + SILVA 138.1 counts paired with lab soil pH.
+PRJNA665712,NCBI SRA + BioSample / PMC,India,16S V3-V4,117,90,90,7.7,9.15,INCLUDED (Core Indian Agricultural Cohort),Verified Tier-1 DADA2 + SILVA 138.1 counts paired with lab soil pH.
+PRJNA851912,NCBI SRA + BioSample / PMC,India,16S V3-V4,88,75,75,7.33,8.11,INCLUDED (Core Indian Agricultural Cohort),Verified Tier-1 DADA2 + SILVA 138.1 counts paired with lab soil pH.
+PRJNA1126111,NCBI SRA + BioSample / PMC,India,16S V3,48,48,48,7.5,10.0,INCLUDED (Core Indian Agricultural Cohort),Verified Tier-1 DADA2 + SILVA 138.1 counts paired with lab soil pH.
+ZENODO_15163981_ECM,Zenodo (10.5281/zenodo.15163981),USA,16S V4,75,75,75,6.0,6.97,INCLUDED (External Acidic-Neutral Validation/Training),75/75 ASV count profiles matched 1:1 with sample-level soil pH.
+ZENODO_4994442_ALASKA,Zenodo / Dryad (10.5061/dryad.p1602),USA,16S V4,118,97,79,3.91,5.91,INCLUDED (External Acidic Soil Gradient),79 unique sample IDs matched with integer OTU counts and lab soil pH (21 unsequenced metadata rows excluded).
+QIITA_103_88SOILS,Qiita Study 103 / Lauber et al. 2009 (biocore/gneiss),North & South America,16S V1-V2,89,89,88,3.56,8.86,INCLUDED (Continental Acidic-to-Alkaline Benchmark),"88 valid soils retained; 1 failed sample (103.BB1, 1 read) excluded by read-depth QC."
+PRJEB88143,"ENA / PMC12777282 (Turmeric soil, Gujarat)",India,16S+ITS,108,45,0,,,EXCLUDED,45 16S soil runs + 9 NF input runs; pH (1M KCl) plotted only in Fig S4; 0 numeric per-sample pH in MOESM2.xlsx or EBI BioSamples.
+PRJNA1470979,NCBI SRA (Punjab bacterial soil),India,WGS,9,0,0,,,EXCLUDED,"All 9 SRA runs are Whole-Genome Shotgun (WGS), not 16S amplicon; 0 BioSamples have pH."
+PMC8225767 / PRJNA689921,"NCBI SRA / 3 Biotech 2021 (Bathinda, Punjab)",India,16S V3-V4,4,4,0,,,EXCLUDED,Only 4 SRA amplicon runs (< 10 minimum) and 0/4 BioSamples (SAMN17221885..91) contain soil pH.
+PRJNA1531277,NCBI SRA (Gwalior maize soil),India,WGS,16,0,16,7.2,7.8,EXCLUDED,"Shotgun metagenomic WGS (3.85 GB), not 16S rRNA amplicon."
+PRJNA1538705,NCBI SRA (Gwalior mustard trial),India,WGS,8,0,8,7.0,7.9,EXCLUDED,"Shotgun metagenomic WGS, not 16S rRNA amplicon."
+PRJNA252425 / MGYS00000988,NCBI SRA / MGnify (Tedersoo Global Fungi),Global/India,ITS,300,0,13,4.79,5.7,EXCLUDED,"Fungal ITS marker (LS454), not 16S bacterial rRNA; pH measured by KCl extraction."
+PRJNA579851,NCBI SRA (PacBio soil amplicon),Global/India,ITS/rRNA,213,0,11,3.88,7.85,EXCLUDED,"PacBio fungal ITS long-read marker, incompatible with bacterial 16S."
+ZENODO_10630767,Zenodo (10.5281/zenodo.10630767),Germany,16S V3-V4,30,30,0,,,EXCLUDED,"V3-V4 ASV counts & taxonomy available, but metadata.txt lacks sample-level pH."

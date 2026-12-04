@@ -1,0 +1,1205 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.821901,
+          31.734156
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Adliwala (300)",
+        "pH": 8.09,
+        "EC": 0.18,
+        "OC": 0.55,
+        "P": 10.09,
+        "K": 110.5
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.834909,
+          31.904383
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Abu Said (250)",
+        "pH": 8.06,
+        "EC": 0.28,
+        "OC": 0.42,
+        "P": 17.78,
+        "K": 175.68
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.91116,
+          31.95112
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awan Near Ramdas (94)",
+        "pH": 7.69,
+        "EC": 0.36,
+        "OC": 0.32,
+        "P": 15.66,
+        "K": 39.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.876504,
+          31.962682
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awan Near Ramdas (94)",
+        "pH": 8.18,
+        "EC": 0.18,
+        "OC": 0.37,
+        "P": 6.25,
+        "K": 89.99
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.62778,
+          31.78581
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awanlakha Singh (159)",
+        "pH": 7.69,
+        "EC": 0.12,
+        "OC": 0.41,
+        "P": 21.69,
+        "K": 650.27
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.838437,
+          31.742315
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Adliwala (300)",
+        "pH": 7.77,
+        "EC": 0.23,
+        "OC": 0.36,
+        "P": 6.82,
+        "K": 99.91
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.6655,
+          31.79606
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Alampur (151)",
+        "pH": 8.44,
+        "EC": 0.16,
+        "OC": 0.35,
+        "P": 41.82,
+        "K": 269.02
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.78399,
+          31.89957
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Anaitpura (118)",
+        "pH": 7.45,
+        "EC": 0.22,
+        "OC": 0.45,
+        "P": 22.19,
+        "K": 374.98
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.90915,
+          31.94758
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awan Near Ramdas (94)",
+        "pH": 8.67,
+        "EC": 0.61,
+        "OC": 0.36,
+        "P": 11.16,
+        "K": 76.37
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.63114,
+          31.77251
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awanlakha Singh (159)",
+        "pH": 7.55,
+        "EC": 0.26,
+        "OC": 0.41,
+        "P": 39.0,
+        "K": 479.58
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.83097,
+          31.90541
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Abu Said (250)",
+        "pH": 8.46,
+        "EC": 0.21,
+        "OC": 0.51,
+        "P": 20.09,
+        "K": 383.04
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.57357,
+          31.678274
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Bachiwind (183)",
+        "pH": 7.53,
+        "EC": 0.32,
+        "OC": 0.43,
+        "P": 6.14,
+        "K": 101.9
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.625668,
+          31.863168
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Aawan Basu (28)",
+        "pH": 7.88,
+        "EC": 0.25,
+        "OC": 0.44,
+        "P": 25.85,
+        "K": 153.93
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.90678,
+          31.964012
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awan Near Ramdas (94)",
+        "pH": 8.11,
+        "EC": 0.68,
+        "OC": 0.41,
+        "P": 6.22,
+        "K": 77.65
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.847006,
+          31.892732
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Abu Said (250)",
+        "pH": 7.26,
+        "EC": 0.16,
+        "OC": 0.43,
+        "P": 19.31,
+        "K": 322.56
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.77895,
+          31.89333
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Anaitpura (118)",
+        "pH": 7.41,
+        "EC": 0.13,
+        "OC": 0.42,
+        "P": 25.54,
+        "K": 419.1
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.836129,
+          31.897059
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Abu Said (250)",
+        "pH": 8.12,
+        "EC": 0.12,
+        "OC": 0.35,
+        "P": 26.41,
+        "K": 177.81
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.829437,
+          31.899084
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Abu Said (250)",
+        "pH": 8.16,
+        "EC": 0.69,
+        "OC": 0.39,
+        "P": 26.21,
+        "K": 280.45
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.838499,
+          31.728195
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Adliwala (300)",
+        "pH": 7.84,
+        "EC": 0.22,
+        "OC": 0.45,
+        "P": 17.08,
+        "K": 136.7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.841011,
+          31.738295
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Adliwala (300)",
+        "pH": 8.15,
+        "EC": 0.15,
+        "OC": 0.45,
+        "P": 10.15,
+        "K": 93.53
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.63547,
+          31.86137
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Aawan Basu (28)",
+        "pH": 7.86,
+        "EC": 0.19,
+        "OC": 0.42,
+        "P": 11.28,
+        "K": 162.71
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.4866,
+          31.52529
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Akbarpur (31)",
+        "pH": 8.12,
+        "EC": 0.36,
+        "OC": 0.47,
+        "P": 13.33,
+        "K": 189.71
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.8996,
+          31.94466
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awan Near Ramdas (94)",
+        "pH": 7.89,
+        "EC": 0.91,
+        "OC": 0.41,
+        "P": 12.99,
+        "K": 69.22
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.819037,
+          31.736077
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Adliwala (300)",
+        "pH": 8.16,
+        "EC": 0.19,
+        "OC": 0.45,
+        "P": 9.2,
+        "K": 105.2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.651358,
+          31.850728
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Aawan Basu (28)",
+        "pH": 7.65,
+        "EC": 0.52,
+        "OC": 0.41,
+        "P": 19.35,
+        "K": 151.51
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.623043,
+          31.85713
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Aawan Basu (28)",
+        "pH": 7.36,
+        "EC": 0.25,
+        "OC": 0.48,
+        "P": 21.73,
+        "K": 355.04
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.6336,
+          31.78449
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awanlakha Singh (159)",
+        "pH": 7.53,
+        "EC": 0.13,
+        "OC": 0.4,
+        "P": 15.1,
+        "K": 178.53
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.91079,
+          31.94643
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awan Near Ramdas (94)",
+        "pH": 8.34,
+        "EC": 0.14,
+        "OC": 0.29,
+        "P": 20.85,
+        "K": 71.71
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.814412,
+          31.742289
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Adliwala (300)",
+        "pH": 8.16,
+        "EC": 0.2,
+        "OC": 0.46,
+        "P": 8.18,
+        "K": 95.27
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.876058,
+          31.956704
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awan Near Ramdas (94)",
+        "pH": 8.22,
+        "EC": 0.96,
+        "OC": 0.43,
+        "P": 7.44,
+        "K": 66.7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.844527,
+          31.892001
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Abu Said (250)",
+        "pH": 8.12,
+        "EC": 0.32,
+        "OC": 0.48,
+        "P": 22.2,
+        "K": 241.92
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.776233,
+          31.895578
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Aliwal (117)",
+        "pH": 8.02,
+        "EC": 0.36,
+        "OC": 0.46,
+        "P": 7.73,
+        "K": 73.68
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.847168,
+          31.90095
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Abu Said (250)",
+        "pH": 8.43,
+        "EC": 0.25,
+        "OC": 0.35,
+        "P": 22.62,
+        "K": 509.82
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.63483,
+          31.78682
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awanlakha Singh (159)",
+        "pH": 7.63,
+        "EC": 0.12,
+        "OC": 0.36,
+        "P": 15.93,
+        "K": 263.2
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.92805,
+          31.79221
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Anaitpura (118)",
+        "pH": 8.36,
+        "EC": 0.45,
+        "OC": 0.47,
+        "P": 40.97,
+        "K": 261.41
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.63377,
+          31.78185
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awanlakha Singh (159)",
+        "pH": 7.58,
+        "EC": 0.33,
+        "OC": 0.47,
+        "P": 25.98,
+        "K": 480.7
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.829437,
+          31.899084
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Abu Said (250)",
+        "pH": 8.16,
+        "EC": 0.69,
+        "OC": 0.39,
+        "P": 26.21,
+        "K": 280.45
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.6655,
+          31.79606
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Alampur (151)",
+        "pH": 8.44,
+        "EC": 0.16,
+        "OC": 0.35,
+        "P": 41.82,
+        "K": 269.02
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.634942,
+          31.853226
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Aawan Basu (28)",
+        "pH": 8.47,
+        "EC": 0.15,
+        "OC": 0.38,
+        "P": 15.82,
+        "K": 237.66
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.92804,
+          31.78759
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Anaitpura (118)",
+        "pH": 7.44,
+        "EC": 0.3,
+        "OC": 0.37,
+        "P": 38.08,
+        "K": 185.29
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.63434,
+          31.85517
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Aawan Basu (28)",
+        "pH": 8.52,
+        "EC": 0.18,
+        "OC": 0.45,
+        "P": 11.41,
+        "K": 250.21
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.826924,
+          31.722284
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Adliwala (300)",
+        "pH": 7.69,
+        "EC": 0.23,
+        "OC": 0.39,
+        "P": 8.12,
+        "K": 118.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.819492,
+          31.7381
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Adliwala (300)",
+        "pH": 8.24,
+        "EC": 0.19,
+        "OC": 0.42,
+        "P": 14.75,
+        "K": 84.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.765659,
+          31.898177
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Aliwal (117)",
+        "pH": 8.1,
+        "EC": 0.31,
+        "OC": 0.39,
+        "P": 10.49,
+        "K": 91.93
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.826465,
+          31.740125
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Adliwala (300)",
+        "pH": 8.17,
+        "EC": 0.11,
+        "OC": 0.36,
+        "P": 11.04,
+        "K": 101.4
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.763861,
+          31.893838
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Aliwal (117)",
+        "pH": 7.94,
+        "EC": 0.26,
+        "OC": 0.37,
+        "P": 17.69,
+        "K": 82.83
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.4866,
+          31.524343
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Akbarpur (31)",
+        "pH": 7.48,
+        "EC": 0.27,
+        "OC": 0.48,
+        "P": 10.27,
+        "K": 96.07
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.821568,
+          31.730153
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Adliwala (300)",
+        "pH": 7.91,
+        "EC": 0.23,
+        "OC": 0.46,
+        "P": 8.59,
+        "K": 168.6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.599503,
+          31.682517
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Bachiwind (183)",
+        "pH": 8.36,
+        "EC": 0.46,
+        "OC": 0.44,
+        "P": 5.02,
+        "K": 77.89
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.819823,
+          31.72317
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Adliwala (300)",
+        "pH": 8.12,
+        "EC": 0.15,
+        "OC": 0.43,
+        "P": 7.2,
+        "K": 129.3
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.863267,
+          31.954355
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awan Near Ramdas (94)",
+        "pH": 7.91,
+        "EC": 0.3,
+        "OC": 0.43,
+        "P": 2.7,
+        "K": 51.83
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.579488,
+          31.668164
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Bachiwind (183)",
+        "pH": 8.36,
+        "EC": 0.21,
+        "OC": 0.39,
+        "P": 9.9,
+        "K": 182.33
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.88992,
+          31.95045
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awan Near Ramdas (94)",
+        "pH": 8.04,
+        "EC": 0.3,
+        "OC": 0.47,
+        "P": 7.72,
+        "K": 96.32
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.78668,
+          31.88929
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Anaitpura (118)",
+        "pH": 7.85,
+        "EC": 0.26,
+        "OC": 0.47,
+        "P": 19.34,
+        "K": 239.68
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.4866,
+          31.530011
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Akbarpur (31)",
+        "pH": 7.38,
+        "EC": 0.29,
+        "OC": 0.47,
+        "P": 24.17,
+        "K": 272.61
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.82431,
+          31.7282
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Adliwala (300)",
+        "pH": 8.09,
+        "EC": 0.25,
+        "OC": 0.43,
+        "P": 9.63,
+        "K": 154.8
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.88089,
+          31.96187
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awan Near Ramdas (94)",
+        "pH": 8.25,
+        "EC": 0.38,
+        "OC": 0.38,
+        "P": 6.78,
+        "K": 98.6
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.576073,
+          31.663524
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Bachiwind (183)",
+        "pH": 7.52,
+        "EC": 0.28,
+        "OC": 0.33,
+        "P": 6.02,
+        "K": 99.0
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.770067,
+          31.895451
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Aliwal (117)",
+        "pH": 8.57,
+        "EC": 0.25,
+        "OC": 0.36,
+        "P": 6.49,
+        "K": 55.15
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          74.63223,
+          31.77603
+        ]
+      },
+      "properties": {
+        "district": "Amritsar",
+        "block": "Ajnala",
+        "village": "Awanlakha Singh (159)",
+        "pH": 7.46,
+        "EC": 0.17,
+        "OC": 0.47,
+        "P": 20.7,
+        "K": 568.29
+      }
+    }
+  ]
+}

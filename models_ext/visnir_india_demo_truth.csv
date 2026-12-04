@@ -1,0 +1,4 @@
+sample_id,latitude.point_wgs84_dd,longitude.point_wgs84_dd,actual_pH,actual_OC_pct,actual_clay_pct,actual_sand_pct
+FS21_FS935,29.4333333333333,75.7666666666667,7.5,0.15,18.3,48.7
+FS21_FS936,29.4333333333333,75.7666666666667,7.9,0.18,18.3,44.3
+FS21_FS937,29.4333333333333,75.7666666666667,8.0,0.15,19.0,43.7

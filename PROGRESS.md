@@ -93,3 +93,10 @@
 - Added `src_ext/crop_microbiome.py` and Tab 1 Crop Microbiome Comparison Explorer (`mean relative abundance` of top 12 genera across `wheat`, `rice-wheat-greengram`, `peanut`, and `chickpea` cohorts, noting PERMANOVA `crop R² = 0.2955` confounding with `study_id R² = 0.3493`).
 - Added seasonal crop tags (`Rabi`/`Kharif`/`Annual`), verified fit scores, actionable irrigation/salinity/pH gap notes, 7-Crop × Parameter Plotly Heatmap, and a live What-If Soil pH & EC Reclamation Simulator in Tab 3.
 - Added unit tests for crop microbiome summary, seasonal labels, and gap notes in `tests_ext/test_crops_climate.py`.
+- Added CrossRef/EuropePMC-verified Punjab soil health, GIS crop suitability, Vis-NIR/hyperspectral wet-lab reduction, and microbiome ML review references in `docs_ext/LITERATURE_REFERENCES.md` (surfaced inside Tab 1 → `Verified References`) and fixed live NASA POWER GeoJSON parsing in `src_ext/climate.py`.
+
+## Tab 4 & Tab 5 Addition (OSSL Vis-NIR ML + Punjab Spatial SHC Map) (DONE)
+- Downloaded `OSSL ICRAF_ISRIC v1.3` (`4,073` profiles, `50` India held out) and parsed `1,410` anonymized Ajnala (Amritsar, Punjab) Soil Health Cards from `Punjab(1).tar.gz`.
+- Added `scripts_ext/train_visnir_model.py`, `src_ext/visnir_predict.py`, `scripts_ext/train_punjab_spatial.py`, and `src_ext/punjab_spatial.py` saving models into `models_ext/`.
+- Integrated **Tab 4 (`Vis-NIR Spectroscopy ML`)** and **Tab 5 (`Punjab Spatial Soil Map`)** into `app/app.py`, both wired with 1-click **"Send to Tab 3"** buttons into Soil Profile & Crop Suitability.
+- Added `tests_ext/test_visnir_and_punjab.py` and expanded `tests_ext/test_app_smoke.py` across all 5 tabs.

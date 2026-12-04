@@ -1,0 +1,121 @@
+sample_no,district,block,village,lab_name,sample_date,irrigation,latitude,longitude,pH,EC,OC,N,P,K,S,Zn,B,Fe,Mn,Cu
+PB/2017-18/95704399/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.734156,74.821901,8.09,0.18,0.55,,10.09,110.5,49.59,1.07,,18.35,4.6,1.88
+PB/2017-18/95481532/1,Amritsar,Ajnala,Abu Said (250),AMRITSAR,10-11-2017,Irrigated(Tube well),31.904383,74.834909,8.06,0.28,0.42,,17.78,175.68,15.27,0.55,,11.02,1.76,2.94
+PB/2017-18/106860826/1,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",04-06-2017,Irrigated(Tube well),31.95112,74.91116,7.69,0.36,0.32,,15.66,39.0,38.79,1.2,,5.72,0.22,0.76
+PB/2017-18/107017532/2,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",06-06-2017,Irrigated(Tube well),31.962682,74.876504,8.18,0.18,0.37,,6.25,89.99,28.72,0.98,,2.91,0.21,0.93
+PB/2018-19/95562074/1,Amritsar,Ajnala,Awanlakha Singh (159),AMRITSAR,25-05-2018,Irrigated(Tube well),31.78581,74.62778,7.69,0.12,0.41,,21.69,650.27,22.2,0.37,,6.26,1.84,1.05
+PB/2017-18/95706326/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.742315,74.838437,7.77,0.23,0.36,,6.82,99.91,21.2,2.17,,16.86,2.18,2.3
+PB/2017-18/95522227/1,Amritsar,Ajnala,Alampur (151),AMRITSAR,10-11-2017,Irrigated(Tube well),31.79606,74.6655,8.44,0.16,0.35,,41.82,269.02,25.8,1.39,,15.51,0.93,1.62
+PB/2017-18/95449801/1,Amritsar,Ajnala,Anaitpura (118),AMRITSAR,10-11-2017,Irrigated(Tube well),31.89957,74.78399,7.45,0.22,0.45,,22.19,374.98,8.99,0.23,,5.8,0.97,1.66
+PB/2017-18/106852445/2,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",03-06-2017,Irrigated(Tube well),31.94758,74.90915,8.67,0.61,0.36,,11.16,76.37,30.2,1.24,,8.6,0.22,1.14
+PB/2018-19/95561729/1,Amritsar,Ajnala,Awanlakha Singh (159),AMRITSAR,25-05-2018,Irrigated(Tube well),31.77251,74.63114,7.55,0.26,0.41,,39.0,479.58,55.9,0.69,,5.17,2.63,1.43
+PB/2017-18/95481244/3,Amritsar,Ajnala,Abu Said (250),AMRITSAR,10-11-2017,Irrigated(Tube well),31.90541,74.83097,8.46,0.21,0.51,,20.09,383.04,12.81,0.34,,8.73,1.67,2.38
+PB/2017-18/102273073/2,Amritsar,Ajnala,Bachiwind (183),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",13-06-2017,Irrigated(Tube well),31.678274,74.57357,7.53,0.32,0.43,,6.14,101.9,37.9,1.2,,11.58,1.0,1.8
+PB/2017-18/95353652/1,Amritsar,Ajnala,Aawan Basu (28),AMRITSAR,08-11-2017,Irrigated(Well),31.863168,74.625668,7.88,0.25,0.44,,25.85,153.93,24.18,0.81,,13.32,1.32,1.82
+PB/2017-18/106850303/2,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",03-06-2017,Irrigated(Tube well),31.964012,74.90678,8.11,0.68,0.41,,6.22,77.65,29.09,0.78,,9.91,0.35,1.09
+PB/2017-18/95483664/1,Amritsar,Ajnala,Abu Said (250),AMRITSAR,10-11-2017,Irrigated(Tube well),31.892732,74.847006,7.26,0.16,0.43,,19.31,322.56,10.84,0.4,,9.81,1.91,2.31
+PB/2017-18/95451535/1,Amritsar,Ajnala,Anaitpura (118),AMRITSAR,10-11-2017,Irrigated(Tube well),31.89333,74.77895,7.41,0.13,0.42,,25.54,419.1,10.8,0.24,,6.15,1.22,1.47
+PB/2017-18/95482634/1,Amritsar,Ajnala,Abu Said (250),AMRITSAR,10-11-2017,Irrigated(Tube well),31.897059,74.836129,8.12,0.12,0.35,,26.41,177.81,11.02,0.41,,10.63,2.5,2.55
+PB/2017-18/95482369/1,Amritsar,Ajnala,Abu Said (250),AMRITSAR,10-11-2017,Irrigated(Tube well),31.899084,74.829437,8.16,0.69,0.39,,26.21,280.45,14.68,0.49,,11.74,2.28,3.22
+PB/2017-18/95707341/1,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.728195,74.838499,7.84,0.22,0.45,,17.08,136.7,26.38,1.53,,25.94,5.36,3.29
+PB/2017-18/95706687/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.738295,74.841011,8.15,0.15,0.45,,10.15,93.53,23.83,0.77,,9.25,3.26,1.43
+PB/2017-18/95480723/2,Amritsar,Ajnala,Aawan Basu (28),AMRITSAR,08-11-2017,Irrigated(Tube well),31.86137,74.63547,7.86,0.19,0.42,,11.28,162.71,16.37,0.2,,11.19,1.43,2.0
+PB/2017-18/95639432/1,Amritsar,Ajnala,Akbarpur (31),AMRITSAR,10-11-2017,Irrigated(Tube well),31.52529,74.4866,8.12,0.36,0.47,,13.33,189.71,14.62,0.96,,10.24,1.34,1.68
+PB/2017-18/106865454/1,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",04-06-2017,Irrigated(Tube well),31.94466,74.8996,7.89,0.91,0.41,,12.99,69.22,122.3,0.85,,7.57,1.07,0.97
+PB/2017-18/95704625/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.736077,74.819037,8.16,0.19,0.45,,9.2,105.2,27.24,1.01,,16.7,4.62,1.69
+PB/2017-18/95481031/2,Amritsar,Ajnala,Aawan Basu (28),AMRITSAR,08-11-2017,Irrigated(Borewell),31.850728,74.651358,7.65,0.52,0.41,,19.35,151.51,22.3,0.79,,12.77,1.35,1.67
+PB/2017-18/95481233/2,Amritsar,Ajnala,Aawan Basu (28),AMRITSAR,08-11-2017,Irrigated(Tube well),31.85713,74.623043,7.36,0.25,0.48,,21.73,355.04,30.07,1.05,,14.44,4.08,2.15
+PB/2018-19/95562259/3,Amritsar,Ajnala,Awanlakha Singh (159),AMRITSAR,25-05-2018,Irrigated(Tube well),31.78449,74.6336,7.53,0.13,0.4,,15.1,178.53,15.97,0.51,,6.14,1.14,0.89
+PB/2017-18/106857486/2,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",04-06-2017,Irrigated(Tube well),31.94643,74.91079,8.34,0.14,0.29,,20.85,71.71,37.91,1.72,,7.18,0.27,2.0
+PB/2017-18/95705135/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.742289,74.814412,8.16,0.2,0.46,,8.18,95.27,30.52,0.96,,15.42,4.51,1.49
+PB/2017-18/107006782/2,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",06-06-2017,Irrigated(Tube well),31.956704,74.876058,8.22,0.96,0.43,,7.44,66.7,39.26,0.93,,4.4,0.85,0.76
+PB/2017-18/95483452/1,Amritsar,Ajnala,Abu Said (250),AMRITSAR,10-11-2017,Irrigated(Tube well),31.892001,74.844527,8.12,0.32,0.48,,22.2,241.92,10.44,0.4,,10.22,2.5,2.56
+PB/2017-18/106909602/2,Amritsar,Ajnala,Aliwal (117),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",05-06-2017,Irrigated(Tube well),31.895578,74.776233,8.02,0.36,0.46,,7.73,73.68,33.26,1.66,,9.66,0.44,1.58
+PB/2017-18/95484766/1,Amritsar,Ajnala,Abu Said (250),AMRITSAR,10-11-2017,Irrigated(Tube well),31.90095,74.847168,8.43,0.25,0.35,,22.62,509.82,10.41,0.31,,7.9,2.29,2.04
+PB/2018-19/95562819/2,Amritsar,Ajnala,Awanlakha Singh (159),AMRITSAR,25-05-2018,Irrigated(Tube well),31.78682,74.63483,7.63,0.12,0.36,,15.93,263.2,17.45,0.55,,6.48,1.37,1.01
+PB/2017-18/94964476/2,Amritsar,Ajnala,Anaitpura (118),AMRITSAR,20-10-2017,Irrigated(Tube well),31.79221,74.92805,8.36,0.45,0.47,,40.97,261.41,34.72,2.97,,16.1,1.56,1.69
+PB/2018-19/95561646/1,Amritsar,Ajnala,Awanlakha Singh (159),AMRITSAR,25-05-2018,Irrigated(Tube well),31.78185,74.63377,7.58,0.33,0.47,,25.98,480.7,20.16,0.72,,7.65,1.94,1.57
+PB/2017-18/95482369/2,Amritsar,Ajnala,Abu Said (250),AMRITSAR,10-11-2017,Irrigated(Tube well),31.899084,74.829437,8.16,0.69,0.39,,26.21,280.45,14.68,0.49,,11.74,2.28,3.22
+PB/2017-18/95522227/1,Amritsar,Ajnala,Alampur (151),AMRITSAR,10-11-2017,Irrigated(Tube well),31.79606,74.6655,8.44,0.16,0.35,,41.82,269.02,25.8,1.39,,15.51,0.93,1.62
+PB/2017-18/95352346/1,Amritsar,Ajnala,Aawan Basu (28),AMRITSAR,08-11-2017,Irrigated(Tube well),31.853226,74.634942,8.47,0.15,0.38,,15.82,237.66,27.35,1.2,,9.59,1.39,2.13
+PB/2017-18/94964395/1,Amritsar,Ajnala,Anaitpura (118),AMRITSAR,20-10-2017,Irrigated(Tube well),31.78759,74.92804,7.44,0.3,0.37,,38.08,185.29,37.37,2.65,,15.65,1.58,1.68
+PB/2017-18/95352143/3,Amritsar,Ajnala,Aawan Basu (28),AMRITSAR,08-11-2017,Irrigated(Tube well),31.85517,74.63434,8.52,0.18,0.45,,11.41,250.21,15.23,0.87,,8.82,1.49,1.9
+PB/2017-18/95709244/1,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.722284,74.826924,7.69,0.23,0.39,,8.12,118.4,14.25,0.95,,17.04,3.0,2.1
+PB/2017-18/95704994/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.7381,74.819492,8.24,0.19,0.42,,14.75,84.4,24.92,0.94,,13.73,5.07,1.79
+PB/2017-18/106898809/2,Amritsar,Ajnala,Aliwal (117),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",05-06-2017,Irrigated(Tube well),31.898177,74.765659,8.1,0.31,0.39,,10.49,91.93,84.16,1.01,,7.68,0.41,1.66
+PB/2017-18/95706080/1,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.740125,74.826465,8.17,0.11,0.36,,11.04,101.4,28.05,1.03,,19.94,5.6,1.76
+PB/2017-18/106900122/2,Amritsar,Ajnala,Aliwal (117),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",05-06-2017,Irrigated(Tube well),31.893838,74.763861,7.94,0.26,0.37,,17.69,82.83,34.43,1.07,,5.92,0.4,1.63
+PB/2017-18/95638914/2,Amritsar,Ajnala,Akbarpur (31),AMRITSAR,10-11-2017,Irrigated(Tube well),31.524343,74.4866,7.48,0.27,0.48,,10.27,96.07,16.28,1.3,,7.87,0.95,1.47
+PB/2017-18/95709839/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.730153,74.821568,7.91,0.23,0.46,,8.59,168.6,14.63,1.58,,21.69,3.63,3.43
+PB/2017-18/102262785/1,Amritsar,Ajnala,Bachiwind (183),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",08-06-2017,Irrigated(Tube well),31.682517,74.599503,8.36,0.46,0.44,,5.02,77.89,27.91,0.91,,10.65,1.42,1.1
+PB/2017-18/95709464/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.72317,74.819823,8.12,0.15,0.43,,7.2,129.3,12.55,1.14,,19.22,2.92,3.08
+PB/2017-18/107099467/1,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",07-07-2017,Irrigated(Tube well),31.954355,74.863267,7.91,0.3,0.43,,2.7,51.83,16.49,0.49,,8.38,0.45,0.8
+PB/2017-18/102085915/3,Amritsar,Ajnala,Bachiwind (183),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",07-06-2017,Irrigated(Tube well),31.668164,74.579488,8.36,0.21,0.39,,9.9,182.33,46.55,1.6,,11.48,1.66,3.01
+PB/2017-18/106623702/2,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",02-06-2017,Irrigated(Tube well),31.95045,74.88992,8.04,0.3,0.47,,7.72,96.32,35.8,1.28,,9.02,0.48,1.66
+PB/2017-18/95453968/1,Amritsar,Ajnala,Anaitpura (118),AMRITSAR,10-11-2017,Irrigated(Tube well),31.88929,74.78668,7.85,0.26,0.47,,19.34,239.68,9.52,0.86,,8.17,1.1,2.9
+PB/2017-18/95639084/1,Amritsar,Ajnala,Akbarpur (31),AMRITSAR,10-11-2017,Irrigated(Tube well),31.530011,74.4866,7.38,0.29,0.47,,24.17,272.61,22.5,1.21,,8.87,2.47,1.69
+PB/2017-18/95709774/1,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.7282,74.82431,8.09,0.25,0.43,,9.63,154.8,19.66,1.45,,21.33,4.57,3.44
+PB/2017-18/107015474/2,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",06-06-2017,Irrigated(Tube well),31.96187,74.88089,8.25,0.38,0.38,,6.78,98.6,38.9,0.51,,3.17,0.9,0.95
+PB/2017-18/102273949/1,Amritsar,Ajnala,Bachiwind (183),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",13-06-2017,Irrigated(Tube well),31.663524,74.576073,7.52,0.28,0.33,,6.02,99.0,33.3,1.27,,10.03,1.06,1.55
+PB/2017-18/106910568/2,Amritsar,Ajnala,Aliwal (117),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",05-06-2017,Irrigated(Tube well),31.895451,74.770067,8.57,0.25,0.36,,6.49,55.15,42.69,1.05,,12.83,1.9,2.0
+PB/2018-19/95561555/3,Amritsar,Ajnala,Awanlakha Singh (159),AMRITSAR,25-05-2018,Irrigated(Tube well),31.77603,74.63223,7.46,0.17,0.47,,20.7,568.29,21.55,0.75,,5.99,1.24,1.47
+PB/2017-18/95639432/2,Amritsar,Ajnala,Akbarpur (31),AMRITSAR,10-11-2017,Irrigated(Tube well),31.52529,74.4866,8.12,0.36,0.47,,13.33,189.71,14.62,0.96,,10.24,1.34,1.68
+PB/2017-18/106866172/1,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",04-06-2017,Irrigated(Tube well),31.94629,74.90193,7.87,0.9,0.43,,11.13,108.1,91.57,0.71,,8.87,0.97,1.21
+PB/2017-18/95709876/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.728126,74.821989,7.99,0.33,0.34,,8.11,167.0,18.63,1.58,,23.64,4.42,4.0
+PB/2018-19/95561451/1,Amritsar,Ajnala,Awanlakha Singh (159),AMRITSAR,25-05-2018,Irrigated(Tube well),31.77465,74.63718,7.48,0.59,0.41,,22.71,486.3,23.56,0.74,,5.85,1.3,1.21
+PB/2017-18/95520767/1,Amritsar,Ajnala,Alampur (151),AMRITSAR,10-11-2017,Irrigated(Tube well),31.7924,74.6655,8.41,0.23,0.48,,52.8,256.48,14.5,1.45,,15.73,1.05,1.87
+PB/2017-18/102263622/1,Amritsar,Ajnala,Bachiwind (183),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",08-06-2017,Irrigated(Tube well),31.683051,74.592658,7.36,0.2,0.43,,9.11,106.7,34.1,3.64,,14.41,1.36,2.13
+PB/2017-18/95450458/1,Amritsar,Ajnala,Anaitpura (118),AMRITSAR,10-11-2017,Irrigated(Tube well),31.88166,74.79096,7.56,0.13,0.36,,13.82,150.42,9.49,0.47,,6.58,1.03,1.47
+PB/2017-18/95349546/1,Amritsar,Ajnala,Aawan Basu (28),AMRITSAR,07-11-2017,Irrigated(Tube well),31.862822,74.630238,8.26,0.13,0.46,,29.16,144.19,8.46,1.04,,23.72,2.06,1.76
+PB/2017-18/95704858/1,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.738233,74.815147,8.46,0.2,0.47,,5.54,117.7,20.15,1.25,,7.03,3.42,1.93
+PB/2017-18/102185541/1,Amritsar,Ajnala,Bachiwind (183),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",07-06-2017,Irrigated(Tube well),31.685738,74.590121,7.46,0.19,0.31,,7.48,120.2,27.69,3.04,,13.78,1.83,2.88
+PB/2017-18/95707182/1,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.734043,74.826674,7.28,0.31,0.34,,19.78,96.08,25.48,1.33,,21.11,6.43,2.17
+PB/2017-18/95480786/2,Amritsar,Ajnala,Aawan Basu (28),AMRITSAR,08-11-2017,Irrigated(Tube well),31.852829,74.637455,8.51,0.11,0.44,,19.02,135.63,17.01,0.53,,8.76,0.9,1.31
+PB/2018-19/95562347/1,Amritsar,Ajnala,Awanlakha Singh (159),AMRITSAR,25-05-2018,Irrigated(Tube well),31.7788,74.62387,7.22,0.25,0.39,,17.92,370.5,21.8,0.56,,6.91,1.17,1.02
+PB/2017-18/102274561/2,Amritsar,Ajnala,Bachiwind (183),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",13-06-2017,Irrigated(Tube well),31.664418,74.569208,7.51,0.29,0.33,,11.03,135.6,43.0,5.31,,19.93,1.51,3.41
+PB/2017-18/95484333/2,Amritsar,Ajnala,Abu Said (250),AMRITSAR,10-11-2017,Irrigated(Tube well),31.894784,74.847262,8.11,0.33,0.44,,14.26,142.37,11.86,0.31,,8.41,1.88,1.98
+PB/2017-18/95639404/1,Amritsar,Ajnala,Akbarpur (31),AMRITSAR,10-11-2017,Irrigated(Tube well),31.523794,74.4866,7.54,0.13,0.42,,17.08,202.5,19.62,0.7,,10.57,3.76,1.44
+PB/2017-18/95484865/1,Amritsar,Ajnala,Akbarpur (31),AMRITSAR,10-11-2017,Irrigated(Tube well),31.523137,74.374787,8.19,0.39,0.49,,17.46,148.6,17.88,1.04,,7.77,0.92,1.33
+PB/2017-18/106650715/1,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",02-06-2017,Irrigated(Tube well),31.9505,74.87604,8.0,0.32,0.42,,13.18,194.66,54.49,2.19,,10.11,1.15,1.33
+PB/2018-19/95561729/2,Amritsar,Ajnala,Awanlakha Singh (159),AMRITSAR,25-05-2018,Irrigated(Tube well),31.77251,74.63114,7.55,0.26,0.41,,39.0,479.58,55.9,0.69,,5.17,2.63,1.43
+PB/2017-18/107105918/2,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",07-07-2017,Irrigated(Tube well),31.972919,74.880192,8.51,0.33,0.41,,3.59,139.56,27.93,0.86,,7.18,0.35,1.72
+PB/2017-18/107101041/1,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",07-07-2017,Irrigated(Tube well),31.957079,74.863323,8.0,0.2,0.4,,11.26,105.37,28.05,1.47,,18.23,0.91,2.75
+PB/2017-18/95709428/1,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.726134,74.82191,7.95,0.12,0.45,,10.49,119.9,22.17,1.18,,24.53,4.83,2.83
+PB/2017-18/95705903/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.740137,74.829247,8.16,0.24,0.4,,10.16,87.09,25.1,1.92,,16.69,4.35,2.28
+PB/2017-18/95482984/3,Amritsar,Ajnala,Abu Said (250),AMRITSAR,10-11-2017,Irrigated(Tube well),31.893318,74.859725,8.1,0.63,0.49,,26.81,311.14,10.97,0.33,,8.92,2.29,1.9
+PB/2017-18/102094790/1,Amritsar,Ajnala,Bachiwind (183),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",07-06-2017,Irrigated(Tube well),31.677839,74.584756,8.36,0.2,0.31,,5.77,105.5,31.11,1.17,,9.73,1.1,1.54
+PB/2017-18/94964344/3,Amritsar,Ajnala,Anaitpura (118),AMRITSAR,20-10-2017,Irrigated(Tube well),31.78968,74.93157,7.66,0.27,0.48,,37.3,245.5,29.08,2.48,,15.66,1.3,1.45
+PB/2017-18/95484766/2,Amritsar,Ajnala,Abu Said (250),AMRITSAR,10-11-2017,Irrigated(Tube well),31.90095,74.847168,8.43,0.25,0.35,,22.62,509.82,10.41,0.31,,7.9,2.29,2.04
+PB/2017-18/106853005/2,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",03-06-2017,Irrigated(Tube well),31.95024,74.98613,8.65,0.98,0.44,,6.42,66.54,45.89,1.06,,7.56,0.2,1.1
+PB/2017-18/106651833/2,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",02-06-2017,Irrigated(Tube well),31.94844,74.89655,8.2,0.42,0.41,,11.09,87.51,118.38,1.07,,10.56,0.72,1.55
+PB/2017-18/95705730/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.742405,74.836263,8.21,0.21,0.34,,14.65,62.75,27.34,0.75,,14.01,5.46,1.47
+PB/2017-18/95706211/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.740202,74.821867,8.25,0.12,0.45,,10.91,142.1,28.44,1.16,,20.07,5.61,1.96
+PB/2017-18/95639219/2,Amritsar,Ajnala,Akbarpur (31),AMRITSAR,10-11-2017,Irrigated(Tube well),31.531403,74.4866,8.24,0.26,0.45,,14.05,127.88,22.17,0.73,,10.82,3.59,1.38
+PB/2017-18/95708382/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.72266,74.837049,7.11,0.12,0.45,,11.95,136.6,21.95,1.43,,23.61,5.11,3.14
+PB/2017-18/95454374/1,Amritsar,Ajnala,Anaitpura (118),AMRITSAR,10-11-2017,Irrigated(Tube well),31.89353,74.79354,8.15,0.33,0.45,,17.86,357.28,13.3,0.7,,10.15,1.84,3.39
+PB/2017-18/95353175/2,Amritsar,Ajnala,Aawan Basu (28),AMRITSAR,08-11-2017,Irrigated(Tube well),31.854656,74.642782,7.89,0.25,0.44,,23.32,143.23,12.73,1.0,,9.58,4.42,2.4
+PB/2017-18/102095056/1,Amritsar,Ajnala,Bachiwind (183),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",07-06-2017,Irrigated(Tube well),31.678295,74.584783,8.41,0.26,0.34,,4.93,106.0,25.31,1.22,,10.46,1.2,1.62
+PB/2017-18/107084607/2,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",06-06-2017,Irrigated(Tube well),31.961338,74.863579,7.84,0.23,0.37,,8.93,92.8,34.38,1.11,,4.87,0.36,0.87
+PB/2017-18/95639349/2,Amritsar,Ajnala,Akbarpur (31),AMRITSAR,10-11-2017,Irrigated(Tube well),31.52251,74.4866,7.7,0.28,0.53,,15.74,140.58,15.99,0.7,,10.11,3.03,1.33
+PB/2017-18/106901986/1,Amritsar,Ajnala,Aliwal (117),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",05-06-2017,Irrigated(Tube well),31.89324,74.772124,8.42,0.24,0.3,,16.57,73.35,36.97,1.44,,5.74,0.25,1.12
+PB/2018-19/95561688/1,Amritsar,Ajnala,Awanlakha Singh (159),AMRITSAR,25-05-2018,Irrigated(Tube well),31.78186,74.63094,7.69,0.13,0.4,,21.09,378.78,22.34,0.39,,5.45,1.39,0.74
+PB/2017-18/102048679/1,Amritsar,Ajnala,Bachiwind (183),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",07-06-2017,Irrigated(Tube well),31.665587,74.580974,8.3,0.2,0.38,,12.23,250.79,67.11,2.19,,10.56,3.11,4.94
+PB/2017-18/95352893/1,Amritsar,Ajnala,Aawan Basu (28),AMRITSAR,08-11-2017,Irrigated(Tube well),31.852945,74.640309,7.85,0.13,0.4,,10.74,170.02,16.4,0.24,,17.46,0.5,1.6
+PB/2017-18/95639357/2,Amritsar,Ajnala,Akbarpur (31),AMRITSAR,10-11-2017,Irrigated(Tube well),31.521756,74.4866,7.32,0.25,0.45,,20.38,188.88,25.53,0.72,,13.39,6.74,1.84
+PB/2017-18/102093912/2,Amritsar,Ajnala,Bachiwind (183),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",07-06-2017,Irrigated(Tube well),31.674025,74.58366,8.19,0.22,0.35,,5.68,100.2,41.08,1.11,,19.5,1.07,3.12
+PB/2017-18/95485926/3,Amritsar,Ajnala,Abu Said (250),AMRITSAR,10-11-2017,Irrigated(Tube well),31.877772,74.843829,8.55,0.31,0.49,,22.83,891.07,20.62,0.53,,8.61,2.76,2.66
+PB/2017-18/95482842/2,Amritsar,Ajnala,Abu Said (250),AMRITSAR,10-11-2017,Irrigated(Tube well),31.895414,74.838283,8.12,0.32,0.49,,24.8,385.5,14.48,0.39,,9.76,2.25,2.63
+PB/2017-18/106972364/1,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",05-06-2017,Irrigated(Tube well),31.973222,74.906125,8.16,0.74,0.32,,13.7,196.3,43.82,1.89,,15.66,1.45,1.6
+PB/2017-18/95707579/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.724831,74.833467,7.11,0.24,0.35,,8.67,142.8,19.0,1.51,,14.55,3.42,3.05
+PB/2017-18/107011317/2,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",06-06-2017,Irrigated(Tube well),31.963098,74.882558,8.31,0.19,0.3,,7.32,117.6,61.63,0.8,,5.4,0.5,1.36
+PB/2017-18/95706019/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.73818,74.826612,8.58,0.12,0.44,,6.94,121.2,27.25,1.16,,7.69,2.93,1.68
+PB/2017-18/95708600/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.724136,74.826635,7.89,0.25,0.35,,11.64,118.1,10.59,1.43,,21.79,3.44,2.84
+PB/2017-18/95639394/2,Amritsar,Ajnala,Akbarpur (31),AMRITSAR,10-11-2017,Irrigated(Tube well),31.523173,74.4866,7.22,0.24,0.42,,11.12,159.69,15.81,0.43,,11.05,1.18,1.45
+PB/2017-18/95449503/1,Amritsar,Ajnala,Anaitpura (118),AMRITSAR,10-11-2017,Irrigated(Tube well),31.89634,74.78858,7.36,0.33,0.36,,18.82,242.14,11.19,1.04,,9.46,1.18,3.11
+PB/2017-18/95454310/1,Amritsar,Ajnala,Anaitpura (118),AMRITSAR,10-11-2017,Irrigated(Tube well),31.8911,74.78622,8.1,0.13,0.42,,20.4,347.2,10.72,0.6,,9.46,1.79,2.9
+PB/2017-18/107080744/1,Amritsar,Ajnala,Awan Near Ramdas (94),"District Agriculture Office, AMRITSAR , PUNJAB                                            ",06-06-2017,Irrigated(Tube well),31.960786,74.868906,8.28,0.43,0.38,,16.48,75.9,66.16,0.73,,8.66,0.48,1.13
+PB/2017-18/95455387/1,Amritsar,Ajnala,Anaitpura (118),AMRITSAR,10-11-2017,Irrigated(Tube well),31.89176,74.78392,7.54,0.42,0.47,,21.73,652.74,15.04,0.29,,7.56,0.91,2.36
+PB/2017-18/95639185/1,Amritsar,Ajnala,Akbarpur (31),AMRITSAR,10-11-2017,Irrigated(Tube well),31.53206,74.4866,7.23,0.13,0.41,,12.23,137.74,22.31,1.14,,13.89,4.69,1.84
+PB/2017-18/95709498/1,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.726345,74.819438,8.16,0.26,0.36,,10.41,122.4,15.9,1.35,,20.14,4.08,2.65
+PB/2017-18/95703671/3,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.730212,74.831089,7.68,0.33,0.39,,8.05,95.48,23.77,0.96,,14.83,4.05,1.36
+PB/2017-18/95709312/2,Amritsar,Ajnala,Adliwala (300),AMRITSAR,20-06-2017,Irrigated(Tube well),31.720864,74.826869,7.13,0.26,0.45,,8.68,188.5,18.61,1.69,,23.45,5.0,4.71

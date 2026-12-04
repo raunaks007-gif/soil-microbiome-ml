@@ -1,0 +1,2 @@
+biosample,title,Site,Replicate,BioProjet accession,strain,isolate,host,isolation_source,collection_date,geo_loc_name,sample_type,env_broad_scale,env_local_scale,env_medium,lat_lon
+SAMN63954516,MIMARKS Survey related sample from root metagenome,P3,2,PRJNA1538705,not applicable,not applicable,not identified,root,2023-02-20,"Morocco: Khouribga, Sidi Chennan",amplicon,not provided,not provided,not provided,not collected

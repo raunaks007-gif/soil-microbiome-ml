@@ -73,3 +73,13 @@ Every methodological, data-selection, and tool choice is recorded here with its 
 - **Date**: 2026-12-03
 - **Decision**: Added `src_ext/crop_microbiome.py` (read-only summary across 266 post-QC cohort samples) and expanded `config_ext/crop_requirements.yaml` + `src_ext/crops.py` + `app/app.py` with seasonal labels (`Rabi`, `Kharif`, `Annual`), verified fit score, irrigation/salinity/pH management notes, an interactive 7-crop suitability heatmap, and a live What-If pH/EC simulator.
 - **Reason**: Makes the crop-and-soil profile analysis directly actionable without altering any frozen v1 research outputs or fabricating unsupported ML crop yield claims.
+
+## D013 - Vis-NIR Spectroscopy ML (OSSL ICRAF_ISRIC v1.3, CC-BY-4.0)
+- **Date**: 2026-12-03
+- **Decision**: Downloaded OSSL `ICRAF_ISRIC v1.3` (`4,073` matched soil profiles with `1,076` Vis-NIR bands `350–2500 nm`, including `50` real Indian soil samples) from Zenodo record `23815431` / GCS mirror into `data_ext/ossl_icraf/`. Tuned spectral preprocessing (`abs+sg1` vs `snv_refl`) and `PLSRegression`/`Ridge` strictly via non-India 5-fold `Country GroupKFold`, evaluated strictly on held-out India (`pH R²=0.524`, `OC log1p R²=0.594`, `sand R²=0.532`, `clay R²=-0.180` disclosed honestly), and deployed `models_ext/visnir_models.joblib` into Tab 4 with SNV OOD detection (`threshold=4.41`).
+- **Reason**: Provides a verified, rapid spectroscopy ML tab aligned with Soriano-Disla et al. (2014) to estimate `pH`, `OC %`, and texture without wet-lab digestion while keeping frozen 16S microbiome artifacts untouched.
+
+## D014 - Free Punjab Soil Health Card Spatial Model (Ajnala Block, Amritsar)
+- **Date**: 2026-12-03
+- **Decision**: Because `dataful.in/datasets/24083/` was gated behind a paid "Exclusive" login, used the free open `soilhealth.dac.gov.in` XML archive `Punjab(1).tar.gz` (`deepanshu-yadav/soil_data_analysis`), stripping farmer PII and extracting `1,410` unique GPS-tagged Soil Health Cards across `10` villages in Ajnala block, Amritsar (`data_ext/punjab_shc/punjab_amritsar_shc.csv`). Fitted `KNeighborsRegressor(n_neighbors=15, weights='distance', metric='haversine')` for `pH`, `EC`, `OC`, `P`, `K` with `BallTree` distance OOD check (`> 5.0 km` warns `OUTSIDE MAPPED AJNALA FOOTPRINT`).
+- **Reason**: Delivers high within-block spatial interpolation accuracy (`R² = 0.680–0.890`) while honestly disclosing negative unseen-village extrapolation (`R² < 0`) and scoping claims strictly to the mapped Ajnala block.

@@ -1,0 +1,21 @@
+rank,feature,taxonomic_rank,mean_abs_shap,permutation_importance,spearman_r_with_pH,direction_of_association,cv_fold_stability_pct,loso_fold_stability_pct
+1,class__Acidobacteriae,Class,0.13821,0.02814,-0.7138,Negative (Higher in Acidic Soils),100.0,100.0
+2,class__Rubrobacteria,Class,0.12492,0.0172,0.6883,Positive (Higher in Neutral/Alkaline Soils),100.0,87.5
+3,eco__shannon,Alpha Diversity Index,0.12251,0.01125,-0.7406,Negative (Higher in Acidic Soils),100.0,100.0
+4,family__Acidobacteriaceae (Subgroup 1),Family,0.12158,0.00755,-0.7206,Negative (Higher in Acidic Soils),100.0,0.0
+5,family__Nitrospiraceae,Family,0.07418,0.00429,0.38,Positive (Higher in Neutral/Alkaline Soils),100.0,0.0
+6,genus__MND1,Genus,0.07261,0.00928,0.5706,Positive (Higher in Neutral/Alkaline Soils),80.0,0.0
+7,ratio__VicinamibacteriaBlastocatellia_vs_Acidobacteriae,Compositional Log-Ratio (Phylum/Class),0.07181,0.00933,0.5111,Positive (Higher in Neutral/Alkaline Soils),100.0,100.0
+8,eco__simpson,Alpha Diversity Index,0.05949,0.00217,-0.7053,Negative (Higher in Acidic Soils),100.0,87.5
+9,class__Nitrospiria,Class,0.05885,0.00299,0.4402,Positive (Higher in Neutral/Alkaline Soils),100.0,0.0
+10,genus__Geodermatophilus,Genus,0.0586,0.00326,0.6674,Positive (Higher in Neutral/Alkaline Soils),100.0,0.0
+11,phylum__Acidobacteriota,Phylum,0.05543,0.00201,-0.7508,Negative (Higher in Acidic Soils),100.0,87.5
+12,phylum__Crenarchaeota,Phylum,0.04369,0.0042,-0.4866,Negative (Higher in Acidic Soils),100.0,0.0
+13,class__Blastocatellia,Class,0.03709,0.00319,0.6275,Positive (Higher in Neutral/Alkaline Soils),100.0,100.0
+14,genus__Bradyrhizobium,Genus,0.03576,0.00199,-0.2874,Negative (Higher in Acidic Soils),40.0,0.0
+15,order__Gaiellales,Order,0.02796,0.00495,0.1957,Positive (Higher in Neutral/Alkaline Soils),0.0,0.0
+16,family__Pyrinomonadaceae,Family,0.02703,0.00178,0.7537,Positive (Higher in Neutral/Alkaline Soils),100.0,0.0
+17,order__Rhodospirillales,Order,0.02512,0.0,-0.6809,Negative (Higher in Acidic Soils),80.0,0.0
+18,order__Acidobacteriales,Order,0.02447,0.0014,-0.7074,Negative (Higher in Acidic Soils),60.0,100.0
+19,family__Nitrosomonadaceae,Family,0.02326,0.0,0.476,Positive (Higher in Neutral/Alkaline Soils),100.0,0.0
+20,order__Acidimicrobiales,Order,0.02251,0.0,-0.6499,Negative (Higher in Acidic Soils),0.0,0.0

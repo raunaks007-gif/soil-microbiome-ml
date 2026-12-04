@@ -1,0 +1,11 @@
+{
+  "annual_rainfall_mm": 660.0,
+  "mean_temperature_c": 25.3,
+  "source": "NASA POWER (Prediction Of Worldwide Energy Resources)",
+  "source_url": "https://power.larc.nasa.gov/",
+  "period": "25-year Meteorological and Solar Monthly & Annual Climatologies (January 2001 - December 2025)",
+  "latitude": 30.9,
+  "longitude": 75.8,
+  "disclaimer": "Climatological long-term average, not a forecast or current-season value. Rainfall is annual total; temperature is annual mean.",
+  "cached_at_utc": "2026-12-03T13:20:10.200806+00:00"
+}

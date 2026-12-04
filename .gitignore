@@ -1,6 +1,15 @@
 .mamba/
 data/raw/
 data/interim/
+data_ext/ossl_icraf/
+data_ext/external_16s/
+models_ext/_backup*/
+models_ext/visnir_models.joblib
+models_ext/mir_models.joblib
+_backups_pre_redesign/
+_backups_pre_v3/
+hf_space_deploy/
+.streamlit/secrets.toml
 __pycache__/
 *.pyc
 .pytest_cache/

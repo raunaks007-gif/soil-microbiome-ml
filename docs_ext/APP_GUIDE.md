@@ -23,3 +23,9 @@ Then open `http://localhost:8501` in your browser.
 ## Deploying on Streamlit Community Cloud
 1. Ensure root `requirements.txt` and `models/`, `results/`, `data/processed/`, `config_ext/`, `src/`, `src_ext/`, `app/` are pushed to GitHub.
 2. On https://share.streamlit.io/, select repository `raunaks007-gif/soil-microbiome-ml`, branch `main`, main file `app/app.py`, and **Python `3.11`** in Advanced settings.
+
+4. **Tab 4 — Vis-NIR Spectroscopy ML (`src_ext/visnir_predict.py`):**
+   - Uses OSSL `ICRAF_ISRIC v1.3` (`4,073` profiles, `50` Indian soil samples held out for evaluation) trained in `scripts_ext/train_visnir_model.py`.
+   - Upload a `350–2500 nm` Vis-NIR reflectance CSV or click **Load Real Indian Soil Vis-NIR Demo (3 samples)** to predict `pH`, `OC %`, `Sand %`, and `Clay %` with SNV OOD alerts and a **Send Sample 1 → Tab 3** button.
+5. **Tab 5 — Punjab Spatial Soil Map (`src_ext/punjab_spatial.py`):**
+   - Uses `1,410` anonymized `soilhealth.dac.gov.in` Soil Health Cards across `10` villages in Ajnala block (Amritsar, Punjab), with a `5.0 km` spatial OOD guardrail, interactive village map, and **Send Spatial Soil Profile → Tab 3**.

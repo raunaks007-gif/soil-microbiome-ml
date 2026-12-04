@@ -94,3 +94,41 @@ def test_crop_microbiome_summary_and_gap_notes():
     assert any("irrigation" in n.lower() for n in by_crop["rice"].management_notes)
     assert any("salinity" in n.lower() or "ec" in n.lower() for n in by_crop["maize"].management_notes)
     assert by_crop["wheat"].suitability_score is not None
+
+
+def test_climate_parses_geojson_feature_without_ann_double_count(tmp_path, monkeypatch):
+    monkeypatch.setattr("src_ext.climate.CACHE_DIR", tmp_path)
+    sample_payload = {
+        "type": "Feature",
+        "properties": {
+            "parameter": {
+                "PRECTOTCORR": {
+                    "JAN": 1.0, "FEB": 1.0, "MAR": 1.0, "APR": 1.0,
+                    "MAY": 1.0, "JUN": 1.0, "JUL": 1.0, "AUG": 1.0,
+                    "SEP": 1.0, "OCT": 1.0, "NOV": 1.0, "DEC": 1.0,
+                    "ANN": 1.0,
+                },
+                "T2M": {
+                    "JAN": 15.0, "FEB": 17.0, "MAR": 22.0, "APR": 28.0,
+                    "MAY": 33.0, "JUN": 35.0, "JUL": 32.0, "AUG": 30.0,
+                    "SEP": 28.0, "OCT": 24.0, "NOV": 19.0, "DEC": 15.0,
+                    "ANN": 24.8,
+                },
+            }
+        },
+        "header": {"range": "20-year climatology"},
+    }
+
+    class _MockResp:
+        def raise_for_status(self):
+            return None
+
+        def json(self):
+            return sample_payload
+
+    with patch("src_ext.climate.requests.get", return_value=_MockResp()):
+        out = fetch_climate(30.9, 75.8)
+
+    assert "error" not in out
+    assert out["annual_rainfall_mm"] == 365.0
+    assert out["mean_temperature_c"] == 24.8

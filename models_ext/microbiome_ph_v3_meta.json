@@ -1,0 +1,167 @@
+{
+  "model_version": "v3.0",
+  "trained_at_utc": "2026-12-04T06:46:51+00:00",
+  "best_reference_model": "ExtraTrees",
+  "best_unseen_study_loso_model": "PLSR",
+  "best_india_agricultural_model": "XGBoost",
+  "supported_taxonomic_resolution": "Multi-Rank SILVA 138.1 (Phylum, Class, Order, Family, Genus + Compositional Log-Ratios) OR Raw/Relative Genus Table",
+  "transformation_steps": [
+    "SimpleImputer(median)",
+    "PrevalenceFilter",
+    "CompositionalNormalizer(log1p)",
+    "VarianceThreshold",
+    "CorrelationPruner",
+    "StandardScaler"
+  ],
+  "imputation_strategy": "Median fit strictly on training split (inference rejects non-numeric/corrupted tables and requires >=25% core taxonomic overlap)",
+  "training_data_metadata": {
+    "n_samples": 510,
+    "n_studies": 8,
+    "studies": [
+      "PRJNA1126111",
+      "PRJNA665712",
+      "PRJNA851912",
+      "PRJNA887236",
+      "PRJNA914075",
+      "QIITA_103_88SOILS",
+      "ZENODO_15163981_ECM",
+      "ZENODO_4994442_ALASKA"
+    ],
+    "ph_min": 3.56,
+    "ph_max": 10.0,
+    "ph_mean": 6.995,
+    "ph_std": 1.489,
+    "n_raw_microbial_features": 1097,
+    "n_selected_reference_features": 611,
+    "n_selected_loso_features": 40
+  },
+  "validation_metrics": {
+    "reference_holdout_8study": {
+      "model": "ExtraTrees",
+      "n_train": 408,
+      "n_test": 102,
+      "train_r2": 0.9992,
+      "cv_r2": 0.9452,
+      "cv_rmse": 0.351,
+      "cv_fold_scores": [
+        0.9424,
+        0.938,
+        0.9596,
+        0.9409,
+        0.9396
+      ],
+      "test_r2": 0.9618,
+      "test_rmse": 0.2815,
+      "test_mae": 0.2122,
+      "baseline_rmse": 1.4397,
+      "rmse_improvement_pct": 80.45,
+      "obs_ph_range_test": [
+        4.05,
+        9.5
+      ],
+      "pred_ph_range_test": [
+        4.14,
+        8.81
+      ]
+    },
+    "unseen_study_loso_8study": {
+      "model": "PLSR",
+      "loso_r2": 0.7698,
+      "loso_rmse": 0.7136,
+      "loso_mae": 0.5792,
+      "baseline_rmse": 1.7058,
+      "rmse_improvement_pct": 58.17
+    },
+    "india_agricultural_5study_holdout": {
+      "model": "XGBoost",
+      "cv_r2": 0.7532,
+      "test_r2": 0.7645,
+      "test_rmse": 0.3001,
+      "test_mae": 0.2048,
+      "baseline_rmse": 0.6185,
+      "rmse_improvement_pct": 51.48
+    },
+    "fixed_original_48_test_ids": {
+      "old_v1_rf_test_r2": -0.3948,
+      "old_v1_rf_test_rmse": 0.7913,
+      "v2_svr_test_r2": 0.1994,
+      "v2_svr_test_rmse": 0.5995,
+      "v3_multirank_svr_test_r2": -0.1261,
+      "v3_multirank_svr_test_rmse": 0.711,
+      "baseline_rmse": 0.6707
+    }
+  },
+  "ood_threshold_95": 30.266,
+  "loso_ood_threshold_95": 8.497,
+  "study_identity_confound_check": {
+    "study_mean_baseline_test_r2": 0.8353,
+    "study_mean_baseline_test_rmse": 0.5841,
+    "within_study_holdout": [
+      {
+        "study_id": "PRJNA1126111",
+        "n_test": 10,
+        "test_ph_sd": 0.55,
+        "model_within_study_r2": 0.0803,
+        "model_rmse": 0.5006,
+        "study_mean_baseline_rmse": 0.5284
+      },
+      {
+        "study_id": "PRJNA665712",
+        "n_test": 18,
+        "test_ph_sd": 0.284,
+        "model_within_study_r2": 0.3542,
+        "model_rmse": 0.222,
+        "study_mean_baseline_rmse": 0.2763
+      },
+      {
+        "study_id": "PRJNA851912",
+        "n_test": 15,
+        "test_ph_sd": 0.15,
+        "model_within_study_r2": 0.1086,
+        "model_rmse": 0.1366,
+        "study_mean_baseline_rmse": 0.1489
+      },
+      {
+        "study_id": "PRJNA887236",
+        "n_test": 4,
+        "test_ph_sd": 0.426,
+        "model_within_study_r2": -0.9834,
+        "model_rmse": 0.5191,
+        "study_mean_baseline_rmse": 0.3686
+      },
+      {
+        "study_id": "PRJNA914075",
+        "n_test": 7,
+        "test_ph_sd": 0.096,
+        "model_within_study_r2": 0.097,
+        "model_rmse": 0.0842,
+        "study_mean_baseline_rmse": 0.0926
+      },
+      {
+        "study_id": "QIITA_103_88SOILS",
+        "n_test": 17,
+        "test_ph_sd": 1.26,
+        "model_within_study_r2": 0.9354,
+        "model_rmse": 0.3108,
+        "study_mean_baseline_rmse": 1.2303
+      },
+      {
+        "study_id": "ZENODO_15163981_ECM",
+        "n_test": 15,
+        "test_ph_sd": 0.246,
+        "model_within_study_r2": 0.0784,
+        "model_rmse": 0.2278,
+        "study_mean_baseline_rmse": 0.2418
+      },
+      {
+        "study_id": "ZENODO_4994442_ALASKA",
+        "n_test": 16,
+        "test_ph_sd": 0.453,
+        "model_within_study_r2": 0.7211,
+        "model_rmse": 0.2319,
+        "study_mean_baseline_rmse": 0.4398
+      }
+    ]
+  },
+  "reliability_status": "Within-domain holdout Test R\u00b2 = 0.962 (study-mean baseline R\u00b2 = 0.8353); unseen-study 8-fold LOSO R\u00b2 = 0.770. Validated within tested domain; much of the holdout R\u00b2 reflects between-study pH differences."
+}
